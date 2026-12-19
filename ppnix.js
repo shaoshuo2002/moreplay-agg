@@ -2,111 +2,14 @@
 var WidgetMetadata = {
  "id": "ppnix.single",
  "title": "PPnix·单站模块",
- "version": "1.0.0-single",
+ "version": "1.0.1-single",
  "requiredVersion": "0.0.1",
  "description": "单站点模块：只含🎬 PPnix入口（分类/筛选与服务器一致）+聚合搜索（loadResource 只匹配本站）+配置中心。源由自有 MorePlay 服务器桥接，站点标识 cat.72da5f3724e6efc8304a.nodejs_ppnix。",
  "author": "阿硕",
  "iconurl": "https://catpawopen-fw-production.up.railway.app/bridge/assets/logo-rex-main.png",
  "site": "https://catpawopen-fw-production.up.railway.app/bridge/info",
  "detailCacheDuration": 300,
- "globalParams": [
-  {
-   "name": "tmdbEnhancement",
-   "title": "TMDB 资料与海报",
-   "type": "enumeration",
-   "value": "off",
-   "enumOptions": [
-    {
-     "title": "关闭",
-     "value": "off"
-    },
-    {
-     "title": "开启",
-     "value": "on"
-    }
-   ],
-   "description": "匹配成功则打开播放器内置TMDB详情，但因播放器限制无法传输原站源来源，所以聚合会使用设置的资源匹配站点。"
-  },
-  {
-   "name": "indexTimeoutSeconds",
-   "title": "最长索引时间（秒，1～60）",
-   "type": "input",
-   "value": "15",
-   "description": "建议 8～15 秒。Rex 的索引时间最多 38 秒，较长等待可能受播放器限制。"
-  },
-  {
-   "name": "server",
-   "title": "内网 MorePlay 地址",
-   "type": "input",
-   "value": "https://catpawopen-fw-production.up.railway.app",
-   "description": "优先尝试的地址，可填写 NAS 的局域网地址。",
-   "placeholders": [
-    {
-     "title": "当前 Bridge",
-     "value": "https://catpawopen-fw-production.up.railway.app"
-    }
-   ]
-  },
-  {
-   "name": "externalServer",
-   "title": "外网 MorePlay 地址",
-   "type": "input",
-   "value": "",
-   "description": "可选。内网连不上时使用，两个地址请指向同一台 MorePlay。"
-  },
-  {
-   "name": "searchSite",
-   "title": "资源匹配站点（PPnix）",
-   "type": "enumeration",
-   "value": "cat.72da5f3724e6efc8304a.nodejs_ppnix",
-   "enumOptions": [
-    {
-     "title": "🎬 PPnix",
-     "value": "cat.72da5f3724e6efc8304a.nodejs_ppnix"
-    }
-   ],
-   "description": "聚合搜索只匹配PPnix一个站。"
-  },
-  {
-   "name": "searchSite2",
-   "title": "资源匹配站点 2（可选）",
-   "type": "enumeration",
-   "value": "",
-   "enumOptions": [
-    {
-     "title": "不使用",
-     "value": ""
-    },
-    {
-     "title": "🎬 PPnix",
-     "value": "cat.72da5f3724e6efc8304a.nodejs_ppnix"
-    }
-   ]
-  },
-  {
-   "name": "searchSite3",
-   "title": "资源匹配站点 3（可选）",
-   "type": "enumeration",
-   "value": "",
-   "enumOptions": [
-    {
-     "title": "不使用",
-     "value": ""
-    },
-    {
-     "title": "🎬 PPnix",
-     "value": "cat.72da5f3724e6efc8304a.nodejs_ppnix"
-    }
-   ]
-  },
-  {
-   "name": "configCenterHome",
-   "title": "配置中心网址",
-   "type": "input",
-   "value": "https://catpawopen-fw-production.up.railway.app/bridge",
-   "description": "复制到浏览器打开，管理站源与网盘登录。"
-  }
- ],
+ "globalParams": [],
  "modules": [
   {
    "id": "catpawSite_e6beb73dbf69",
@@ -1836,4 +1739,51 @@ async function loadConfigCenter(params) {
     __aggItem('cfg-site', "🎬 本站：🎬 PPnix", "站点标识 cat.72da5f3724e6efc8304a.nodejs_ppnix，源由 MorePlay 服务器桥接；聚合搜索只匹配本站。"),
     __aggItem('cfg-tabs', '网盘登录 ｜ 站源设置 ｜ 综合设置 ｜ 备份数据', '都在配置中心里；Cookie 只自己填，不要发聊天、不要截图外传。')
   ];
+}
+
+// ===== 单站写死默认值：无全局参数，Rex 传不传 params 都能跑 =====
+var __singleDefaults = {
+  server: 'https://catpawopen-fw-production.up.railway.app',
+  externalServer: '',
+  indexTimeoutSeconds: '15',
+  tmdbEnhancement: 'off',
+  searchSite: 'cat.72da5f3724e6efc8304a.nodejs_ppnix',
+  searchSite2: '', searchSite3: '', searchSite4: '', searchSite5: '',
+  configCenterHome: 'https://catpawopen-fw-production.up.railway.app/bridge',
+  siteId: 'cat.72da5f3724e6efc8304a.nodejs_ppnix',
+  categoryId: 'movie'
+};
+function __singleParams(params, force) {
+  var p = Object.assign({}, __singleDefaults, params || {});
+  if (force) Object.assign(p, __singleDefaults);
+  if (!p.categoryId) p.categoryId = __singleDefaults.categoryId;
+  return p;
+}
+var __singleOrigList = loadList;
+loadList = async function (params) {
+  var p = __singleParams(params, false);
+  p.server = __singleDefaults.server; p.externalServer = '';
+  p.indexTimeoutSeconds = '15'; p.tmdbEnhancement = 'off';
+  p.siteId = __singleDefaults.siteId;
+  return __singleOrigList(p);
+};
+var __singleOrigResource = loadResource;
+loadResource = async function (params) {
+  var p = __singleParams(params, false);
+  p.server = __singleDefaults.server; p.externalServer = '';
+  p.indexTimeoutSeconds = '15'; p.tmdbEnhancement = 'off';
+  p.searchSite = __singleDefaults.searchSite;
+  p.searchSite2 = ''; p.searchSite3 = ''; p.searchSite4 = ''; p.searchSite5 = '';
+  return __singleOrigResource(p);
+};
+if (typeof loadDetail === 'function') {
+  var __singleOrigDetail = loadDetail;
+  loadDetail = async function (params) {
+    var p = __singleParams(params, false);
+    try { return await __singleOrigDetail(p); }
+    catch (e) {
+      if (p.link && String(p.link).indexOf('catpawopen:') === 0) return loadResource(p);
+      throw e;
+    }
+  };
 }
