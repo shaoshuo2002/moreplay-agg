@@ -10,7 +10,7 @@
       "requiredVersion": "0.0.1",
       "version": "1.0.1-new",
       "author": "阿硕",
-      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@main/niuyuan-new.js"
+      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@95369d2a6133287503bf3a8ddffb4909af6662c4/niuyuan-new.js"
     }
   ]
 }
