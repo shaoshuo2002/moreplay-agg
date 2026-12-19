@@ -1,9 +1,9 @@
 var WidgetMetadata = {
  "id": "forward.catpawopen.bridge.agg",
  "title": "MorePlay聚合版",
- "version": "3.2.4-agg1",
+ "version": "3.2.4-agg2",
  "requiredVersion": "0.0.1",
- "description": "MorePlay 78站 + 10站聚合资源匹配（玩偶/多多/花卷/观影/立播/片库/瓜子/橘汁/独播/悦悦）。",
+ "description": "MorePlay 78站 + 10站聚合 + 网盘Cookie配置（夸克/百度/UC等）。Cookie在模块设置里填，或到配置中心保存。",
  "author": "墨白",
  "iconurl": "https://catpawopen-fw-production.up.railway.app/bridge/assets/logo-rex-main.png",
  "site": "https://catpawopen-fw-production.up.railway.app/bridge/info",
@@ -1009,646 +1009,869 @@ var WidgetMetadata = {
     }
    ]
   },
- {
-  "name": "searchSite4",
-  "title": "资源匹配站点 4（可选）",
-  "type": "enumeration",
-  "value": "nodejs_guanying",
-  "enumOptions": [
-   {
-    "title": "不启用",
-    "value": ""
-   },
-   {
-    "title": "我的｜网盘",
-    "value": "nodejs_mypan"
-   },
-   {
-    "title": "玩偶｜4K",
-    "value": "nodejs_wogg"
-   },
-   {
-    "title": "多多｜4K",
-    "value": "nodejs_duoduo"
-   },
-   {
-    "title": "花卷｜4K",
-    "value": "nodejs_huajuan"
-   },
-   {
-    "title": "观影｜4K",
-    "value": "nodejs_guanying"
-   },
-   {
-    "title": "立播｜4K",
-    "value": "nodejs_libvio"
-   },
-   {
-    "title": "片库｜4K",
-    "value": "nodejs_pianku"
-   },
-   {
-    "title": "蜗牛｜4K",
-    "value": "nodejs_woniu4k"
-   },
-   {
-    "title": "原盘｜4K",
-    "value": "nodejs_zhinan4k"
-   },
-   {
-    "title": "剧透｜4K",
-    "value": "nodejs_jutou"
-   },
-   {
-    "title": "盘迷｜4K",
-    "value": "nodejs_pan123ziyuan"
-   },
-   {
-    "title": "移动｜4K",
-    "value": "nodejs_yidong4k"
-   },
-   {
-    "title": "瓜子｜秒播",
-    "value": "nodejs_guazi"
-   },
-   {
-    "title": "橘汁｜秒播",
-    "value": "nodejs_juzhi"
-   },
-   {
-    "title": "独播｜秒播",
-    "value": "nodejs_wexDuBoKu"
-   },
-   {
-    "title": "悦悦｜秒播",
-    "value": "nodejs_wexYueYue"
-   },
-   {
-    "title": "文采｜秒播",
-    "value": "nodejs_wencai"
-   },
-   {
-    "title": "师兄｜秒播",
-    "value": "nodejs_appv7dashixiong"
-   },
-   {
-    "title": "粉猪｜秒播",
-    "value": "nodejs_appv7fenzhu"
-   },
-   {
-    "title": "追剧｜秒播",
-    "value": "nodejs_appv7zhuijudaren"
-   },
-   {
-    "title": "柚子｜秒播",
-    "value": "nodejs_appv7xiaoyouzi"
-   },
-   {
-    "title": "太奇｜秒播",
-    "value": "nodejs_appv7mengtaiqi"
-   },
-   {
-    "title": "黄人｜秒播",
-    "value": "nodejs_appv7xiaohuangren"
-   },
-   {
-    "title": "波波｜秒播",
-    "value": "nodejs_bobo"
-   },
-   {
-    "title": "天堂｜采集",
-    "value": "nodejs_wexaitiantang"
-   },
-   {
-    "title": "下饭｜秒播",
-    "value": "nodejs_juxiafan"
-   },
-   {
-    "title": "爱看｜采集",
-    "value": "nodejs_ikanbot"
-   },
-   {
-    "title": "虎牙｜直播",
-    "value": "nodejs_huya"
-   },
-   {
-    "title": "斗鱼｜直播",
-    "value": "nodejs_douyu"
-   },
-   {
-    "title": "漫剧｜小龙",
-    "value": "nodejs_manjuhuolong"
-   },
-   {
-    "title": "漫剧｜小猫",
-    "value": "nodejs_manjuqimao"
-   },
-   {
-    "title": "漫剧｜小红",
-    "value": "nodejs_manjuhongguo"
-   },
-   {
-    "title": "漫剧｜小喜",
-    "value": "nodejs_manjuxifan"
-   },
-   {
-    "title": "短漫｜小马",
-    "value": "nodejs_hema"
-   },
-   {
-    "title": "短剧｜好看",
-    "value": "nodejs_baiduduanju"
-   },
-   {
-    "title": "短剧｜小猫",
-    "value": "nodejs_duanjuqimiao"
-   },
-   {
-    "title": "短剧｜小薇",
-    "value": "nodejs_duanjuweiguan"
-   },
-   {
-    "title": "共和｜动漫",
-    "value": "nodejs_animegongheguo"
-   },
-   {
-    "title": "花子｜动漫",
-    "value": "nodejs_animehuazi"
-   },
-   {
-    "title": "魔都｜动漫",
-    "value": "nodejs_animemodu"
-   },
-   {
-    "title": "次元｜动漫",
-    "value": "nodejs_animeciyuancheng"
-   },
-   {
-    "title": "悦听｜听书",
-    "value": "nodejs_bookaiyueting"
-   },
-   {
-    "title": "小马｜听书",
-    "value": "nodejs_bookhema"
-   },
-   {
-    "title": "小红｜听书",
-    "value": "nodejs_bookhongguo"
-   },
-   {
-    "title": "兔兔｜少儿",
-    "value": "nodejs_childrenaitutu"
-   },
-   {
-    "title": "宝宝｜少儿",
-    "value": "nodejs_childrenaibaobao"
-   },
-   {
-    "title": "贝瓦｜少儿",
-    "value": "nodejs_childrenaibeiwa"
-   },
-   {
-    "title": "梨园｜戏曲",
-    "value": "nodejs_musicailiyuan"
-   },
-   {
-    "title": "蜻蜓｜电台",
-    "value": "nodejs_musicaiqingting"
-   },
-   {
-    "title": "糖豆｜舞蹈",
-    "value": "nodejs_musicaitangdou"
-   },
-   {
-    "title": "轮回｜舞曲",
-    "value": "nodejs_musicailunhui"
-   },
-   {
-    "title": "小易｜音乐",
-    "value": "nodejs_musicaiwy"
-   },
-   {
-    "title": "小秋｜音乐",
-    "value": "nodejs_musicaiqq"
-   },
-   {
-    "title": "小狗｜音乐",
-    "value": "nodejs_musicaikg"
-   },
-   {
-    "title": "小酷｜音乐",
-    "value": "nodejs_musicaikuwoa"
-   },
-   {
-    "title": "酷听｜音乐",
-    "value": "nodejs_musicaikuwo"
-   },
-   {
-    "title": "易听｜音乐",
-    "value": "nodejs_musicai163"
-   },
-   {
-    "title": "瓜子｜体育",
-    "value": "nodejs_sportaiguazi"
-   },
-   {
-    "title": "咖啡｜体育",
-    "value": "nodejs_sportaikafei"
-   },
-   {
-    "title": "飞球｜体育",
-    "value": "nodejs_sportaifeiqiu"
-   },
-   {
-    "title": "球通｜体育",
-    "value": "nodejs_sportaikanqiutong"
-   },
-   {
-    "title": "看球｜体育",
-    "value": "nodejs_sportaikanqiu"
-   },
-   {
-    "title": "WWE｜体育",
-    "value": "nodejs_sportaiwwe"
-   },
-   {
-    "title": "115｜分享",
-    "value": "nodejs_fake115share"
-   },
-   {
-    "title": "点播｜直播",
-    "value": "nodejs_livetovod"
-   },
-   {
-    "title": "哔哩｜影视",
-    "value": "nodejs_biliys"
-   },
-   {
-    "title": "哔哩｜合集",
-    "value": "nodejs_bilibili"
-   },
-   {
-    "title": "哔哩｜歌曲",
-    "value": "nodejs_biliych"
-   },
-   {
-    "title": "少儿｜教育",
-    "value": "nodejs_少儿教育"
-   },
-   {
-    "title": "小学｜课堂",
-    "value": "nodejs_小学课堂"
-   },
-   {
-    "title": "初中｜课堂",
-    "value": "nodejs_初中课堂"
-   },
-   {
-    "title": "高中｜课堂",
-    "value": "nodejs_高中教育"
-   },
-   {
-    "title": "搜索｜百度",
-    "value": "nodejs_soaiqupanshe"
-   },
-   {
-    "title": "搜索｜盘搜",
-    "value": "nodejs_soaihaiyin"
-   },
-   {
-    "title": "搜索｜九七",
-    "value": "nodejs_soaipansoo"
-   },
-   {
-    "title": "搜索｜泽索",
-    "value": "nodejs_sokaka"
-   },
-   {
-    "title": "搜索｜全盘",
-    "value": "nodejs_soaiquanpan"
+  {
+   "name": "searchSite4",
+   "title": "资源匹配站点 4（可选）",
+   "type": "enumeration",
+   "value": "nodejs_guanying",
+   "enumOptions": [
+    {
+     "title": "不启用",
+     "value": ""
+    },
+    {
+     "title": "我的｜网盘",
+     "value": "nodejs_mypan"
+    },
+    {
+     "title": "玩偶｜4K",
+     "value": "nodejs_wogg"
+    },
+    {
+     "title": "多多｜4K",
+     "value": "nodejs_duoduo"
+    },
+    {
+     "title": "花卷｜4K",
+     "value": "nodejs_huajuan"
+    },
+    {
+     "title": "观影｜4K",
+     "value": "nodejs_guanying"
+    },
+    {
+     "title": "立播｜4K",
+     "value": "nodejs_libvio"
+    },
+    {
+     "title": "片库｜4K",
+     "value": "nodejs_pianku"
+    },
+    {
+     "title": "蜗牛｜4K",
+     "value": "nodejs_woniu4k"
+    },
+    {
+     "title": "原盘｜4K",
+     "value": "nodejs_zhinan4k"
+    },
+    {
+     "title": "剧透｜4K",
+     "value": "nodejs_jutou"
+    },
+    {
+     "title": "盘迷｜4K",
+     "value": "nodejs_pan123ziyuan"
+    },
+    {
+     "title": "移动｜4K",
+     "value": "nodejs_yidong4k"
+    },
+    {
+     "title": "瓜子｜秒播",
+     "value": "nodejs_guazi"
+    },
+    {
+     "title": "橘汁｜秒播",
+     "value": "nodejs_juzhi"
+    },
+    {
+     "title": "独播｜秒播",
+     "value": "nodejs_wexDuBoKu"
+    },
+    {
+     "title": "悦悦｜秒播",
+     "value": "nodejs_wexYueYue"
+    },
+    {
+     "title": "文采｜秒播",
+     "value": "nodejs_wencai"
+    },
+    {
+     "title": "师兄｜秒播",
+     "value": "nodejs_appv7dashixiong"
+    },
+    {
+     "title": "粉猪｜秒播",
+     "value": "nodejs_appv7fenzhu"
+    },
+    {
+     "title": "追剧｜秒播",
+     "value": "nodejs_appv7zhuijudaren"
+    },
+    {
+     "title": "柚子｜秒播",
+     "value": "nodejs_appv7xiaoyouzi"
+    },
+    {
+     "title": "太奇｜秒播",
+     "value": "nodejs_appv7mengtaiqi"
+    },
+    {
+     "title": "黄人｜秒播",
+     "value": "nodejs_appv7xiaohuangren"
+    },
+    {
+     "title": "波波｜秒播",
+     "value": "nodejs_bobo"
+    },
+    {
+     "title": "天堂｜采集",
+     "value": "nodejs_wexaitiantang"
+    },
+    {
+     "title": "下饭｜秒播",
+     "value": "nodejs_juxiafan"
+    },
+    {
+     "title": "爱看｜采集",
+     "value": "nodejs_ikanbot"
+    },
+    {
+     "title": "虎牙｜直播",
+     "value": "nodejs_huya"
+    },
+    {
+     "title": "斗鱼｜直播",
+     "value": "nodejs_douyu"
+    },
+    {
+     "title": "漫剧｜小龙",
+     "value": "nodejs_manjuhuolong"
+    },
+    {
+     "title": "漫剧｜小猫",
+     "value": "nodejs_manjuqimao"
+    },
+    {
+     "title": "漫剧｜小红",
+     "value": "nodejs_manjuhongguo"
+    },
+    {
+     "title": "漫剧｜小喜",
+     "value": "nodejs_manjuxifan"
+    },
+    {
+     "title": "短漫｜小马",
+     "value": "nodejs_hema"
+    },
+    {
+     "title": "短剧｜好看",
+     "value": "nodejs_baiduduanju"
+    },
+    {
+     "title": "短剧｜小猫",
+     "value": "nodejs_duanjuqimiao"
+    },
+    {
+     "title": "短剧｜小薇",
+     "value": "nodejs_duanjuweiguan"
+    },
+    {
+     "title": "共和｜动漫",
+     "value": "nodejs_animegongheguo"
+    },
+    {
+     "title": "花子｜动漫",
+     "value": "nodejs_animehuazi"
+    },
+    {
+     "title": "魔都｜动漫",
+     "value": "nodejs_animemodu"
+    },
+    {
+     "title": "次元｜动漫",
+     "value": "nodejs_animeciyuancheng"
+    },
+    {
+     "title": "悦听｜听书",
+     "value": "nodejs_bookaiyueting"
+    },
+    {
+     "title": "小马｜听书",
+     "value": "nodejs_bookhema"
+    },
+    {
+     "title": "小红｜听书",
+     "value": "nodejs_bookhongguo"
+    },
+    {
+     "title": "兔兔｜少儿",
+     "value": "nodejs_childrenaitutu"
+    },
+    {
+     "title": "宝宝｜少儿",
+     "value": "nodejs_childrenaibaobao"
+    },
+    {
+     "title": "贝瓦｜少儿",
+     "value": "nodejs_childrenaibeiwa"
+    },
+    {
+     "title": "梨园｜戏曲",
+     "value": "nodejs_musicailiyuan"
+    },
+    {
+     "title": "蜻蜓｜电台",
+     "value": "nodejs_musicaiqingting"
+    },
+    {
+     "title": "糖豆｜舞蹈",
+     "value": "nodejs_musicaitangdou"
+    },
+    {
+     "title": "轮回｜舞曲",
+     "value": "nodejs_musicailunhui"
+    },
+    {
+     "title": "小易｜音乐",
+     "value": "nodejs_musicaiwy"
+    },
+    {
+     "title": "小秋｜音乐",
+     "value": "nodejs_musicaiqq"
+    },
+    {
+     "title": "小狗｜音乐",
+     "value": "nodejs_musicaikg"
+    },
+    {
+     "title": "小酷｜音乐",
+     "value": "nodejs_musicaikuwoa"
+    },
+    {
+     "title": "酷听｜音乐",
+     "value": "nodejs_musicaikuwo"
+    },
+    {
+     "title": "易听｜音乐",
+     "value": "nodejs_musicai163"
+    },
+    {
+     "title": "瓜子｜体育",
+     "value": "nodejs_sportaiguazi"
+    },
+    {
+     "title": "咖啡｜体育",
+     "value": "nodejs_sportaikafei"
+    },
+    {
+     "title": "飞球｜体育",
+     "value": "nodejs_sportaifeiqiu"
+    },
+    {
+     "title": "球通｜体育",
+     "value": "nodejs_sportaikanqiutong"
+    },
+    {
+     "title": "看球｜体育",
+     "value": "nodejs_sportaikanqiu"
+    },
+    {
+     "title": "WWE｜体育",
+     "value": "nodejs_sportaiwwe"
+    },
+    {
+     "title": "115｜分享",
+     "value": "nodejs_fake115share"
+    },
+    {
+     "title": "点播｜直播",
+     "value": "nodejs_livetovod"
+    },
+    {
+     "title": "哔哩｜影视",
+     "value": "nodejs_biliys"
+    },
+    {
+     "title": "哔哩｜合集",
+     "value": "nodejs_bilibili"
+    },
+    {
+     "title": "哔哩｜歌曲",
+     "value": "nodejs_biliych"
+    },
+    {
+     "title": "少儿｜教育",
+     "value": "nodejs_少儿教育"
+    },
+    {
+     "title": "小学｜课堂",
+     "value": "nodejs_小学课堂"
+    },
+    {
+     "title": "初中｜课堂",
+     "value": "nodejs_初中课堂"
+    },
+    {
+     "title": "高中｜课堂",
+     "value": "nodejs_高中教育"
+    },
+    {
+     "title": "搜索｜百度",
+     "value": "nodejs_soaiqupanshe"
+    },
+    {
+     "title": "搜索｜盘搜",
+     "value": "nodejs_soaihaiyin"
+    },
+    {
+     "title": "搜索｜九七",
+     "value": "nodejs_soaipansoo"
+    },
+    {
+     "title": "搜索｜泽索",
+     "value": "nodejs_sokaka"
+    },
+    {
+     "title": "搜索｜全盘",
+     "value": "nodejs_soaiquanpan"
+    }
+   ]
+  },
+  {
+   "name": "searchSite5",
+   "title": "资源匹配站点 5（可选）",
+   "type": "enumeration",
+   "value": "nodejs_libvio",
+   "enumOptions": [
+    {
+     "title": "不启用",
+     "value": ""
+    },
+    {
+     "title": "我的｜网盘",
+     "value": "nodejs_mypan"
+    },
+    {
+     "title": "玩偶｜4K",
+     "value": "nodejs_wogg"
+    },
+    {
+     "title": "多多｜4K",
+     "value": "nodejs_duoduo"
+    },
+    {
+     "title": "花卷｜4K",
+     "value": "nodejs_huajuan"
+    },
+    {
+     "title": "观影｜4K",
+     "value": "nodejs_guanying"
+    },
+    {
+     "title": "立播｜4K",
+     "value": "nodejs_libvio"
+    },
+    {
+     "title": "片库｜4K",
+     "value": "nodejs_pianku"
+    },
+    {
+     "title": "蜗牛｜4K",
+     "value": "nodejs_woniu4k"
+    },
+    {
+     "title": "原盘｜4K",
+     "value": "nodejs_zhinan4k"
+    },
+    {
+     "title": "剧透｜4K",
+     "value": "nodejs_jutou"
+    },
+    {
+     "title": "盘迷｜4K",
+     "value": "nodejs_pan123ziyuan"
+    },
+    {
+     "title": "移动｜4K",
+     "value": "nodejs_yidong4k"
+    },
+    {
+     "title": "瓜子｜秒播",
+     "value": "nodejs_guazi"
+    },
+    {
+     "title": "橘汁｜秒播",
+     "value": "nodejs_juzhi"
+    },
+    {
+     "title": "独播｜秒播",
+     "value": "nodejs_wexDuBoKu"
+    },
+    {
+     "title": "悦悦｜秒播",
+     "value": "nodejs_wexYueYue"
+    },
+    {
+     "title": "文采｜秒播",
+     "value": "nodejs_wencai"
+    },
+    {
+     "title": "师兄｜秒播",
+     "value": "nodejs_appv7dashixiong"
+    },
+    {
+     "title": "粉猪｜秒播",
+     "value": "nodejs_appv7fenzhu"
+    },
+    {
+     "title": "追剧｜秒播",
+     "value": "nodejs_appv7zhuijudaren"
+    },
+    {
+     "title": "柚子｜秒播",
+     "value": "nodejs_appv7xiaoyouzi"
+    },
+    {
+     "title": "太奇｜秒播",
+     "value": "nodejs_appv7mengtaiqi"
+    },
+    {
+     "title": "黄人｜秒播",
+     "value": "nodejs_appv7xiaohuangren"
+    },
+    {
+     "title": "波波｜秒播",
+     "value": "nodejs_bobo"
+    },
+    {
+     "title": "天堂｜采集",
+     "value": "nodejs_wexaitiantang"
+    },
+    {
+     "title": "下饭｜秒播",
+     "value": "nodejs_juxiafan"
+    },
+    {
+     "title": "爱看｜采集",
+     "value": "nodejs_ikanbot"
+    },
+    {
+     "title": "虎牙｜直播",
+     "value": "nodejs_huya"
+    },
+    {
+     "title": "斗鱼｜直播",
+     "value": "nodejs_douyu"
+    },
+    {
+     "title": "漫剧｜小龙",
+     "value": "nodejs_manjuhuolong"
+    },
+    {
+     "title": "漫剧｜小猫",
+     "value": "nodejs_manjuqimao"
+    },
+    {
+     "title": "漫剧｜小红",
+     "value": "nodejs_manjuhongguo"
+    },
+    {
+     "title": "漫剧｜小喜",
+     "value": "nodejs_manjuxifan"
+    },
+    {
+     "title": "短漫｜小马",
+     "value": "nodejs_hema"
+    },
+    {
+     "title": "短剧｜好看",
+     "value": "nodejs_baiduduanju"
+    },
+    {
+     "title": "短剧｜小猫",
+     "value": "nodejs_duanjuqimiao"
+    },
+    {
+     "title": "短剧｜小薇",
+     "value": "nodejs_duanjuweiguan"
+    },
+    {
+     "title": "共和｜动漫",
+     "value": "nodejs_animegongheguo"
+    },
+    {
+     "title": "花子｜动漫",
+     "value": "nodejs_animehuazi"
+    },
+    {
+     "title": "魔都｜动漫",
+     "value": "nodejs_animemodu"
+    },
+    {
+     "title": "次元｜动漫",
+     "value": "nodejs_animeciyuancheng"
+    },
+    {
+     "title": "悦听｜听书",
+     "value": "nodejs_bookaiyueting"
+    },
+    {
+     "title": "小马｜听书",
+     "value": "nodejs_bookhema"
+    },
+    {
+     "title": "小红｜听书",
+     "value": "nodejs_bookhongguo"
+    },
+    {
+     "title": "兔兔｜少儿",
+     "value": "nodejs_childrenaitutu"
+    },
+    {
+     "title": "宝宝｜少儿",
+     "value": "nodejs_childrenaibaobao"
+    },
+    {
+     "title": "贝瓦｜少儿",
+     "value": "nodejs_childrenaibeiwa"
+    },
+    {
+     "title": "梨园｜戏曲",
+     "value": "nodejs_musicailiyuan"
+    },
+    {
+     "title": "蜻蜓｜电台",
+     "value": "nodejs_musicaiqingting"
+    },
+    {
+     "title": "糖豆｜舞蹈",
+     "value": "nodejs_musicaitangdou"
+    },
+    {
+     "title": "轮回｜舞曲",
+     "value": "nodejs_musicailunhui"
+    },
+    {
+     "title": "小易｜音乐",
+     "value": "nodejs_musicaiwy"
+    },
+    {
+     "title": "小秋｜音乐",
+     "value": "nodejs_musicaiqq"
+    },
+    {
+     "title": "小狗｜音乐",
+     "value": "nodejs_musicaikg"
+    },
+    {
+     "title": "小酷｜音乐",
+     "value": "nodejs_musicaikuwoa"
+    },
+    {
+     "title": "酷听｜音乐",
+     "value": "nodejs_musicaikuwo"
+    },
+    {
+     "title": "易听｜音乐",
+     "value": "nodejs_musicai163"
+    },
+    {
+     "title": "瓜子｜体育",
+     "value": "nodejs_sportaiguazi"
+    },
+    {
+     "title": "咖啡｜体育",
+     "value": "nodejs_sportaikafei"
+    },
+    {
+     "title": "飞球｜体育",
+     "value": "nodejs_sportaifeiqiu"
+    },
+    {
+     "title": "球通｜体育",
+     "value": "nodejs_sportaikanqiutong"
+    },
+    {
+     "title": "看球｜体育",
+     "value": "nodejs_sportaikanqiu"
+    },
+    {
+     "title": "WWE｜体育",
+     "value": "nodejs_sportaiwwe"
+    },
+    {
+     "title": "115｜分享",
+     "value": "nodejs_fake115share"
+    },
+    {
+     "title": "点播｜直播",
+     "value": "nodejs_livetovod"
+    },
+    {
+     "title": "哔哩｜影视",
+     "value": "nodejs_biliys"
+    },
+    {
+     "title": "哔哩｜合集",
+     "value": "nodejs_bilibili"
+    },
+    {
+     "title": "哔哩｜歌曲",
+     "value": "nodejs_biliych"
+    },
+    {
+     "title": "少儿｜教育",
+     "value": "nodejs_少儿教育"
+    },
+    {
+     "title": "小学｜课堂",
+     "value": "nodejs_小学课堂"
+    },
+    {
+     "title": "初中｜课堂",
+     "value": "nodejs_初中课堂"
+    },
+    {
+     "title": "高中｜课堂",
+     "value": "nodejs_高中教育"
+    },
+    {
+     "title": "搜索｜百度",
+     "value": "nodejs_soaiqupanshe"
+    },
+    {
+     "title": "搜索｜盘搜",
+     "value": "nodejs_soaihaiyin"
+    },
+    {
+     "title": "搜索｜九七",
+     "value": "nodejs_soaipansoo"
+    },
+    {
+     "title": "搜索｜泽索",
+     "value": "nodejs_sokaka"
+    },
+    {
+     "title": "搜索｜全盘",
+     "value": "nodejs_soaiquanpan"
+    }
+   ]
+  },
+  {
+   "name": "cookieConfigUrl",
+   "title": "🍪 Cookie配置中心（复制到浏览器打开）",
+   "type": "input",
+   "value": "https://catpawopen-fw-production.up.railway.app/bridge/cat-source-settings/primary/website",
+   "description": "点不开就复制这串网址到浏览器打开，登录后在「网盘登录」里粘贴夸克/百度/UC Cookie保存。下方输入框填的Cookie会随请求发到你的MorePlay服务器；服务端保存以配置中心为准。",
+   "placeholders": [
+    {
+     "title": "配置中心",
+     "value": "https://catpawopen-fw-production.up.railway.app/bridge/cat-source-settings/primary/website"
+    }
+   ]
+  },
+  {
+   "name": "quarkEnable",
+   "title": "夸克网盘",
+   "type": "enumeration",
+   "value": "on",
+   "enumOptions": [
+    {
+     "title": "启用",
+     "value": "on"
+    },
+    {
+     "title": "禁用",
+     "value": "off"
+    }
+   ],
+   "description": "已接入，可在下方填Cookie或到配置中心保存。"
+  },
+  {
+   "name": "quarkCookie",
+   "title": "夸克 Cookie",
+   "type": "input",
+   "value": "",
+   "description": "粘贴夸克 Cookie（留空则用配置中心已保存的）。不要把Cookie发给任何人。",
+   "belongTo": {
+    "paramName": "quarkEnable",
+    "value": [
+     "on"
+    ]
    }
-  ]
- },
- {
-  "name": "searchSite5",
-  "title": "资源匹配站点 5（可选）",
-  "type": "enumeration",
-  "value": "nodejs_libvio",
-  "enumOptions": [
-   {
-    "title": "不启用",
-    "value": ""
-   },
-   {
-    "title": "我的｜网盘",
-    "value": "nodejs_mypan"
-   },
-   {
-    "title": "玩偶｜4K",
-    "value": "nodejs_wogg"
-   },
-   {
-    "title": "多多｜4K",
-    "value": "nodejs_duoduo"
-   },
-   {
-    "title": "花卷｜4K",
-    "value": "nodejs_huajuan"
-   },
-   {
-    "title": "观影｜4K",
-    "value": "nodejs_guanying"
-   },
-   {
-    "title": "立播｜4K",
-    "value": "nodejs_libvio"
-   },
-   {
-    "title": "片库｜4K",
-    "value": "nodejs_pianku"
-   },
-   {
-    "title": "蜗牛｜4K",
-    "value": "nodejs_woniu4k"
-   },
-   {
-    "title": "原盘｜4K",
-    "value": "nodejs_zhinan4k"
-   },
-   {
-    "title": "剧透｜4K",
-    "value": "nodejs_jutou"
-   },
-   {
-    "title": "盘迷｜4K",
-    "value": "nodejs_pan123ziyuan"
-   },
-   {
-    "title": "移动｜4K",
-    "value": "nodejs_yidong4k"
-   },
-   {
-    "title": "瓜子｜秒播",
-    "value": "nodejs_guazi"
-   },
-   {
-    "title": "橘汁｜秒播",
-    "value": "nodejs_juzhi"
-   },
-   {
-    "title": "独播｜秒播",
-    "value": "nodejs_wexDuBoKu"
-   },
-   {
-    "title": "悦悦｜秒播",
-    "value": "nodejs_wexYueYue"
-   },
-   {
-    "title": "文采｜秒播",
-    "value": "nodejs_wencai"
-   },
-   {
-    "title": "师兄｜秒播",
-    "value": "nodejs_appv7dashixiong"
-   },
-   {
-    "title": "粉猪｜秒播",
-    "value": "nodejs_appv7fenzhu"
-   },
-   {
-    "title": "追剧｜秒播",
-    "value": "nodejs_appv7zhuijudaren"
-   },
-   {
-    "title": "柚子｜秒播",
-    "value": "nodejs_appv7xiaoyouzi"
-   },
-   {
-    "title": "太奇｜秒播",
-    "value": "nodejs_appv7mengtaiqi"
-   },
-   {
-    "title": "黄人｜秒播",
-    "value": "nodejs_appv7xiaohuangren"
-   },
-   {
-    "title": "波波｜秒播",
-    "value": "nodejs_bobo"
-   },
-   {
-    "title": "天堂｜采集",
-    "value": "nodejs_wexaitiantang"
-   },
-   {
-    "title": "下饭｜秒播",
-    "value": "nodejs_juxiafan"
-   },
-   {
-    "title": "爱看｜采集",
-    "value": "nodejs_ikanbot"
-   },
-   {
-    "title": "虎牙｜直播",
-    "value": "nodejs_huya"
-   },
-   {
-    "title": "斗鱼｜直播",
-    "value": "nodejs_douyu"
-   },
-   {
-    "title": "漫剧｜小龙",
-    "value": "nodejs_manjuhuolong"
-   },
-   {
-    "title": "漫剧｜小猫",
-    "value": "nodejs_manjuqimao"
-   },
-   {
-    "title": "漫剧｜小红",
-    "value": "nodejs_manjuhongguo"
-   },
-   {
-    "title": "漫剧｜小喜",
-    "value": "nodejs_manjuxifan"
-   },
-   {
-    "title": "短漫｜小马",
-    "value": "nodejs_hema"
-   },
-   {
-    "title": "短剧｜好看",
-    "value": "nodejs_baiduduanju"
-   },
-   {
-    "title": "短剧｜小猫",
-    "value": "nodejs_duanjuqimiao"
-   },
-   {
-    "title": "短剧｜小薇",
-    "value": "nodejs_duanjuweiguan"
-   },
-   {
-    "title": "共和｜动漫",
-    "value": "nodejs_animegongheguo"
-   },
-   {
-    "title": "花子｜动漫",
-    "value": "nodejs_animehuazi"
-   },
-   {
-    "title": "魔都｜动漫",
-    "value": "nodejs_animemodu"
-   },
-   {
-    "title": "次元｜动漫",
-    "value": "nodejs_animeciyuancheng"
-   },
-   {
-    "title": "悦听｜听书",
-    "value": "nodejs_bookaiyueting"
-   },
-   {
-    "title": "小马｜听书",
-    "value": "nodejs_bookhema"
-   },
-   {
-    "title": "小红｜听书",
-    "value": "nodejs_bookhongguo"
-   },
-   {
-    "title": "兔兔｜少儿",
-    "value": "nodejs_childrenaitutu"
-   },
-   {
-    "title": "宝宝｜少儿",
-    "value": "nodejs_childrenaibaobao"
-   },
-   {
-    "title": "贝瓦｜少儿",
-    "value": "nodejs_childrenaibeiwa"
-   },
-   {
-    "title": "梨园｜戏曲",
-    "value": "nodejs_musicailiyuan"
-   },
-   {
-    "title": "蜻蜓｜电台",
-    "value": "nodejs_musicaiqingting"
-   },
-   {
-    "title": "糖豆｜舞蹈",
-    "value": "nodejs_musicaitangdou"
-   },
-   {
-    "title": "轮回｜舞曲",
-    "value": "nodejs_musicailunhui"
-   },
-   {
-    "title": "小易｜音乐",
-    "value": "nodejs_musicaiwy"
-   },
-   {
-    "title": "小秋｜音乐",
-    "value": "nodejs_musicaiqq"
-   },
-   {
-    "title": "小狗｜音乐",
-    "value": "nodejs_musicaikg"
-   },
-   {
-    "title": "小酷｜音乐",
-    "value": "nodejs_musicaikuwoa"
-   },
-   {
-    "title": "酷听｜音乐",
-    "value": "nodejs_musicaikuwo"
-   },
-   {
-    "title": "易听｜音乐",
-    "value": "nodejs_musicai163"
-   },
-   {
-    "title": "瓜子｜体育",
-    "value": "nodejs_sportaiguazi"
-   },
-   {
-    "title": "咖啡｜体育",
-    "value": "nodejs_sportaikafei"
-   },
-   {
-    "title": "飞球｜体育",
-    "value": "nodejs_sportaifeiqiu"
-   },
-   {
-    "title": "球通｜体育",
-    "value": "nodejs_sportaikanqiutong"
-   },
-   {
-    "title": "看球｜体育",
-    "value": "nodejs_sportaikanqiu"
-   },
-   {
-    "title": "WWE｜体育",
-    "value": "nodejs_sportaiwwe"
-   },
-   {
-    "title": "115｜分享",
-    "value": "nodejs_fake115share"
-   },
-   {
-    "title": "点播｜直播",
-    "value": "nodejs_livetovod"
-   },
-   {
-    "title": "哔哩｜影视",
-    "value": "nodejs_biliys"
-   },
-   {
-    "title": "哔哩｜合集",
-    "value": "nodejs_bilibili"
-   },
-   {
-    "title": "哔哩｜歌曲",
-    "value": "nodejs_biliych"
-   },
-   {
-    "title": "少儿｜教育",
-    "value": "nodejs_少儿教育"
-   },
-   {
-    "title": "小学｜课堂",
-    "value": "nodejs_小学课堂"
-   },
-   {
-    "title": "初中｜课堂",
-    "value": "nodejs_初中课堂"
-   },
-   {
-    "title": "高中｜课堂",
-    "value": "nodejs_高中教育"
-   },
-   {
-    "title": "搜索｜百度",
-    "value": "nodejs_soaiqupanshe"
-   },
-   {
-    "title": "搜索｜盘搜",
-    "value": "nodejs_soaihaiyin"
-   },
-   {
-    "title": "搜索｜九七",
-    "value": "nodejs_soaipansoo"
-   },
-   {
-    "title": "搜索｜泽索",
-    "value": "nodejs_sokaka"
-   },
-   {
-    "title": "搜索｜全盘",
-    "value": "nodejs_soaiquanpan"
+  },
+  {
+   "name": "baiduEnable",
+   "title": "百度网盘",
+   "type": "enumeration",
+   "value": "on",
+   "enumOptions": [
+    {
+     "title": "启用",
+     "value": "on"
+    },
+    {
+     "title": "禁用",
+     "value": "off"
+    }
+   ],
+   "description": "已接入，可在下方填Cookie或到配置中心保存。"
+  },
+  {
+   "name": "baiduCookie",
+   "title": "百度 Cookie",
+   "type": "input",
+   "value": "",
+   "description": "粘贴百度 Cookie（留空则用配置中心已保存的）。不要把Cookie发给任何人。",
+   "belongTo": {
+    "paramName": "baiduEnable",
+    "value": [
+     "on"
+    ]
    }
-  ]
- }
+  },
+  {
+   "name": "pan115Enable",
+   "title": "115网盘",
+   "type": "enumeration",
+   "value": "off",
+   "enumOptions": [
+    {
+     "title": "启用",
+     "value": "on"
+    },
+    {
+     "title": "禁用",
+     "value": "off"
+    }
+   ],
+   "description": "占位预留，服务端暂未接入，先禁用。"
+  },
+  {
+   "name": "pan115Cookie",
+   "title": "115 Cookie",
+   "type": "input",
+   "value": "",
+   "description": "粘贴115 Cookie（留空则用配置中心已保存的）。不要把Cookie发给任何人。",
+   "belongTo": {
+    "paramName": "pan115Enable",
+    "value": [
+     "on"
+    ]
+   }
+  },
+  {
+   "name": "ucEnable",
+   "title": "UC网盘",
+   "type": "enumeration",
+   "value": "on",
+   "enumOptions": [
+    {
+     "title": "启用",
+     "value": "on"
+    },
+    {
+     "title": "禁用",
+     "value": "off"
+    }
+   ],
+   "description": "已接入，可在下方填Cookie或到配置中心保存。"
+  },
+  {
+   "name": "ucCookie",
+   "title": "UC Cookie",
+   "type": "input",
+   "value": "",
+   "description": "粘贴UC Cookie（留空则用配置中心已保存的）。不要把Cookie发给任何人。",
+   "belongTo": {
+    "paramName": "ucEnable",
+    "value": [
+     "on"
+    ]
+   }
+  },
+  {
+   "name": "mobileEnable",
+   "title": "移动网盘",
+   "type": "enumeration",
+   "value": "off",
+   "enumOptions": [
+    {
+     "title": "启用",
+     "value": "on"
+    },
+    {
+     "title": "禁用",
+     "value": "off"
+    }
+   ],
+   "description": "占位预留，服务端暂未接入，先禁用。"
+  },
+  {
+   "name": "mobileCookie",
+   "title": "移动 Cookie",
+   "type": "input",
+   "value": "",
+   "description": "粘贴移动 Cookie（留空则用配置中心已保存的）。不要把Cookie发给任何人。",
+   "belongTo": {
+    "paramName": "mobileEnable",
+    "value": [
+     "on"
+    ]
+   }
+  },
+  {
+   "name": "pan123Enable",
+   "title": "123网盘",
+   "type": "enumeration",
+   "value": "off",
+   "enumOptions": [
+    {
+     "title": "启用",
+     "value": "on"
+    },
+    {
+     "title": "禁用",
+     "value": "off"
+    }
+   ],
+   "description": "占位预留，服务端暂未接入，先禁用。"
+  },
+  {
+   "name": "pan123Cookie",
+   "title": "123 Cookie",
+   "type": "input",
+   "value": "",
+   "description": "粘贴123 Cookie（留空则用配置中心已保存的）。不要把Cookie发给任何人。",
+   "belongTo": {
+    "paramName": "pan123Enable",
+    "value": [
+     "on"
+    ]
+   }
+  },
+  {
+   "name": "guangyaEnable",
+   "title": "光鸭网盘",
+   "type": "enumeration",
+   "value": "off",
+   "enumOptions": [
+    {
+     "title": "启用",
+     "value": "on"
+    },
+    {
+     "title": "禁用",
+     "value": "off"
+    }
+   ],
+   "description": "占位预留，服务端暂未接入，先禁用。"
+  },
+  {
+   "name": "guangyaCookie",
+   "title": "光鸭 Cookie",
+   "type": "input",
+   "value": "",
+   "description": "粘贴光鸭 Cookie（留空则用配置中心已保存的）。不要把Cookie发给任何人。",
+   "belongTo": {
+    "paramName": "guangyaEnable",
+    "value": [
+     "on"
+    ]
+   }
+  }
  ],
  "modules": [
   {
@@ -60978,6 +61201,38 @@ var WidgetMetadata = {
    ]
   },
   {
+   "id": "cookieStatus",
+   "title": "🍪 账号配置状态",
+   "subtitle": "看各网盘Cookie是否已配置、服务器是否连通",
+   "functionName": "loadCookieStatus",
+   "cacheDuration": 0,
+   "params": []
+  },
+  {
+   "id": "cookieTest",
+   "title": "🍪 测试全部网盘",
+   "subtitle": "实测聚合资源，统计各线路条数",
+   "functionName": "loadCookieTest",
+   "cacheDuration": 0,
+   "params": []
+  },
+  {
+   "id": "cookieSave",
+   "title": "🍪 保存/更新共享配置",
+   "subtitle": "保存Cookie到配置中心（复制网址打开）",
+   "functionName": "loadCookieGuide",
+   "cacheDuration": 0,
+   "params": []
+  },
+  {
+   "id": "cookieGuide",
+   "title": "🍪 通用配置",
+   "subtitle": "Cookie配置说明与配置中心链接",
+   "functionName": "loadCookieGuide",
+   "cacheDuration": 0,
+   "params": []
+  },
+  {
    "id": "loadResource",
    "title": "外部资源匹配",
    "subtitle": "源详情匹配所属站点，TMDB 详情聚合所选搜索站点。",
@@ -61022,6 +61277,7 @@ var WidgetMetadata = {
  }
 };
 
+
 var DEFAULT_SERVER = "https://catpawopen-fw-production.up.railway.app";
 var BRIDGE_SOURCE_FILTERS = {"nodejs_douban":[{"name":"sourceFilter_1e629b0e70c8","categoryId":"hot_gaia","key":"sort","values":["__moreplay_all__","recommend","time","rank"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_490484f29098","categoryId":"hot_gaia","key":"area","values":["全部","华语","欧美","韩国","日本"]},{"name":"sourceFilter_420086c13fd9","categoryId":"tv_hot","key":"type","values":["__moreplay_all__","tv_hot","tv_domestic","tv_american","tv_japanese","tv_korean","tv_animation"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_3e03a19d2b4b","categoryId":"show_hot","key":"type","values":["__moreplay_all__","show_hot","show_domestic","show_foreign"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_91cf542cb21d","categoryId":"movie","key":"类型","values":["__moreplay_all__","喜剧","爱情","动作","科幻","动画","悬疑","犯罪","惊悚","冒险","音乐","历史","奇幻","恐怖","战争","传记","歌舞","武侠","情色","灾难","西部","纪录片","短片"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_d7101aeb2d73","categoryId":"movie","key":"地区","values":["__moreplay_all__","华语","欧美","韩国","日本","中国大陆","美国","中国香港","中国台湾","英国","法国","德国","意大利","西班牙","印度","泰国","俄罗斯","加拿大","澳大利亚","爱尔兰","瑞典","巴西","丹麦"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a6ac8f11b08a","categoryId":"movie","key":"sort","values":["__moreplay_all__","T","R","S"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_fdb1a82a0d5c","categoryId":"movie","key":"年代","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2010年代","2000年代","90年代","80年代","70年代","60年代","更早"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_e7d56151a724","categoryId":"tv","key":"类型","values":["__moreplay_all__","电视剧","综艺"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_12d0c257b1d9","categoryId":"tv","key":"电视剧形式","values":["__moreplay_all__","喜剧","爱情","悬疑","动画","武侠","古装","家庭","犯罪","科幻","恐怖","历史","战争","动作","冒险","传记","剧情","奇幻","惊悚","灾难","歌舞","音乐"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a608ddd17854","categoryId":"tv","key":"综艺形式","values":["__moreplay_all__","真人秀","脱口秀","音乐","歌舞"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_e720df130d77","categoryId":"tv","key":"地区","values":["__moreplay_all__","华语","欧美","国外","韩国","日本","中国大陆","中国香港","美国","英国","泰国","中国台湾","意大利","法国","德国","西班牙","俄罗斯","瑞典","巴西","丹麦","印度","加拿大","爱尔兰","澳大利亚"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_304004dda394","categoryId":"tv","key":"sort","values":["__moreplay_all__","T","R","S"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_4fff6d370f29","categoryId":"tv","key":"年代","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2010年代","2000年代","90年代","80年代","70年代","60年代","更早"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_c8ce01f160cd","categoryId":"tv","key":"平台","values":["__moreplay_all__","腾讯视频","爱奇艺","优酷","湖南卫视","Netflix","HBO","BBC","NHK","CBS","NBC","tvN"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_d1058cde9314","categoryId":"rank_list_movie","key":"榜单","values":["__moreplay_all__","movie_real_time_hotest","movie_weekly_best","movie_top250"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_47ab0abca752","categoryId":"rank_list_tv","key":"榜单","values":["__moreplay_all__","tv_real_time_hotest","tv_chinese_best_weekly","tv_global_best_weekly","show_chinese_best_weekly","show_global_best_weekly"],"omitValue":"__moreplay_all__"}],"nodejs_mypan":[],"nodejs_wogg":[{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","喜剧","爱情","恐怖","动作","科幻","剧情","战争","警匪","犯罪","古装","奇幻","武侠","冒险","枪战","悬疑","惊悚","经典","青春","文艺","微电影","历史"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","美国","西班牙","法国","英国","日本","韩国","泰国","德国","印度","意大利","加拿大","其他"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_42cb19f486c7","categoryId":"1","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_99b2e3c48a4e","categoryId":"1","key":"sort","values":["__moreplay_all__","time","hits","score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","喜剧","爱情","恐怖","动作","科幻","剧情","战争","警匪","犯罪","古装","奇幻","武侠","冒险","枪战","悬疑","惊悚","经典","青春","文艺","微电影","历史"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","美国","西班牙","法国","英国","日本","韩国","泰国","德国","印度","意大利","加拿大","其他"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_cf431886e46f","categoryId":"2","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_e252a4a89362","categoryId":"2","key":"sort","values":["__moreplay_all__","time","hits","score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_eb8c43d2f0fd","categoryId":"3","key":"class","values":["__moreplay_all__","情感","科幻","热血","推理","搞笑","冒险","萝莉","校园","动作","机战","运动","战争","少年","少女","社会","原创","亲子","益智","励志","其他"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","中国大陆","日本","美国","英国","西班牙","法国","其他"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_1a46a635d448","categoryId":"3","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_64bd6efb812c","categoryId":"3","key":"sort","values":["__moreplay_all__","time","hits","score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","中国大陆","中国台湾","美国","法国","英国","日本","韩国"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_6421f78f298b","categoryId":"4","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_c2dc7d8f0789","categoryId":"4","key":"sort","values":["__moreplay_all__","time","hits","score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a08b6615a536","categoryId":"44","key":"class","values":["__moreplay_all__","4喜剧","4爱情","4恐怖","4动作","4科幻","4剧情","4战争","4警匪","4犯罪","4古装","4奇幻","4武侠","4冒险","4枪战","4悬疑","4惊悚","4经典","4青春","4文艺","4微电影","4历史"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_76589fe532dc","categoryId":"44","key":"area","values":["__moreplay_all__","4中国大陆","4中国香港","4中国台湾","4美国","4西班牙","4法国","4英国","4日本","4韩国","4泰国","4德国","4印度","4意大利","4加拿大","4其他"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_6870640c4757","categoryId":"44","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_aeffb8341f55","categoryId":"44","key":"letter","values":["__moreplay_all__","4A","4B","4C","4D","4E","4F","4G","4H","4I","4J","4K","4L","4M","4N","4O","4P","4Q","4R","4S","4T","4U","4V","4W","4X","4Y","4Z","40-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_4a1a18a16d0d","categoryId":"44","key":"sort","values":["__moreplay_all__","4time","4hits","4score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a8e2506959c2","categoryId":"6","key":"class","values":["__moreplay_all__","男频","女频","都市","甜宠","年代","穿越","古装","亲情","奇幻","萌宝","重生","冒险","逆袭","虐恋","鉴宝","复仇","修仙"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_1958858bbbf0","categoryId":"6","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_ea3b81c5b71a","categoryId":"6","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a980301bf26a","categoryId":"6","key":"sort","values":["__moreplay_all__","time","hits","score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_30fcdfb7d1e6","categoryId":"5","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_124421c11da7","categoryId":"5","key":"sort","values":["__moreplay_all__","time","hits","score"],"omitValue":"__moreplay_all__"}],"nodejs_duoduo":[{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","/class/%E5%96%9C%E5%89%A7","/class/%E7%88%B1%E6%83%85","/class/%E6%81%90%E6%80%96","/class/%E5%8A%A8%E4%BD%9C","/class/%E7%A7%91%E5%B9%BB","/class/%E5%89%A7%E6%83%85","/class/%E6%88%98%E4%BA%89","/class/%E8%AD%A6%E5%8C%AA","/class/%E7%8A%AF%E7%BD%AA","/class/%E5%8A%A8%E7%94%BB","/class/%E5%A5%87%E5%B9%BB","/class/%E6%AD%A6%E4%BE%A0","/class/%E5%86%92%E9%99%A9","/class/%E6%9E%AA%E6%88%98","/class/%E6%82%AC%E7%96%91","/class/%E6%83%8A%E6%82%9A","/class/%E7%BB%8F%E5%85%B8","/class/%E9%9D%92%E6%98%A5","/class/%E6%96%87%E8%89%BA","/class/%E5%BE%AE%E7%94%B5%E5%BD%B1","/class/%E5%8F%A4%E8%A3%85","/class/%E5%8E%86%E5%8F%B2","/class/%E8%BF%90%E5%8A%A8","/class/%E5%86%9C%E6%9D%91","/class/%E5%84%BF%E7%AB%A5","/class/%E7%BD%91%E7%BB%9C%E7%94%B5%E5%BD%B1"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","/area/%E5%A4%A7%E9%99%86","/area/%E9%A6%99%E6%B8%AF","/area/%E5%8F%B0%E6%B9%BE","/area/%E7%BE%8E%E5%9B%BD","/area/%E6%B3%95%E5%9B%BD","/area/%E8%8B%B1%E5%9B%BD","/area/%E6%97%A5%E6%9C%AC","/area/%E9%9F%A9%E5%9B%BD","/area/%E5%BE%B7%E5%9B%BD","/area/%E6%B3%B0%E5%9B%BD","/area/%E5%8D%B0%E5%BA%A6","/area/%E6%84%8F%E5%A4%A7%E5%88%A9","/area/%E8%A5%BF%E7%8F%AD%E7%89%99","/area/%E5%8A%A0%E6%8B%BF%E5%A4%A7","/area/%E5%85%B6%E4%BB%96"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_6b576dd439a7","categoryId":"1","key":"lang","values":["__moreplay_all__","/lang/%E5%9B%BD%E8%AF%AD","/lang/%E8%8B%B1%E8%AF%AD","/lang/%E7%B2%A4%E8%AF%AD","/lang/%E9%97%BD%E5%8D%97%E8%AF%AD","/lang/%E9%9F%A9%E8%AF%AD","/lang/%E6%97%A5%E8%AF%AD","/lang/%E6%B3%95%E8%AF%AD","/lang/%E5%BE%B7%E8%AF%AD","/lang/%E5%85%B6%E5%AE%83"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","/year/2026","/year/2025","/year/2024","/year/2023","/year/2022","/year/2021","/year/2020","/year/2019","/year/2018","/year/2017","/year/2016","/year/2015","/year/2014","/year/2013","/year/2012","/year/2011","/year/2010","/year/2009","/year/2008","/year/2007","/year/2006"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_42cb19f486c7","categoryId":"1","key":"letter","values":["__moreplay_all__","/letter/A","/letter/B","/letter/C","/letter/D","/letter/E","/letter/F","/letter/G","/letter/H","/letter/I","/letter/J","/letter/K","/letter/L","/letter/M","/letter/N","/letter/O","/letter/P","/letter/Q","/letter/R","/letter/S","/letter/T","/letter/U","/letter/V","/letter/W","/letter/X","/letter/Y","/letter/Z","/letter/0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_22da9c97d302","categoryId":"1","key":"by","values":["__moreplay_all__","/by/time","/by/hits","/by/score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","/class/%E5%8F%A4%E8%A3%85","/class/%E6%88%98%E4%BA%89","/class/%E9%9D%92%E6%98%A5%E5%81%B6%E5%83%8F","/class/%E5%96%9C%E5%89%A7","/class/%E5%AE%B6%E5%BA%AD","/class/%E7%8A%AF%E7%BD%AA","/class/%E5%8A%A8%E4%BD%9C","/class/%E5%A5%87%E5%B9%BB","/class/%E5%89%A7%E6%83%85","/class/%E5%8E%86%E5%8F%B2","/class/%E7%BB%8F%E5%85%B8","/class/%E4%B9%A1%E6%9D%91","/class/%E6%83%85%E6%99%AF","/class/%E5%95%86%E6%88%98","/class/%E7%BD%91%E5%89%A7","/class/%E5%85%B6%E4%BB%96"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","/area/%E5%A4%A7%E9%99%86","/area/%E5%86%85%E5%9C%B0","/area/%E9%9F%A9%E5%9B%BD","/area/%E9%A6%99%E6%B8%AF","/area/%E5%8F%B0%E6%B9%BE","/area/%E6%97%A5%E6%9C%AC","/area/%E7%BE%8E%E5%9B%BD","/area/%E6%B3%B0%E5%9B%BD","/area/%E8%8B%B1%E5%9B%BD","/area/%E6%96%B0%E5%8A%A0%E5%9D%A1","/area/%E5%85%B6%E4%BB%96"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_575303f0dcdb","categoryId":"2","key":"lang","values":["__moreplay_all__","/lang/%E5%9B%BD%E8%AF%AD","/lang/%E8%8B%B1%E8%AF%AD","/lang/%E7%B2%A4%E8%AF%AD","/lang/%E9%97%BD%E5%8D%97%E8%AF%AD","/lang/%E9%9F%A9%E8%AF%AD","/lang/%E6%97%A5%E8%AF%AD","/lang/%E5%85%B6%E5%AE%83"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","/year/2026","/year/2025","/year/2024","/year/2023","/year/2022","/year/2021","/year/2020","/year/2019","/year/2018","/year/2017","/year/2016","/year/2015","/year/2014","/year/2013","/year/2012","/year/2011","/year/2010","/year/2009","/year/2008","/year/2007","/year/2006"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_cf431886e46f","categoryId":"2","key":"letter","values":["__moreplay_all__","/letter/A","/letter/B","/letter/C","/letter/D","/letter/E","/letter/F","/letter/G","/letter/H","/letter/I","/letter/J","/letter/K","/letter/L","/letter/M","/letter/N","/letter/O","/letter/P","/letter/Q","/letter/R","/letter/S","/letter/T","/letter/U","/letter/V","/letter/W","/letter/X","/letter/Y","/letter/Z","/letter/0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_736b25cc95b3","categoryId":"2","key":"by","values":["__moreplay_all__","/by/time","/by/hits","/by/score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a48d1355746e","categoryId":"4","key":"class","values":["__moreplay_all__","/class/%E6%83%85%E6%84%9F","/class/%E7%A7%91%E5%B9%BB","/class/%E7%83%AD%E8%A1%80","/class/%E6%8E%A8%E7%90%86","/class/%E6%90%9E%E7%AC%91","/class/%E5%86%92%E9%99%A9","/class/%E8%90%9D%E8%8E%89","/class/%E6%A0%A1%E5%9B%AD","/class/%E5%8A%A8%E4%BD%9C","/class/%E6%9C%BA%E6%88%98","/class/%E8%BF%90%E5%8A%A8","/class/%E6%88%98%E4%BA%89","/class/%E5%B0%91%E5%B9%B4","/class/%E5%B0%91%E5%A5%B3","/class/%E7%A4%BE%E4%BC%9A","/class/%E5%8E%9F%E5%88%9B","/class/%E4%BA%B2%E5%AD%90","/class/%E7%9B%8A%E6%99%BA","/class/%E5%8A%B1%E5%BF%97","/class/%E5%85%B6%E4%BB%96"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","/area/%E5%9B%BD%E4%BA%A7","/area/%E6%97%A5%E6%9C%AC","/area/%E6%AC%A7%E7%BE%8E","/area/%E5%85%B6%E4%BB%96"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_b82bb07beada","categoryId":"4","key":"lang","values":["__moreplay_all__","/lang/%E5%9B%BD%E8%AF%AD","/lang/%E8%8B%B1%E8%AF%AD","/lang/%E7%B2%A4%E8%AF%AD","/lang/%E9%97%BD%E5%8D%97%E8%AF%AD","/lang/%E9%9F%A9%E8%AF%AD","/lang/%E6%97%A5%E8%AF%AD","/lang/%E5%85%B6%E5%AE%83"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","/year/2026","/year/2025","/year/2024","/year/2023","/year/2022","/year/2021","/year/2020","/year/2019","/year/2018","/year/2017","/year/2016","/year/2015","/year/2014","/year/2013","/year/2012","/year/2011","/year/2010","/year/2009","/year/2008","/year/2007","/year/2006"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_6421f78f298b","categoryId":"4","key":"letter","values":["__moreplay_all__","/letter/A","/letter/B","/letter/C","/letter/D","/letter/E","/letter/F","/letter/G","/letter/H","/letter/I","/letter/J","/letter/K","/letter/L","/letter/M","/letter/N","/letter/O","/letter/P","/letter/Q","/letter/R","/letter/S","/letter/T","/letter/U","/letter/V","/letter/W","/letter/X","/letter/Y","/letter/Z","/letter/0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_822f7e22c618","categoryId":"4","key":"by","values":["__moreplay_all__","/by/time","/by/hits","/by/score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_703f8f1d0b16","categoryId":"5","key":"year","values":["__moreplay_all__","/year/2026","/year/2025","/year/2024","/year/2023","/year/2022","/year/2021","/year/2020","/year/2019","/year/2018","/year/2017","/year/2016","/year/2015","/year/2014","/year/2013","/year/2012","/year/2011","/year/2010","/year/2009","/year/2008","/year/2007","/year/2006"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_30fcdfb7d1e6","categoryId":"5","key":"letter","values":["__moreplay_all__","/letter/A","/letter/B","/letter/C","/letter/D","/letter/E","/letter/F","/letter/G","/letter/H","/letter/I","/letter/J","/letter/K","/letter/L","/letter/M","/letter/N","/letter/O","/letter/P","/letter/Q","/letter/R","/letter/S","/letter/T","/letter/U","/letter/V","/letter/W","/letter/X","/letter/Y","/letter/Z","/letter/0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_954ec06a2e1e","categoryId":"5","key":"by","values":["__moreplay_all__","/by/time","/by/hits","/by/score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_eb8c43d2f0fd","categoryId":"3","key":"class","values":["__moreplay_all__","/class/%E9%80%89%E7%A7%80","/class/%E6%83%85%E6%84%9F","/class/%E8%AE%BF%E8%B0%88","/class/%E6%92%AD%E6%8A%A5","/class/%E6%97%85%E6%B8%B8","/class/%E9%9F%B3%E4%B9%90","/class/%E7%BE%8E%E9%A3%9F","/class/%E7%BA%AA%E5%AE%9E","/class/%E6%9B%B2%E8%89%BA","/class/%E7%94%9F%E6%B4%BB","/class/%E6%B8%B8%E6%88%8F%E4%BA%92%E5%8A%A8","/class/%E8%B4%A2%E7%BB%8F","/class/%E6%B1%82%E8%81%8C"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","/area/%E5%86%85%E5%9C%B0","/area/%E6%B8%AF%E5%8F%B0","/area/%E6%97%A5%E9%9F%A9","/area/%E6%AC%A7%E7%BE%8E"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f5b24b05a04b","categoryId":"3","key":"lang","values":["__moreplay_all__","/lang/%E5%9B%BD%E8%AF%AD","/lang/%E8%8B%B1%E8%AF%AD","/lang/%E7%B2%A4%E8%AF%AD","/lang/%E9%97%BD%E5%8D%97%E8%AF%AD","/lang/%E9%9F%A9%E8%AF%AD","/lang/%E6%97%A5%E8%AF%AD","/lang/%E5%85%B6%E5%AE%83"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","/year/2026","/year/2025","/year/2024","/year/2023","/year/2022","/year/2021","/year/2020","/year/2019","/year/2018","/year/2017","/year/2016","/year/2015","/year/2014","/year/2013","/year/2012","/year/2011","/year/2010","/year/2009","/year/2008","/year/2007","/year/2006"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_1a46a635d448","categoryId":"3","key":"letter","values":["__moreplay_all__","/letter/A","/letter/B","/letter/C","/letter/D","/letter/E","/letter/F","/letter/G","/letter/H","/letter/I","/letter/J","/letter/K","/letter/L","/letter/M","/letter/N","/letter/O","/letter/P","/letter/Q","/letter/R","/letter/S","/letter/T","/letter/U","/letter/V","/letter/W","/letter/X","/letter/Y","/letter/Z","/letter/0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_e00a6fcc4256","categoryId":"3","key":"by","values":["__moreplay_all__","/by/time","/by/hits","/by/score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_028749fe7b66","categoryId":"20","key":"letter","values":["__moreplay_all__","/letter/A","/letter/B","/letter/C","/letter/D","/letter/E","/letter/F","/letter/G","/letter/H","/letter/I","/letter/J","/letter/K","/letter/L","/letter/M","/letter/N","/letter/O","/letter/P","/letter/Q","/letter/R","/letter/S","/letter/T","/letter/U","/letter/V","/letter/W","/letter/X","/letter/Y","/letter/Z","/letter/0-9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_9b0df30c5163","categoryId":"20","key":"by","values":["__moreplay_all__","/by/time","/by/hits","/by/score"],"omitValue":"__moreplay_all__"}],"nodejs_huajuan":[{"name":"sourceFilter_503837e37503","categoryId":"22","key":"year","values":["__moreplay_all__","/year/2026","/year/2025","/year/2024","/year/2023","/year/2022","/year/2021","/year/2020","/year/2019","/year/2018","/year/2017","/year/2016","/year/2015","/year/2014","/year/2013","/year/2012","/year/2011","/year/2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_4b0f223d0937","categoryId":"22","key":"letter","values":["__moreplay_all__","/letter/A","/letter/B","/letter/C","/letter/D","/letter/E","/letter/F","/letter/G","/letter/H","/letter/I","/letter/J","/letter/K","/letter/L","/letter/M","/letter/N","/letter/O","/letter/P","/letter/Q","/letter/R","/letter/S","/letter/T","/letter/U","/letter/V","/letter/W","/letter/X","/letter/Y","/letter/Z","/letter/0-9"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_7af4c2b48741","categoryId":"22","key":"by","values":["__moreplay_all__","/by/time","/by/hits","/by/score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","/class/%E5%96%9C%E5%89%A7","/class/%E7%88%B1%E6%83%85","/class/%E6%81%90%E6%80%96","/class/%E5%8A%A8%E4%BD%9C","/class/%E7%A7%91%E5%B9%BB","/class/%E5%89%A7%E6%83%85","/class/%E6%88%98%E4%BA%89","/class/%E8%AD%A6%E5%8C%AA","/class/%E7%8A%AF%E7%BD%AA","/class/%E5%8A%A8%E7%94%BB","/class/%E5%A5%87%E5%B9%BB","/class/%E6%AD%A6%E4%BE%A0","/class/%E5%86%92%E9%99%A9","/class/%E6%9E%AA%E6%88%98","/class/%E6%82%AC%E7%96%91","/class/%E6%83%8A%E6%82%9A","/class/%E7%BB%8F%E5%85%B8","/class/%E9%9D%92%E6%98%A5","/class/%E6%96%87%E8%89%BA","/class/%E5%BE%AE%E7%94%B5%E5%BD%B1","/class/%E5%8F%A4%E8%A3%85","/class/%E5%8E%86%E5%8F%B2","/class/%E8%BF%90%E5%8A%A8","/class/%E5%86%9C%E6%9D%91","/class/%E5%84%BF%E7%AB%A5","/class/%E7%BD%91%E7%BB%9C%E7%94%B5%E5%BD%B1"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","/area/%E5%A4%A7%E9%99%86","/area/%E9%A6%99%E6%B8%AF","/area/%E5%8F%B0%E6%B9%BE","/area/%E7%BE%8E%E5%9B%BD","/area/%E6%B3%95%E5%9B%BD","/area/%E8%8B%B1%E5%9B%BD","/area/%E6%97%A5%E6%9C%AC","/area/%E9%9F%A9%E5%9B%BD","/area/%E5%BE%B7%E5%9B%BD","/area/%E6%B3%B0%E5%9B%BD","/area/%E5%8D%B0%E5%BA%A6","/area/%E6%84%8F%E5%A4%A7%E5%88%A9","/area/%E8%A5%BF%E7%8F%AD%E7%89%99","/area/%E5%8A%A0%E6%8B%BF%E5%A4%A7","/area/%E5%85%B6%E4%BB%96"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6b576dd439a7","categoryId":"1","key":"lang","values":["__moreplay_all__","/lang/%E5%9B%BD%E8%AF%AD","/lang/%E8%8B%B1%E8%AF%AD","/lang/%E7%B2%A4%E8%AF%AD","/lang/%E9%97%BD%E5%8D%97%E8%AF%AD","/lang/%E9%9F%A9%E8%AF%AD","/lang/%E6%97%A5%E8%AF%AD","/lang/%E6%B3%95%E8%AF%AD","/lang/%E5%BE%B7%E8%AF%AD","/lang/%E5%85%B6%E5%AE%83"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","/year/2026","/year/2025","/year/2024","/year/2023","/year/2022","/year/2021","/year/2020","/year/2019","/year/2018","/year/2017","/year/2016","/year/2015","/year/2014","/year/2013","/year/2012","/year/2011","/year/2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_42cb19f486c7","categoryId":"1","key":"letter","values":["__moreplay_all__","/letter/A","/letter/B","/letter/C","/letter/D","/letter/E","/letter/F","/letter/G","/letter/H","/letter/I","/letter/J","/letter/K","/letter/L","/letter/M","/letter/N","/letter/O","/letter/P","/letter/Q","/letter/R","/letter/S","/letter/T","/letter/U","/letter/V","/letter/W","/letter/X","/letter/Y","/letter/Z","/letter/0-9"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_22da9c97d302","categoryId":"1","key":"by","values":["__moreplay_all__","/by/time","/by/hits","/by/score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","/class/%E5%8F%A4%E8%A3%85","/class/%E6%88%98%E4%BA%89","/class/%E9%9D%92%E6%98%A5%E5%81%B6%E5%83%8F","/class/%E5%96%9C%E5%89%A7","/class/%E5%AE%B6%E5%BA%AD","/class/%E7%8A%AF%E7%BD%AA","/class/%E5%8A%A8%E4%BD%9C","/class/%E5%A5%87%E5%B9%BB","/class/%E5%89%A7%E6%83%85","/class/%E5%8E%86%E5%8F%B2","/class/%E7%BB%8F%E5%85%B8","/class/%E4%B9%A1%E6%9D%91","/class/%E6%83%85%E6%99%AF","/class/%E5%95%86%E6%88%98","/class/%E7%BD%91%E5%89%A7","/class/%E5%85%B6%E4%BB%96"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","/area/%E5%86%85%E5%9C%B0","/area/%E9%9F%A9%E5%9B%BD","/area/%E9%A6%99%E6%B8%AF","/area/%E5%8F%B0%E6%B9%BE","/area/%E6%97%A5%E6%9C%AC","/area/%E7%BE%8E%E5%9B%BD","/area/%E6%B3%B0%E5%9B%BD","/area/%E8%8B%B1%E5%9B%BD","/area/%E6%96%B0%E5%8A%A0%E5%9D%A1","/area/%E5%85%B6%E4%BB%96"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_575303f0dcdb","categoryId":"2","key":"lang","values":["__moreplay_all__","/lang/%E5%9B%BD%E8%AF%AD","/lang/%E8%8B%B1%E8%AF%AD","/lang/%E7%B2%A4%E8%AF%AD","/lang/%E9%97%BD%E5%8D%97%E8%AF%AD","/lang/%E9%9F%A9%E8%AF%AD","/lang/%E6%97%A5%E8%AF%AD","/lang/%E5%85%B6%E5%AE%83"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","/year/2026","/year/2025","/year/2024","/year/2023","/year/2022","/year/2021","/year/2020","/year/2019","/year/2018","/year/2017","/year/2016","/year/2015","/year/2014","/year/2013","/year/2012","/year/2011","/year/2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_cf431886e46f","categoryId":"2","key":"letter","values":["__moreplay_all__","/letter/A","/letter/B","/letter/C","/letter/D","/letter/E","/letter/F","/letter/G","/letter/H","/letter/I","/letter/J","/letter/K","/letter/L","/letter/M","/letter/N","/letter/O","/letter/P","/letter/Q","/letter/R","/letter/S","/letter/T","/letter/U","/letter/V","/letter/W","/letter/X","/letter/Y","/letter/Z","/letter/0-9"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_736b25cc95b3","categoryId":"2","key":"by","values":["__moreplay_all__","/by/time","/by/hits","/by/score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","/area/%E5%86%85%E5%9C%B0","/area/%E6%B8%AF%E5%8F%B0","/area/%E6%97%A5%E9%9F%A9","/area/%E6%AC%A7%E7%BE%8E"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f5b24b05a04b","categoryId":"3","key":"lang","values":["__moreplay_all__","/lang/%E5%9B%BD%E8%AF%AD","/lang/%E8%8B%B1%E8%AF%AD","/lang/%E7%B2%A4%E8%AF%AD","/lang/%E9%97%BD%E5%8D%97%E8%AF%AD","/lang/%E9%9F%A9%E8%AF%AD","/lang/%E6%97%A5%E8%AF%AD","/lang/%E5%85%B6%E5%AE%83"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","/year/2026","/year/2025","/year/2024","/year/2023","/year/2022","/year/2021","/year/2020","/year/2019","/year/2018","/year/2017","/year/2016","/year/2015","/year/2014","/year/2013","/year/2012","/year/2011","/year/2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1a46a635d448","categoryId":"3","key":"letter","values":["__moreplay_all__","/letter/A","/letter/B","/letter/C","/letter/D","/letter/E","/letter/F","/letter/G","/letter/H","/letter/I","/letter/J","/letter/K","/letter/L","/letter/M","/letter/N","/letter/O","/letter/P","/letter/Q","/letter/R","/letter/S","/letter/T","/letter/U","/letter/V","/letter/W","/letter/X","/letter/Y","/letter/Z","/letter/0-9"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_e00a6fcc4256","categoryId":"3","key":"by","values":["__moreplay_all__","/by/time","/by/hits","/by/score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_562277aad6c8","categoryId":"21","key":"class","values":["__moreplay_all__","/class/%E6%83%85%E6%84%9F","/class/%E7%A7%91%E5%B9%BB","/class/%E7%83%AD%E8%A1%80","/class/%E6%8E%A8%E7%90%86","/class/%E6%90%9E%E7%AC%91","/class/%E5%86%92%E9%99%A9","/class/%E8%90%9D%E8%8E%89","/class/%E6%A0%A1%E5%9B%AD","/class/%E5%8A%A8%E4%BD%9C","/class/%E6%9C%BA%E6%88%98","/class/%E8%BF%90%E5%8A%A8","/class/%E6%88%98%E4%BA%89","/class/%E5%B0%91%E5%B9%B4","/class/%E5%B0%91%E5%A5%B3","/class/%E7%A4%BE%E4%BC%9A","/class/%E5%8E%9F%E5%88%9B","/class/%E4%BA%B2%E5%AD%90","/class/%E7%9B%8A%E6%99%BA","/class/%E5%8A%B1%E5%BF%97","/class/%E5%85%B6%E4%BB%96"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_443b7fe0e080","categoryId":"21","key":"area","values":["__moreplay_all__","/area/%E5%9B%BD%E4%BA%A7","/area/%E6%97%A5%E6%9C%AC","/area/%E6%AC%A7%E7%BE%8E","/area/%E5%85%B6%E4%BB%96"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b2591fecdb81","categoryId":"21","key":"lang","values":["__moreplay_all__","/lang/%E5%9B%BD%E8%AF%AD","/lang/%E8%8B%B1%E8%AF%AD","/lang/%E7%B2%A4%E8%AF%AD","/lang/%E9%97%BD%E5%8D%97%E8%AF%AD","/lang/%E9%9F%A9%E8%AF%AD","/lang/%E6%97%A5%E8%AF%AD","/lang/%E5%85%B6%E5%AE%83"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_0fb3baa235ae","categoryId":"21","key":"year","values":["__moreplay_all__","/year/2026","/year/2025","/year/2024","/year/2023","/year/2022","/year/2021","/year/2020","/year/2019","/year/2018","/year/2017","/year/2016","/year/2015","/year/2014","/year/2013","/year/2012","/year/2011","/year/2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_816656d87744","categoryId":"21","key":"letter","values":["__moreplay_all__","/letter/A","/letter/B","/letter/C","/letter/D","/letter/E","/letter/F","/letter/G","/letter/H","/letter/I","/letter/J","/letter/K","/letter/L","/letter/M","/letter/N","/letter/O","/letter/P","/letter/Q","/letter/R","/letter/S","/letter/T","/letter/U","/letter/V","/letter/W","/letter/X","/letter/Y","/letter/Z","/letter/0-9"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_bbe826cb5fa3","categoryId":"21","key":"by","values":["__moreplay_all__","/by/time","/by/hits","/by/score"],"omitValue":"__moreplay_all__"}],"nodejs_guanying":[{"name":"sourceFilter_58bc034c1eb0","categoryId":"mv","key":"genre","values":["__moreplay_all__","剧情","科幻","动作","喜剧","爱情","冒险","动画","恐怖","惊悚","战争","传记","纪录","犯罪","悬疑","家庭","短片"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_48a9b8e84818","categoryId":"mv","key":"year","values":["__moreplay_all__","3","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","1"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8a33b139e657","categoryId":"mv","key":"region","values":["__moreplay_all__","海外","欧美","亚洲","美国","日本","韩国","大陆","香港","台湾"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6ad3eff000ec","categoryId":"mv","key":"lang","values":["__moreplay_all__","英语","国语","粤语","日语","韩语","无对白"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_9283cde5068b","categoryId":"mv","key":"sort","values":["__moreplay_all__","uptime","date","score","rand"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_205e45f5bccd","categoryId":"mv","key":"quality","values":["__moreplay_all__","720P","1080P","4K","BD","HDR","DV","原盘"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1f03f24a57e9","categoryId":"mv","key":"status","values":["__moreplay_all__","预告","抢先版"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_413cec159029","categoryId":"mv","key":"res","values":["__moreplay_all__","在线","网盘"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_65e6d870d2a4","categoryId":"tv","key":"genre","values":["__moreplay_all__","剧情","科幻","动作","喜剧","爱情","冒险","动画","恐怖","惊悚","战争","传记","纪录","犯罪","悬疑","家庭","短片"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_958e5026a280","categoryId":"tv","key":"year","values":["__moreplay_all__","3","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","1"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_609e55cdeaec","categoryId":"tv","key":"region","values":["__moreplay_all__","海外","欧美","亚洲","美国","日本","韩国","大陆","香港","台湾"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_245d770c6fe7","categoryId":"tv","key":"lang","values":["__moreplay_all__","英语","国语","粤语","日语","韩语","无对白"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_304004dda394","categoryId":"tv","key":"sort","values":["__moreplay_all__","uptime","date","score","rand"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_be59b39eac10","categoryId":"tv","key":"quality","values":["__moreplay_all__","720P","1080P","4K","BD","HDR","DV","原盘"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_7cf2ebaac546","categoryId":"tv","key":"status","values":["__moreplay_all__","预告","连载","完结"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_9e00de9ffc3b","categoryId":"tv","key":"res","values":["__moreplay_all__","在线","网盘"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_fff3a0e8cc8f","categoryId":"ac","key":"genre","values":["__moreplay_all__","剧情","萌系","科幻","日常","战斗","游戏","搞笑","恋爱","冒险","儿童","音乐","奇幻","悬疑","运动"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_aa02567e602d","categoryId":"ac","key":"year","values":["__moreplay_all__","3","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","1"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_c1e6f7af608c","categoryId":"ac","key":"region","values":["__moreplay_all__","海外","欧美","亚洲","美国","日本","韩国","大陆","香港","台湾"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b5f9bbbf9a8f","categoryId":"ac","key":"lang","values":["__moreplay_all__","英语","国语","粤语","日语","韩语","无对白"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_5351c3403f3b","categoryId":"ac","key":"sort","values":["__moreplay_all__","uptime","date","score","rand"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_ebb9598b551e","categoryId":"ac","key":"quality","values":["__moreplay_all__","720P","1080P","4K","BD","HDR","DV","原盘"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_0f28dac1e894","categoryId":"ac","key":"status","values":["__moreplay_all__","预告","连载","完结"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6a5c992dbc93","categoryId":"ac","key":"res","values":["__moreplay_all__","在线","网盘"],"emptyValue":"__moreplay_all__"}],"nodejs_libvio":[{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","美国","日本","韩国","英国","法国","泰国","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6b576dd439a7","categoryId":"1","key":"lang","values":["__moreplay_all__","国语","英语","粤语","日语","韩语"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_22da9c97d302","categoryId":"1","key":"by","values":["__moreplay_all__","time","hits","score"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","美国","日本","韩国","英国","法国","泰国","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_575303f0dcdb","categoryId":"2","key":"lang","values":["__moreplay_all__","国语","英语","粤语","日语","韩语"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_736b25cc95b3","categoryId":"2","key":"by","values":["__moreplay_all__","time","hits","score"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","美国","日本","韩国","英国","法国","泰国","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b82bb07beada","categoryId":"4","key":"lang","values":["__moreplay_all__","国语","英语","粤语","日语","韩语"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_822f7e22c618","categoryId":"4","key":"by","values":["__moreplay_all__","time","hits","score"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_7159abc5e558","categoryId":"15","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","美国","日本","韩国","英国","法国","泰国","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a0e4e5fbab7d","categoryId":"15","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f23bdca128ee","categoryId":"15","key":"lang","values":["__moreplay_all__","国语","英语","粤语","日语","韩语"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b922741bb012","categoryId":"15","key":"by","values":["__moreplay_all__","time","hits","score"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b71a62926d02","categoryId":"16","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","美国","日本","韩国","英国","法国","泰国","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_08c086457be0","categoryId":"16","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_9fdf312afd7a","categoryId":"16","key":"lang","values":["__moreplay_all__","国语","英语","粤语","日语","韩语"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_0e3040adf30e","categoryId":"16","key":"by","values":["__moreplay_all__","time","hits","score"],"emptyValue":"__moreplay_all__"}],"nodejs_pianku":[],"nodejs_woniu4k":[],"nodejs_zhinan4k":[],"nodejs_jutou":[],"nodejs_pan123ziyuan":[],"nodejs_yidong4k":[],"nodejs_guazi":[{"name":"sourceFilter_c63e5bd15738","categoryId":"1","key":"sub","values":["__moreplay_all__","5","29","6","7","8","9","10","11","36","20","38","61"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_b089a4534290","categoryId":"2","key":"sub","values":["__moreplay_all__","12","13","14","15","16","17","18","19","69"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_cdbb4fa107dd","categoryId":"3","key":"sub","values":["__moreplay_all__","30","31","33"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_404a1c47a15d","categoryId":"4","key":"sub","values":["__moreplay_all__","22","23","24","25"],"omitValue":"__moreplay_all__"}],"nodejs_juzhi":[],"nodejs_wexDuBoKu":[{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","喜剧","爱情","恐怖","动作","科幻","剧情","警匪","战争","犯罪","动画","奇幻","武侠","冒险","悬疑","惊悚","古装","同性"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","大陆","香港","台湾","韩国","英国","法国","加拿大","澳大利亚"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2025","2024","2023","2022","2021","2020","2019"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_6b576dd439a7","categoryId":"1","key":"lang","values":["__moreplay_all__","国语","粤语","韩语","英语","法语"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_42cb19f486c7","categoryId":"1","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0~9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_22da9c97d302","categoryId":"1","key":"by","values":["__moreplay_all__","人气","评分"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","悬疑","武侠","科幻","都市","爱情","古装","战争","青春","偶像","喜剧","家庭","奇幻","剧情","乡村","年代","警匪","谍战","历险","罪案","宫廷","经典","动作","惊悚","历史","穿越","同性"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","大陆","香港","台湾","韩国","日本","新加坡","泰国"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2025","2024","2023","2022","2021","2020","2019","2018","2017","更早"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_575303f0dcdb","categoryId":"2","key":"lang","values":["__moreplay_all__","国语","粤语","韩语","泰语","日语"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_cf431886e46f","categoryId":"2","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0~9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_736b25cc95b3","categoryId":"2","key":"by","values":["__moreplay_all__","人气","评分"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_eb8c43d2f0fd","categoryId":"3","key":"class","values":["__moreplay_all__","真人秀","选秀","竞演","情感","旅游","音乐","美食","纪实","生活","游戏互动","竞技","搞笑","脱口秀"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","大陆","韩国"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","2025","2024","2023","2022","2021","2020","2019","更早"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f5b24b05a04b","categoryId":"3","key":"lang","values":["__moreplay_all__","国语","韩语"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_1a46a635d448","categoryId":"3","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0~9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_e00a6fcc4256","categoryId":"3","key":"by","values":["__moreplay_all__","人气","评分"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a48d1355746e","categoryId":"4","key":"class","values":["__moreplay_all__","悬疑","武侠","科幻","都市","爱情","古装","战争","青春","偶像","喜剧","家庭","奇幻","剧情","乡村","年代","警匪","谍战","历险","罪案","宫廷","经典","动作","惊悚","历史","穿越","同性"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","大陆","香港","台湾","韩国","日本","新加坡","泰国"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","2025","2024","2023","2022","2021","2020","2019","2018","2017","更早"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_b82bb07beada","categoryId":"4","key":"lang","values":["__moreplay_all__","国语","粤语","韩语","泰语","日语"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_6421f78f298b","categoryId":"4","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0~9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_822f7e22c618","categoryId":"4","key":"by","values":["__moreplay_all__","人气","评分"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_562277aad6c8","categoryId":"21","key":"class","values":["__moreplay_all__","悬疑","武侠","科幻","都市","爱情","古装","战争","青春","偶像","喜剧","家庭","奇幻","剧情","乡村","年代","警匪","谍战","历险","罪案","宫廷","经典","动作","惊悚","历史","穿越","同性"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_443b7fe0e080","categoryId":"21","key":"area","values":["__moreplay_all__","大陆","香港","台湾","韩国","日本","新加坡","泰国"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_0fb3baa235ae","categoryId":"21","key":"year","values":["__moreplay_all__","2025","2024","2023","2022","2021","2020","2019","2018","2017","更早"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_b2591fecdb81","categoryId":"21","key":"lang","values":["__moreplay_all__","国语","粤语","韩语","泰语","日语"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_816656d87744","categoryId":"21","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0~9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_bbe826cb5fa3","categoryId":"21","key":"by","values":["__moreplay_all__","人气","评分"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_241519741591","categoryId":"20","key":"class","values":["__moreplay_all__","悬疑","武侠","科幻","都市","爱情","古装","战争","青春","偶像","喜剧","家庭","奇幻","剧情","乡村","年代","警匪","谍战","历险","罪案","宫廷","经典","动作","惊悚","历史","穿越","同性"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_791043864d3c","categoryId":"20","key":"area","values":["__moreplay_all__","大陆","香港","台湾","韩国","日本","新加坡","泰国"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_d1ba0fe1b95b","categoryId":"20","key":"year","values":["__moreplay_all__","2025","2024","2023","2022","2021","2020","2019","2018","2017","更早"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a9e46923305f","categoryId":"20","key":"lang","values":["__moreplay_all__","国语","粤语","韩语","泰语","日语"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_028749fe7b66","categoryId":"20","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0~9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_9b0df30c5163","categoryId":"20","key":"by","values":["__moreplay_all__","人气","评分"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_ed56ad5198f9","categoryId":"13","key":"class","values":["__moreplay_all__","悬疑","武侠","科幻","都市","爱情","古装","战争","青春","偶像","喜剧","家庭","奇幻","剧情","乡村","年代","警匪","谍战","历险","罪案","宫廷","经典","动作","惊悚","历史","穿越","同性"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_26a8ae474da8","categoryId":"13","key":"area","values":["__moreplay_all__","大陆","香港","台湾","韩国","日本","新加坡","泰国"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_2b8a93dd3ed3","categoryId":"13","key":"year","values":["__moreplay_all__","2025","2024","2023","2022","2021","2020","2019","2018","2017","更早"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_2f586e37eb2e","categoryId":"13","key":"lang","values":["__moreplay_all__","国语","粤语","韩语","泰语","日语"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_0ee79a8d7ca2","categoryId":"13","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0~9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_bbc09f7c6576","categoryId":"13","key":"by","values":["__moreplay_all__","人气","评分"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8545af69759e","categoryId":"15","key":"class","values":["__moreplay_all__","悬疑","武侠","科幻","都市","爱情","古装","战争","青春","偶像","喜剧","家庭","奇幻","剧情","乡村","年代","警匪","谍战","历险","罪案","宫廷","经典","动作","惊悚","历史","穿越","同性"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_7159abc5e558","categoryId":"15","key":"area","values":["__moreplay_all__","大陆","香港","台湾","韩国","日本","新加坡","泰国"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a0e4e5fbab7d","categoryId":"15","key":"year","values":["__moreplay_all__","2025","2024","2023","2022","2021","2020","2019","2018","2017","更早"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f23bdca128ee","categoryId":"15","key":"lang","values":["__moreplay_all__","国语","粤语","韩语","泰语","日语"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a2a2b59ae6e9","categoryId":"15","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0~9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_b922741bb012","categoryId":"15","key":"by","values":["__moreplay_all__","人气","评分"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1568eae73aa5","categoryId":"14","key":"class","values":["__moreplay_all__","悬疑","武侠","科幻","都市","爱情","古装","战争","青春","偶像","喜剧","家庭","奇幻","剧情","乡村","年代","警匪","谍战","历险","罪案","宫廷","经典","动作","惊悚","历史","穿越","同性"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_edb0c13c2288","categoryId":"14","key":"area","values":["__moreplay_all__","大陆","香港","台湾","韩国","日本","新加坡","泰国"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f46f652df602","categoryId":"14","key":"year","values":["__moreplay_all__","2025","2024","2023","2022","2021","2020","2019","2018","2017","更早"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_dda490ed3bbb","categoryId":"14","key":"lang","values":["__moreplay_all__","国语","粤语","韩语","泰语","日语"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_b67192f1c4d1","categoryId":"14","key":"letter","values":["__moreplay_all__","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","0~9"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_95f9bdae95f2","categoryId":"14","key":"by","values":["__moreplay_all__","人气","评分"],"emptyValue":"__moreplay_all__"}],"nodejs_wexYueYue":[{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","爱情","喜剧","悬疑","犯罪","古装","惊悚","奇幻","动作","家庭","科幻","灾难","同性","历史","战争","短片","剧情","冒险","恐怖","纪录片","武侠","传记","真人秀","运动","音乐","动画","情色"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","内地","美国","中国香港","中国台湾","韩国","日本","印度","泰国","法国","英国","德国","新加坡","其它"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2027","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2006","2005","2004"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_e252a4a89362","categoryId":"2","key":"sort","values":["__moreplay_all__","最热","最近更新","最新上线","评分","日榜","周榜","月榜"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","喜剧","动作","爱情","惊悚","恐怖","犯罪","悬疑","科幻","奇幻","冒险","灾难","战争","家庭","古装","历史","传记","动画","武侠","同性","音乐","运动","纪录片","短片","儿童","歌舞","西部","戏曲","真人秀","黑色电影","脱口秀","剧情"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","内地","美国","中国香港","中国台湾","韩国","日本","印度","泰国","法国","英国","德国","新加坡","其它"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2027","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_99b2e3c48a4e","categoryId":"1","key":"sort","values":["__moreplay_all__","最热","最近更新","最新上线","评分","日榜","周榜","月榜"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_eb8c43d2f0fd","categoryId":"3","key":"class","values":["__moreplay_all__","真人秀","音乐","脱口秀","纪录片","喜剧","爱情","纪录","歌舞","剧情","运动","家庭","冒险","戏曲","历史"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","内地","美国","中国香港","中国台湾","韩国","日本","印度","泰国","法国","英国","德国","新加坡","其它"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","2027","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_64bd6efb812c","categoryId":"3","key":"sort","values":["__moreplay_all__","最热","最近更新","最新上线","评分","日榜","周榜","月榜"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a48d1355746e","categoryId":"4","key":"class","values":["__moreplay_all__","冒险","喜剧","剧情","动作","科幻","玄幻","爱情","家庭","恐怖","惊悚","战争","奇幻","历史","儿童","古装"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","内地","美国","中国香港","中国台湾","韩国","日本","印度","泰国","法国","英国","德国","新加坡","其它"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","2027","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_c2dc7d8f0789","categoryId":"4","key":"sort","values":["__moreplay_all__","最热","最近更新","最新上线","评分","日榜","周榜","月榜"],"omitValue":"__moreplay_all__"}],"nodejs_wencai":[],"nodejs_appv7dashixiong":[{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","喜剧","爱情","恐怖","动作","科幻","剧情","战争","警匪","犯罪","动画","奇幻","武侠","冒险","枪战","悬疑","惊悚","经典","青春","文艺","微电影","古装","历史","运动","农村","儿童","网络电影"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","法国","英国","日本","韩国","德国","泰国","印度","意大利","西班牙","加拿大","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6b576dd439a7","categoryId":"1","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b428f192b09d","categoryId":"1","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","古装","战争","青春偶像","喜剧","家庭","犯罪","动作","奇幻","剧情","历史","经典","乡村","情景","商战","网剧","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","内地","韩国","香港","台湾","日本","美国","泰国","英国","新加坡","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_575303f0dcdb","categoryId":"2","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_68ce0d39a318","categoryId":"2","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_eb8c43d2f0fd","categoryId":"3","key":"class","values":["__moreplay_all__","选秀","情感","访谈","播报","旅游","音乐","美食","纪实","曲艺","生活","游戏互动","财经","求职"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","内地","港台","日韩","欧美"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f5b24b05a04b","categoryId":"3","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_85f07d3d548b","categoryId":"3","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a48d1355746e","categoryId":"4","key":"class","values":["__moreplay_all__","情感","科幻","热血","推理","搞笑","冒险","萝莉","校园","动作","机战","运动","战争","少年","少女","社会","原创","亲子","益智","励志","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","国产","日本","欧美","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b82bb07beada","categoryId":"4","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_96aeae5a2848","categoryId":"4","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_4d6c820d9f87","categoryId":"63","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_395f4f298848","categoryId":"63","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a11809e4edb9","categoryId":"64","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_76621f26b3ea","categoryId":"62","key":"area","values":["__moreplay_all__","国产","日本","欧美","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_89f670eb9738","categoryId":"62","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6da9c3777380","categoryId":"62","key":"year","values":["__moreplay_all__","2026","2025","2024","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f2b6d99e9d96","categoryId":"62","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_2109c526a51e","categoryId":"58","key":"class","values":["__moreplay_all__","央视","卫视","地方","香港","台湾","澳门","日本","韩国","其他国家"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_40c0975c3a85","categoryId":"58","key":"area","values":["__moreplay_all__","大陆","香港","台湾","澳门","日本","韩国","其他国家"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_76144ffcb6cb","categoryId":"58","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"}],"nodejs_appv7fenzhu":[{"name":"sourceFilter_241519741591","categoryId":"20","key":"class","values":["__moreplay_all__","喜剧","爱情","恐怖","动作","科幻","剧情","战争","警匪","犯罪","动画","奇幻","武侠","冒险","枪战","悬疑","惊悚","经典","青春","文艺","微电影","古装","历史","运动","农村","儿童","网络电影"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_791043864d3c","categoryId":"20","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","法国","英国","日本","韩国","德国","泰国","印度","意大利","西班牙","加拿大","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a9e46923305f","categoryId":"20","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_d1ba0fe1b95b","categoryId":"20","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_476de81d8660","categoryId":"20","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_3818102b1b7f","categoryId":"30","key":"class","values":["__moreplay_all__","古装","战争","青春偶像","喜剧","家庭","犯罪","动作","奇幻","剧情","历史","经典","乡村","情景","商战","网剧","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2210cd4a9872","categoryId":"30","key":"area","values":["__moreplay_all__","内地","韩国","香港","台湾","日本","美国","泰国","英国","新加坡","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_e4732adcf778","categoryId":"30","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_59663f261771","categoryId":"30","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6727f72e52f3","categoryId":"30","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_d2d0d4c368b8","categoryId":"36","key":"class","values":["__moreplay_all__","选秀","情感","访谈","播报","旅游","音乐","美食","纪实","曲艺","生活","游戏互动","财经","求职"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_bfa7663f2889","categoryId":"36","key":"area","values":["__moreplay_all__","内地","港台","日韩","欧美"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_30a30c106989","categoryId":"36","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a44bec724a4b","categoryId":"36","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a062bb01d186","categoryId":"36","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_9294819b5ad9","categoryId":"37","key":"class","values":["__moreplay_all__","情感","科幻","热血","推理","搞笑","冒险","萝莉","校园","动作","机战","运动","战争","少年","少女","社会","原创","亲子","益智","励志","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_306931b138e3","categoryId":"37","key":"area","values":["__moreplay_all__","国产","日本","欧美","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_375fe6348d0e","categoryId":"37","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2f9056148ec2","categoryId":"37","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1eaf28b76374","categoryId":"37","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_450a4adbcd4c","categoryId":"43","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_8d2ef6225c0e","categoryId":"38","key":"area","values":["__moreplay_all__","内地","韩国","香港","台湾","日本","美国","泰国","英国","新加坡","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b201bb8f1c7a","categoryId":"38","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_439cd23d8d3a","categoryId":"38","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_e91be62f783a","categoryId":"38","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f685e284ae15","categoryId":"41","key":"class","values":["__moreplay_all__","逆袭","霸总","现代言情","打脸虐渣","豪门恩怨","神豪","马甲","都市日常","战神归来","小人物","女性成长","大女主","穿越","都市修仙","强者回归","亲情","古装","重生","闪婚","赘婿逆袭","虐恋","追妻","天下无敌","家庭伦理","萌宝","古风权谋","职场","奇幻脑洞","异能","无敌神医","古风言情","传承觉醒","现言甜宠","奇幻爱情","乡村","历史古代","王妃","高手下山","娱乐圈","强强联合","破镜重圆","暗恋成真","民国","欢喜冤家","系统","真假千金","龙王","校园","穿书","女帝","团宠","年代爱情","玄幻仙侠","青梅竹马","悬疑推理","皇后","替身","大叔","喜剧","剧情"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_bfb814969b30","categoryId":"41","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_7ee68fa3bca2","categoryId":"41","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_858d6eacdf4c","categoryId":"42","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"}],"nodejs_appv7zhuijudaren":[{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","喜剧","古装","家庭","犯罪","动作","奇幻","武侠","爱情","青春","悬疑","惊悚","科幻","警匪","谍战","商战","偶像","军事","神话","战争","青春偶像","剧情","历史","经典","乡村","情景","网剧","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","大陆","韩国","香港","台湾","日本","美国","泰国","英国","新加坡","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_575303f0dcdb","categoryId":"2","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999","1998","1997","1996"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_68ce0d39a318","categoryId":"2","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","喜剧","爱情","恐怖","动作","科幻","剧情","战争","警匪","犯罪","动画","奇幻","武侠","冒险","枪战","悬疑","惊悚","谍战","灾难","经典青春","文艺","微电影","古装","历史","运动","农村","儿童","网络电影","歌舞","传记","纪录","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","法国","英国","日本","韩国","德国","泰国","印度","意大利","西班牙","加拿大","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6b576dd439a7","categoryId":"1","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999","1998","1997","1996"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b428f192b09d","categoryId":"1","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a48d1355746e","categoryId":"4","key":"class","values":["__moreplay_all__","情感","科幻","热血","推理","搞笑","冒险","萝莉","校园","动作","机战","运动","战争","少年","少女","社会","原创","亲子","益智","励志","格斗","恋爱","美少女","LOLI","神魔","真人","青春","魔法","神话","竞技","童话","教育","剧情","历史","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","韩国","日本","法国","英国","德国","泰国","印度","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b82bb07beada","categoryId":"4","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999","1998","1997","1996"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_96aeae5a2848","categoryId":"4","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_eb8c43d2f0fd","categoryId":"3","key":"class","values":["__moreplay_all__","脱口秀","真人秀","搞笑","访谈","生活","晚会","美食","游戏","亲子","旅游","文化","体育","时尚","纪实","益智","演艺","歌舞","音乐","播报","选秀","情感","曲艺","游戏互动","财经","求职"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","韩国","日本","法国","英国","德国","泰国","印度","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f5b24b05a04b","categoryId":"3","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999","1998","1997","1996"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_85f07d3d548b","categoryId":"3","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_c40acafe9df8","categoryId":"27","key":"class","values":["__moreplay_all__","人物","军事","历史","自然","探险","科技","文化","刑侦","社会","旅游","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a8b313dd5b6c","categoryId":"27","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","韩国","日本","法国","英国","德国","泰国","印度","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_106b264c2ea5","categoryId":"27","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_5047d0dbbd41","categoryId":"27","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","20002024","2000","1999","1998","1997","1996"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f2d2d46720f1","categoryId":"27","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_744c6973b593","categoryId":"28","key":"class","values":["__moreplay_all__","喜剧","古装","家庭","犯罪","动作","奇幻","武侠","爱情","青春","悬疑","科幻","警匪","谍战","商战","偶像","军事","神话","战争","青春偶像","剧情","历史","经典","乡村","情景","网剧","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b1f33daa02b2","categoryId":"28","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_9dfed0ebe3c3","categoryId":"28","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_2bab7f92b8b0","categoryId":"29","key":"class","values":["__moreplay_all__","儿歌","益智","手工·绘画","玩具","搞笑","英语","早教","动画","数学","国学","冒险","交通工具","魔幻·科幻","动物","真人特摄","探索","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_327a93ff30d9","categoryId":"29","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","韩国","日本","法国","英国","德国","泰国","印度","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_59be386f2dbd","categoryId":"29","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_66924a27ff3d","categoryId":"29","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999","1998","1997","1996"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_bd2f41dffcd9","categoryId":"29","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"}],"nodejs_appv7xiaoyouzi":[{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","喜剧","爱情","恐怖","动作","科幻","剧情","战争","警匪","犯罪","动画","奇幻","武侠","冒险","枪战","悬疑","惊悚","经典","青春","文艺","微电影","古装","历史","运动","农村","儿童","网络电影"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","法国","英国","日本","韩国","德国","泰国","印度","意大利","西班牙","加拿大","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6b576dd439a7","categoryId":"1","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b428f192b09d","categoryId":"1","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","古装","战争","青春偶像","喜剧","家庭","犯罪","动作","奇幻","剧情","历史","经典","乡村","情景","商战","网剧","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","内地","韩国","香港","台湾","日本","美国","泰国","英国","新加坡","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_575303f0dcdb","categoryId":"2","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_68ce0d39a318","categoryId":"2","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_18fca5dd9a86","categoryId":"26","key":"class","values":["__moreplay_all__","爽文短剧","女频恋爱","古装仙侠","脑洞悬疑","反转爽剧","年代穿越","现代都市"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_d650a6def323","categoryId":"26","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a48d1355746e","categoryId":"4","key":"class","values":["__moreplay_all__","少儿","科幻","热血","番剧","国创","推理","搞笑","冒险","萝莉","校园","动作","机战","运动","战争","少年","少女","社会","原创","亲子","益智","励志","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","内地","日本","欧美","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b82bb07beada","categoryId":"4","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_96aeae5a2848","categoryId":"4","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_eb8c43d2f0fd","categoryId":"3","key":"class","values":["__moreplay_all__","选秀","情感","访谈","播报","旅游","音乐","美食","纪实","曲艺","生活","游戏互动","财经","求职"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","内地","港台","日韩","欧美"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f5b24b05a04b","categoryId":"3","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_85f07d3d548b","categoryId":"3","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f2d2d46720f1","categoryId":"27","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_825a56bd19b3","categoryId":"25","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"}],"nodejs_appv7mengtaiqi":[{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","喜剧","爱情","恐怖","动作","科幻","剧情","战争","警匪","犯罪","动画","奇幻","武侠","冒险","枪战","悬疑","惊悚","经典","青春","文艺","微电影","古装","历史","运动","农村","儿童","网络电影"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","法国","英国","日本","韩国","德国","泰国","印度","意大利","西班牙","加拿大","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6b576dd439a7","categoryId":"1","key":"lang","values":["__moreplay_all__","国语","英语","粤国语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b428f192b09d","categoryId":"1","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","古装","战争","青春偶像","喜剧","家庭","犯罪","动作","奇幻","剧情","历史","经典","乡村","情景","商战","网剧","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","内地","韩国","香港","台湾","日本","美国","泰国","英国","新加坡","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_575303f0dcdb","categoryId":"2","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_68ce0d39a318","categoryId":"2","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_eb8c43d2f0fd","categoryId":"3","key":"class","values":["__moreplay_all__","情感","科幻","热血","推理","搞笑","冒险","萝莉","校园","动作","机战","运动","战争","少年","少女","社会","原创","亲子","益智","励志","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","国产","日本","欧美","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f5b24b05a04b","categoryId":"3","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_85f07d3d548b","categoryId":"3","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a48d1355746e","categoryId":"4","key":"class","values":["__moreplay_all__","选秀","情感","访谈","播报","旅游","音乐","美食","纪实","曲艺","生活","游戏互动","财经","求职"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","内地","港台","日韩","欧美"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b82bb07beada","categoryId":"4","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_96aeae5a2848","categoryId":"4","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_703f8f1d0b16","categoryId":"5","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6f515c31948f","categoryId":"5","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_476de81d8660","categoryId":"20","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_503837e37503","categoryId":"22","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_78a29396af90","categoryId":"22","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"}],"nodejs_appv7xiaohuangren":[{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","喜剧","爱情","恐怖","动作","科幻","剧情","战争","警匪","犯罪","动画","奇幻","武侠","冒险","枪战","悬疑","惊悚","经典","青春","文艺","微电影","古装","历史","运动","农村","儿童","网络电影"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","韩国","日本","美国","泰国","英国","新加坡","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6b576dd439a7","categoryId":"1","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","90年代","80年代","70年代","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b428f192b09d","categoryId":"1","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","喜剧","爱情","恐怖","动作","科幻","剧情","战争","警匪","犯罪","动画","奇幻","武侠","冒险","枪战","悬疑","惊悚","谍战","灾难","经典青春","文艺","微电影","古装","历史","运动","农村","儿童","网络电影","歌舞","传记","纪录","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","美国","法国","英国","日本","韩国","德国","泰国","印度","意大利","西班牙"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_575303f0dcdb","categoryId":"2","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","90年代","80年代","70年代","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_68ce0d39a318","categoryId":"2","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_eb8c43d2f0fd","categoryId":"3","key":"class","values":["__moreplay_all__","选秀","情感","访谈","播报","旅游","音乐","美食","纪实","曲艺","生活","游戏互动","财经","求职"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","美国","法国","英国","日本","韩国","德国","泰国","印度","意大利","西班牙"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f5b24b05a04b","categoryId":"3","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","90年代","80年代","70年代","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_85f07d3d548b","categoryId":"3","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a48d1355746e","categoryId":"4","key":"class","values":["__moreplay_all__","情感","科幻","热血","推理","搞笑","冒险","萝莉","校园","动作","机战","运动","战争","少年","少女","社会","原创","亲子","益智","励志","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","美国","法国","英国","日本","韩国","德国","泰国","印度","意大利","西班牙"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b82bb07beada","categoryId":"4","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","90年代","80年代","70年代","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_96aeae5a2848","categoryId":"4","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_562277aad6c8","categoryId":"21","key":"class","values":["__moreplay_all__","儿歌","益智","手工·绘画","玩具","搞笑","英语","早教","动画","数学","国学","冒险","交通工具","魔幻·科幻","动物","真人特摄","探索","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_443b7fe0e080","categoryId":"21","key":"area","values":["__moreplay_all__","中国大陆","中国香港","中国台湾","美国","法国","英国","日本","韩国","德国","泰国","印度","意大利","西班牙"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b2591fecdb81","categoryId":"21","key":"lang","values":["__moreplay_all__","国语","英语","粤语","闽南语","韩语","日语","法语","德语","其它"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_0fb3baa235ae","categoryId":"21","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","90年代","80年代","70年代","其他"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_936c38fee424","categoryId":"21","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_2e8e36f20b4f","categoryId":"22","key":"class","values":["__moreplay_all__","都市","重生","黑道","现代","权谋","神豪","小人物","情感","逆袭","总裁","职场","穿越","系统","玄幻","仙侠","暴富"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_503837e37503","categoryId":"22","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_78a29396af90","categoryId":"22","key":"order","values":["__moreplay_all__","最新","最热","评分"],"omitValue":"__moreplay_all__"}],"nodejs_bobo":[{"name":"sourceFilter_e63acda32158","categoryId":"1","key":"cateId","values":["1","5","6","7","8","9","10","11","16","17"]},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","韩国","日本","泰国","新加坡","马来西亚","印度","英国","法国","加拿大"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_22da9c97d302","categoryId":"1","key":"by","values":["__moreplay_all__","time","hits","score"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_0935a3661992","categoryId":"2","key":"cateId","values":["2","12","13","14","15"]},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","韩国","日本","泰国","新加坡","马来西亚","印度","英国","法国","加拿大"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_736b25cc95b3","categoryId":"2","key":"by","values":["__moreplay_all__","time","hits","score"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_987ea8984591","categoryId":"3","key":"cateId","values":["3"]},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","韩国","日本","泰国","新加坡","马来西亚","印度","英国","法国","加拿大"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_e00a6fcc4256","categoryId":"3","key":"by","values":["__moreplay_all__","time","hits","score"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8eaa26d60f8c","categoryId":"4","key":"cateId","values":["4","18","19"]},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","韩国","日本","泰国","新加坡","马来西亚","印度","英国","法国","加拿大"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_822f7e22c618","categoryId":"4","key":"by","values":["__moreplay_all__","time","hits","score"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_99783d6d4b45","categoryId":"26","key":"cateId","values":["26"]},{"name":"sourceFilter_eda5c5d7b909","categoryId":"26","key":"year","values":["__moreplay_all__","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_68cc41dbfd68","categoryId":"26","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","韩国","日本","泰国","新加坡","马来西亚","印度","英国","法国","加拿大"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8f19fa5b56c7","categoryId":"26","key":"by","values":["__moreplay_all__","time","hits","score"],"emptyValue":"__moreplay_all__"}],"nodejs_wexaitiantang":[],"nodejs_juxiafan":[{"name":"sourceFilter_604bda719eec","categoryId":"1","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","日本","韩国","英国","法国","德国","泰国","印度"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_99b2e3c48a4e","categoryId":"1","key":"sort","values":["__moreplay_all__","time","hits","score","hits_week","hits_month","up"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_1562866343fa","categoryId":"2","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","日本","韩国","英国","法国","德国","泰国","印度"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_e252a4a89362","categoryId":"2","key":"sort","values":["__moreplay_all__","time","hits","score","hits_week","hits_month","up"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_773d8c9ee61c","categoryId":"3","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","日本","韩国","英国","法国","德国","泰国","印度"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2e13a696ef93","categoryId":"3","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_64bd6efb812c","categoryId":"3","key":"sort","values":["__moreplay_all__","time","hits","score","hits_week","hits_month","up"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_3b5069632366","categoryId":"4","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","日本","韩国","英国","法国","德国","泰国","印度"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f8fde0aa994f","categoryId":"4","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_c2dc7d8f0789","categoryId":"4","key":"sort","values":["__moreplay_all__","time","hits","score","hits_week","hits_month","up"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f1834e5343bb","categoryId":"22","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","日本","韩国","英国","法国","德国","泰国","印度"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_503837e37503","categoryId":"22","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b255743d22bd","categoryId":"22","key":"sort","values":["__moreplay_all__","time","hits","score","hits_week","hits_month","up"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_791043864d3c","categoryId":"20","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","日本","韩国","英国","法国","德国","泰国","印度"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_d1ba0fe1b95b","categoryId":"20","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2e3194898986","categoryId":"20","key":"sort","values":["__moreplay_all__","time","hits","score","hits_week","hits_month","up"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_443b7fe0e080","categoryId":"21","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","日本","韩国","英国","法国","德国","泰国","印度"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_0fb3baa235ae","categoryId":"21","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a239b64195fd","categoryId":"21","key":"sort","values":["__moreplay_all__","time","hits","score","hits_week","hits_month","up"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_82db42f2f331","categoryId":"23","key":"area","values":["__moreplay_all__","大陆","香港","台湾","美国","日本","韩国","英国","法国","德国","泰国","印度"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_ed3fb577e260","categoryId":"23","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a44b7a574115","categoryId":"23","key":"sort","values":["__moreplay_all__","time","hits","score","hits_week","hits_month","up"],"omitValue":"__moreplay_all__"}],"nodejs_ikanbot":[{"name":"sourceFilter_bea87711a7f4","categoryId":"movie","key":"class","values":["__moreplay_all__","热门","最新","经典","豆瓣高分","冷门佳片","华语","欧美","韩国","日本","动作","喜剧","爱情","科幻","悬疑","恐怖","动画","豆瓣top250"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_d81b93cc331d","categoryId":"tv","key":"class","values":["__moreplay_all__","热门","美剧","英剧","韩剧","日剧","国产剧","港剧","日本动画","综艺","纪录片"],"omitValue":"__moreplay_all__"}],"nodejs_huya":[{"name":"sourceFilter_edccaf0c28e0","categoryId":"1","key":"type","values":["__moreplay_all__","1","862","5937","5485","4","393","135","7","2","4615","802","100023","100043","100141","100301","897","8","2243","983","100305","1646","9","107","3959"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_84fc2292776d","categoryId":"2","key":"type","values":["__moreplay_all__","2793","100032","6111","1732","1997","3493","100002","5907","6219","1318","9453","4371","100125","6919","7601","6163","6479","6147","5011","1888"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_6056a202864d","categoryId":"8","key":"type","values":["__moreplay_all__","2165","1663","6861","2356","2135","4079","2633","2168","100022","6613","100044","5367","4089","3793","2408","6791"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_8e59ae318348","categoryId":"3","key":"type","values":["__moreplay_all__","2336","62639","9449","3203","7185","5699","100029","1669","100052","6203","4921","7725","2413","2928","100004","5489","7349","4925","7711","4769"],"omitValue":"__moreplay_all__"}],"nodejs_douyu":[{"name":"sourceFilter_1bd760d8bc03","categoryId":"4","key":"type","values":["__moreplay_all__","270","1","2","3","6","4133","5","917","40","55","1554","766","4","3775","14","65","46","217","32","142","59","69","148","1588","472","44","203","1964","33","1997","3528","4043","650","90","3567","1133","155","438","375","255","113","3010","3332","651","79","434","35","2847","66","83","251","382","1136","87","347","413","3404","41","310","13","126","106","669","551","186","15","590","397","605","157","660","197","167","1440","412","280","54","277","105","710","164","632","1557","763","1626","1898","1907","1909","1912","1929","1960","1963","1910","1971","2013","2028","2030","2282","2343","2371","2443","2526","3351","3562","3871","3885","3889","4166","4247","4248","4250","4252","4275","4295","4322","4335","4353"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_e78ecb747c2c","categoryId":"5","key":"type","values":["__moreplay_all__","1282","4050","3704","884","29","1227","26","1796","1801","19","928","661","979","3848","2536","2348","760","1140","2592","491","3016","23","1797","880","469","1024","1795","658","735","390","698","2471","3406","1778","699","2619","721","719","816","701","827","4297","685","475","836","389","977","1061","461","740","1886","2075","4020","1680","3192","732","478","1022","473","673","1105","470","682","2475","3682","879","1174","1887","1034","2046","1781","690","3281","1002","715","484","873","3556","286","2231","920","427","1095","2378","2547","3633","3669","3806","994","3710","1407","1798","1370","479","1063","1251","1644","2081","877","706","567","1410","725","681","838","1033","4047","1103","640","3917","1358","3579","812","1003","1799","4346","3868","3964","3935","2877","1079","3369","963","881","480","702","482","686"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_e3738819fe06","categoryId":"6","key":"type","values":["__moreplay_all__","350","181","3785","2556","1223","356","4269","3379","4144","178","2446","30","4022","543","1092","1920","3133","3358","2263","196","4290","767","3561","4149","911","1883","1816","451","1056","1509","229","179","331","416","625","240","260","454","1583","380","654","376","1098","190","500","474","192","448","291","177","1150","524","430","344","508","1192","418","273","421","244","531","366","214","339","362","556","639","289","637","648","444","536","298","371","1132","1137","433","526","972","630","657","513","1148","918","1763","1504","511","341","2846","1581","1582","1593","1693","1794","1819","1911","1962","1991","2039","2049","2124","2159","2276","2286","2312","2336","2458","2525","2618","2647","2667","2828","2870","2884","2915","2925","3028","3035","3041","3089","3090","3196","3475","3483","3534","3536","3586","3587"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_5b648e01f94d","categoryId":"20","key":"type","values":["__moreplay_all__","124","174","4350","1008","183","175","1221","514","194","134","1555","201","1556","1575","910","4208"],"omitValue":"__moreplay_all__"}],"nodejs_manjuhuolong":[],"nodejs_manjuqimao":[],"nodejs_manjuhongguo":[{"name":"sourceFilter_9882f6de484c","categoryId":"short_play","key":"theme","values":["__moreplay_all__","cate_316","cate_6","cate_7","cate_68","cate_755","cate_936","cate_1092","cate_1182"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_e4d94b44f616","categoryId":"short_play","key":"setting","values":["__moreplay_all__","cate_739","cate_756","cate_37","cate_36","cate_29","cate_19","cate_43","cate_598"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_84e0f655ca26","categoryId":"short_play","key":"background","values":["__moreplay_all__","cate_757","cate_1","cate_758","cate_11","cate_79","cate_452"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f7a955b0aab3","categoryId":"short_play","key":"recommend","values":["__moreplay_all__","online_time","hot_score","hot_collect"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1c87b7bfa323","categoryId":"short_play","key":"audience","values":["__moreplay_all__","1","0"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_cdbd20f85a30","categoryId":"short_play","key":"time","values":["__moreplay_all__","days_7","days_14","days_30","days_90"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_8669ccfc3e38","categoryId":"comic_series","key":"theme","values":["__moreplay_all__","cate_755","cate_7","cate_316","cate_936","cate_6","cate_68"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_ae99c3f45d6e","categoryId":"comic_series","key":"setting","values":["__moreplay_all__","cate_37","cate_19","cate_739","cate_598","cate_756","cate_29"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_d541001e5e02","categoryId":"comic_series","key":"background","values":["__moreplay_all__","cate_79","cate_11","cate_4","cate_390","cate_1","cate_127","cate_452","cate_599","cate_758"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_4621a995bddb","categoryId":"comic_series","key":"recommend","values":["__moreplay_all__","online_time","hot_score","hot_collect"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_df3877d85bc7","categoryId":"comic_series","key":"audience","values":["__moreplay_all__","1","0"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_7e784249a9d5","categoryId":"comic_series","key":"time","values":["__moreplay_all__","days_7","days_14","days_30","days_90"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_ba316a36e7a6","categoryId":"ai_short_play","key":"theme","values":["__moreplay_all__","cate_1021","cate_1048","cate_262","cate_1020","cate_1019","cate_439"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_ee9aaff2c3c0","categoryId":"ai_short_play","key":"setting","values":["__moreplay_all__","cate_1051","cate_1207","cate_760","cate_266","cate_36"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_73f651c82740","categoryId":"ai_short_play","key":"background","values":["__moreplay_all__","cate_599","cate_11","cate_758","cate_79","cate_4","cate_1"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_988b3bfd8e10","categoryId":"ai_short_play","key":"recommend","values":["__moreplay_all__","online_time","hot_score","hot_collect"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_fbe4e3dc2edc","categoryId":"ai_short_play","key":"audience","values":["__moreplay_all__","1","0"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a968daf6dc5b","categoryId":"ai_short_play","key":"time","values":["__moreplay_all__","days_7","days_14","days_30","days_90"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_c15643d3f876","categoryId":"rank_recommend","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_e22ce7397682","categoryId":"rank_hot","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_26a670d8f3f5","categoryId":"rank_zhenguo","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_045d3ac2d5b7","categoryId":"rank_new","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_24f25179c7c1","categoryId":"rank_search","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_e56436d3fa6a","categoryId":"rank_must_watch","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_0c30e26e3162","categoryId":"rank_collect","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_fe6ed537665e","categoryId":"rank_human_recommend","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_bb0587a7cace","categoryId":"rank_human_hot","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_31a67f40039b","categoryId":"rank_human_new","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_778d47223a6c","categoryId":"rank_human_search","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_d4527f15ce29","categoryId":"rank_human_must_watch","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_c48ca063d2cb","categoryId":"rank_human_collect","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_3f8263dfc97e","categoryId":"rank_comic_recommend","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_066872806f53","categoryId":"rank_comic_hot","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_9071b0c1c973","categoryId":"rank_comic_new","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_ac6d7ff049dc","categoryId":"rank_comic_search","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_757b1887b44e","categoryId":"rank_ai_recommend","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_d037be0dc080","categoryId":"rank_ai_hot","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_cb9778697bee","categoryId":"rank_ai_new","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6ba709e0116c","categoryId":"rank_ai_search","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6a728bccc96d","categoryId":"rank_ai_must_watch","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_098e29564861","categoryId":"rank_ai_collect","key":"filter","values":["__moreplay_all__","rank_scope|gender_female","rank_scope|gender_male","rank_background|cate_11","rank_background|cate_127","rank_background|cate_390","rank_background|cate_4","rank_background|cate_273","rank_background|cate_308","rank_theme|cate_1051","rank_theme|cate_739","rank_theme|cate_266","rank_theme|cate_1048","rank_theme|cate_261","rank_theme|cate_36","rank_theme|cate_37","rank_theme|cate_19","rank_theme|cate_1040","rank_theme|cate_1041","rank_theme|cate_1024","rank_theme|cate_1020","rank_theme|cate_466","rank_theme|cate_1050","rank_theme|cate_439","rank_theme|cate_382","rank_theme|cate_1038","rank_theme|cate_475","rank_theme|cate_842","rank_theme|cate_3","rank_theme|cate_1053","rank_theme|cate_1008","rank_theme|cate_598","rank_theme|cate_1007","rank_theme|cate_1013","rank_theme|cate_1047","rank_theme|cate_1022","rank_theme|cate_1044","rank_theme|cate_43","rank_theme|cate_316","rank_theme|cate_1043","rank_theme|cate_165","rank_theme|cate_303","rank_theme|cate_395","rank_theme|cate_1039","rank_role|cate_760","rank_role|cate_28","rank_role|cate_1010","rank_role|cate_20","rank_role|cate_1045","rank_role|cate_844","rank_role|cate_1049","rank_role|cate_1052","rank_role|cate_1046","rank_role|cate_387","rank_role|cate_85","rank_role|cate_378","rank_role|cate_901","rank_role|cate_84","rank_role|cate_470","rank_role|cate_737","rank_role|cate_845","rank_role|cate_94"],"emptyValue":"__moreplay_all__"}],"nodejs_manjuxifan":[],"nodejs_hema":[{"name":"sourceFilter_6a8c1b77880f","categoryId":"drama_all","key":"channelId","values":["__moreplay_all__","959","964","961","960","963","965","967","962","969","966","968","971","972","970"],"emptyValue":"__moreplay_all__"}],"nodejs_baiduduanju":[],"nodejs_duanjuqimiao":[],"nodejs_duanjuweiguan":[],"nodejs_animegongheguo":[{"name":"sourceFilter_5b648e01f94d","categoryId":"20","key":"type","values":["__moreplay_all__","冒险","猎奇","纯爱","续作","机战","魔法少女","经典","机甲","励志","NTR","超能力","致郁","乙女向","美食","漫画改","搞笑","轻小说改","恋爱","OVA","百合","校园","战斗","奇幻","治愈","日常","后宫","科幻","异世界","热血","游戏改","童年","青春","悬疑","小说改","音乐","偶像","推理","神作","穿越","吐槽","萝莉","OAD","运动","战争","狗粮","魔法","实用","轻小说","职场","公路片","智斗","傲娇","人生","网游","剧情","历史","泡面","耽美","轮回","性转","爱情"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_791043864d3c","categoryId":"20","key":"area","values":["__moreplay_all__","日本"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_d1ba0fe1b95b","categoryId":"20","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2e3194898986","categoryId":"20","key":"sort","values":["__moreplay_all__","default","addtime","hits","gold","weight"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_0b4d3021ea4c","categoryId":"21","key":"type","values":["__moreplay_all__","玄幻","奇幻","冒险","猎奇","纯爱","续作","机战","魔法少女","经典","机甲","励志","NTR","超能力","致郁","乙女向","美食","漫画改","搞笑","轻小说改","恋爱","OVA","百合","校园","战斗","治愈","日常","后宫","科幻","异世界","热血","游戏改","童年","青春","悬疑","小说改","音乐","偶像","推理","神作","穿越","吐槽","萝莉","OAD","运动","战争","狗粮","魔法","实用","轻小说","职场","公路片","智斗","傲娇","人生","网游","剧情","历史","泡面","耽美","轮回","性转","爱情"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_443b7fe0e080","categoryId":"21","key":"area","values":["__moreplay_all__","大陆"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_0fb3baa235ae","categoryId":"21","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a239b64195fd","categoryId":"21","key":"sort","values":["__moreplay_all__","default","addtime","hits","gold","weight"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f98ff276ecd5","categoryId":"22","key":"type","values":["__moreplay_all__","玄幻","奇幻","冒险","猎奇","纯爱","续作","机战","魔法少女","经典","机甲","励志","NTR","超能力","致郁","乙女向","美食","漫画改","搞笑","轻小说改","恋爱","OVA","百合","校园","战斗","治愈","日常","后宫","科幻","异世界","热血","游戏改","童年","青春","悬疑","小说改","音乐","偶像","推理","神作","穿越","吐槽","萝莉","OAD","运动","战争","狗粮","魔法","实用","轻小说","职场","公路片","智斗","傲娇","人生","网游","剧情","历史","泡面","耽美","轮回","性转","爱情"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_f1834e5343bb","categoryId":"22","key":"area","values":["__moreplay_all__","日本","中国","美国"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_503837e37503","categoryId":"22","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b255743d22bd","categoryId":"22","key":"sort","values":["__moreplay_all__","default","addtime","hits","gold","weight"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_bd1b222bf017","categoryId":"23","key":"type","values":["__moreplay_all__","玄幻","奇幻","冒险","猎奇","纯爱","续作","机战","魔法少女","经典","机甲","励志","NTR","超能力","致郁","乙女向","美食","漫画改","搞笑","轻小说改","恋爱","OVA","百合","校园","战斗","治愈","日常","后宫","科幻","异世界","热血","游戏改","童年","青春","悬疑","小说改","音乐","偶像","推理","神作","穿越","吐槽","萝莉","OAD","运动","战争","狗粮","魔法","实用","轻小说","职场","公路片","智斗","傲娇","人生","网游","剧情","历史","泡面","耽美","轮回","性转","爱情"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_ed3fb577e260","categoryId":"23","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_a44b7a574115","categoryId":"23","key":"sort","values":["__moreplay_all__","default","addtime","hits","gold","weight"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_3452bab6219e","categoryId":"25","key":"area","values":["__moreplay_all__","中国","日本"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_aa23a129d979","categoryId":"25","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_302711fbb0b6","categoryId":"25","key":"sort","values":["__moreplay_all__","default","addtime","hits","gold","weight"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_d5d8ab5a022c","categoryId":"32","key":"area","values":["__moreplay_all__","大陆","日本","美国"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_415561f4b4e3","categoryId":"32","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6c3fd37f6820","categoryId":"32","key":"sort","values":["__moreplay_all__","default","addtime","hits","gold","weight"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_68cc41dbfd68","categoryId":"26","key":"area","values":["__moreplay_all__","中国"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_eda5c5d7b909","categoryId":"26","key":"year","values":["__moreplay_all__","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_7fad33f7777a","categoryId":"26","key":"sort","values":["__moreplay_all__","default","addtime","hits","gold","weight"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_5047d0dbbd41","categoryId":"27","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_2bc23c8d842d","categoryId":"27","key":"sort","values":["__moreplay_all__","default","addtime","hits","gold","weight"],"omitValue":"__moreplay_all__"}],"nodejs_animehuazi":[],"nodejs_animemodu":[],"nodejs_animeciyuancheng":[{"name":"sourceFilter_976855e1d142","categoryId":"1","key":"tag","values":["__moreplay_all__","分类资源不代表全部资源","原创","漫画改","小说改","游戏改","异世界","特摄","热血","穿越","奇幻","战斗","搞笑","日常","科幻","治愈","校园","泡面","恋爱","后宫","少女","百合","魔法","冒险","历史","架空","机战","运动","励志","音乐","推理","社团","智斗","催泪","美食","偶像","乙女","职场"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_8bdde66aaf7b","categoryId":"1","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999","1998","1997","1996","1995","1994","1993","1992","1991","1990","1989","1988","1987","1986","1985","1984","1983","1982","1981","1980"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_e316127c1f67","categoryId":"1","key":"order_by","values":["__moreplay_all__","update_time","hits","score"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_dd67ff86fafb","categoryId":"2","key":"tag","values":["__moreplay_all__","分类资源不代表全部资源","原创","漫画改","小说改","游戏改","异世界","特摄","热血","穿越","奇幻","战斗","搞笑","日常","科幻","治愈","校园","泡面","恋爱","后宫","少女","百合","魔法","冒险","历史","架空","机战","运动","励志","音乐","推理","社团","智斗","催泪","美食","偶像","乙女","职场"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a40d92d29492","categoryId":"2","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999","1998","1997","1996","1995","1994","1993","1992","1991","1990","1989","1988","1987","1986","1985","1984","1983","1982","1981","1980"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_4a0f26e87bc1","categoryId":"2","key":"order_by","values":["__moreplay_all__","update_time","hits","score"],"omitValue":"__moreplay_all__"}],"nodejs_bookaiyueting":[{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","46","11","19","21","14","17","15","9","16","10","18","36","22","23","31","33","34","40","38","41","20","43","44"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","1","2","3","4","5","8","30","25","26","27","28","29","12","35","6","7","13"],"emptyValue":"__moreplay_all__"}],"nodejs_bookhema":[],"nodejs_bookhongguo":[],"nodejs_childrenaitutu":[],"nodejs_childrenaibaobao":[],"nodejs_childrenaibeiwa":[],"nodejs_musicailiyuan":[{"name":"sourceFilter_06df3d859fe9","categoryId":"1","key":"class","values":["__moreplay_all__","lvjv","jingju","yueju","hbbz","gj","pingju","pingshu","hmx","yuju","gddx","xiang","hnzz","ejx","quju","hndgs","hnqs","jydg","kunqu","yued","shaojv","huju","luju","qinq","jinju","chaoju","xiju","chuanju","huagx","huaiju","jiju","tjsd","bdld","huaju","yangju","dianju","wuju","wb","spd","lq","tkdq","dpd","danxian","zzx","caidiao","other","hj","xqx","pxx","bzx","pujv","mhdg","xhdg","chuju","liuqx","ERT"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a6bdd95f6286","categoryId":"2","key":"class","values":["__moreplay_all__","lvjv","jingju","yueju","hbbz","gj","pingju","pingshu","hmx","yuju","gddx","xiang","hnzz","ejx","quju","hndgs","hnqs","jydg","kunqu","yued","shaojv","huju","luju","qinq","jinju","chaoju","xiju","chuanju","huagx","huaiju","jiju","tjsd","bdld","huaju","yangju","dianju","wuju","wb","spd","lq","tkdq","dpd","danxian","zzx","caidiao","other","hj","xqx","pxx","bzx","pujv","mhdg","xhdg","chuju","liuqx","ERT"],"omitValue":"__moreplay_all__"}],"nodejs_musicaiqingting":[],"nodejs_musicaitangdou":[{"name":"sourceFilter_80d899ad0321","categoryId":"1471610743","key":"cateId","values":["__moreplay_all__","1471610743","1471610739","1471610742","1471610738","1471610748","1471610757","1471610758","1471610746"],"omitValue":"__moreplay_all__"}],"nodejs_musicailunhui":[],"nodejs_musicaiwy":[],"nodejs_musicaiqq":[],"nodejs_musicaikg":[],"nodejs_musicaikuwoa":[],"nodejs_musicaikuwo":[],"nodejs_musicai163":[],"nodejs_sportaiguazi":[],"nodejs_sportaikafei":[],"nodejs_sportaifeiqiu":[],"nodejs_sportaikanqiutong":[],"nodejs_sportaikanqiu":[{"name":"sourceFilter_e63acda32158","categoryId":"1","key":"cateId","values":["__moreplay_all__","1","2","4","21"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_d96559a98134","categoryId":"8","key":"cateId","values":["__moreplay_all__","8","9","10","12","13","14","15","16","27","33","7","11","23","28","26"],"omitValue":"__moreplay_all__"}],"nodejs_sportaiwwe":[],"nodejs_fake115share":[],"nodejs_livetovod":[],"nodejs_biliys":[{"name":"sourceFilter_175443b21b2d","categoryId":"{\"cate\":\"番剧\",\"id\":\"1\"}","key":"order","values":["__moreplay_all__","0","2","4","5"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_616a068a7bb0","categoryId":"{\"cate\":\"番剧\",\"id\":\"1\"}","key":"season_status","values":["__moreplay_all__","1","2,6","4,6"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_74d2e154effc","categoryId":"{\"cate\":\"番剧\",\"id\":\"1\"}","key":"is_finish","values":["__moreplay_all__","0","1"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_cf8cecfc8ac8","categoryId":"{\"cate\":\"番剧\",\"id\":\"1\"}","key":"season_month","values":["__moreplay_all__","1","4","7","10"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_23ae16f3b681","categoryId":"{\"cate\":\"番剧\",\"id\":\"1\"}","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6addaab3eb17","categoryId":"{\"cate\":\"番剧\",\"id\":\"4\"}","key":"order","values":["__moreplay_all__","0","2","4","5"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_0021234da320","categoryId":"{\"cate\":\"番剧\",\"id\":\"4\"}","key":"season_status","values":["__moreplay_all__","1","2,6","4,6"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_5db567e1fe9b","categoryId":"{\"cate\":\"番剧\",\"id\":\"4\"}","key":"is_finish","values":["__moreplay_all__","0","1"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_b878c8d3f230","categoryId":"{\"cate\":\"番剧\",\"id\":\"4\"}","key":"season_month","values":["__moreplay_all__","1","4","7","10"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_40d5d8b975ef","categoryId":"{\"cate\":\"番剧\",\"id\":\"4\"}","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_0b6bcccdcdb6","categoryId":"{\"cate\":\"番剧\",\"id\":\"2\"}","key":"order","values":["__moreplay_all__","0","2","4","5"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f452044cb106","categoryId":"{\"cate\":\"番剧\",\"id\":\"2\"}","key":"season_status","values":["__moreplay_all__","1","2,6","4,6"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_ddb62b230ee6","categoryId":"{\"cate\":\"番剧\",\"id\":\"2\"}","key":"is_finish","values":["__moreplay_all__","0","1"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_e00c59103628","categoryId":"{\"cate\":\"番剧\",\"id\":\"2\"}","key":"season_month","values":["__moreplay_all__","1","4","7","10"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_dac25a6ba677","categoryId":"{\"cate\":\"番剧\",\"id\":\"2\"}","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_defd4700dd63","categoryId":"{\"cate\":\"番剧\",\"id\":\"5\"}","key":"order","values":["__moreplay_all__","0","2","4","5"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_5e92e0a66b8c","categoryId":"{\"cate\":\"番剧\",\"id\":\"5\"}","key":"season_status","values":["__moreplay_all__","1","2,6","4,6"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_97cec6c5ec81","categoryId":"{\"cate\":\"番剧\",\"id\":\"5\"}","key":"is_finish","values":["__moreplay_all__","0","1"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_1dbe29cc6d9e","categoryId":"{\"cate\":\"番剧\",\"id\":\"5\"}","key":"season_month","values":["__moreplay_all__","1","4","7","10"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_6c1bc61ff83d","categoryId":"{\"cate\":\"番剧\",\"id\":\"5\"}","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_079b73605e4c","categoryId":"{\"cate\":\"番剧\",\"id\":\"7\"}","key":"order","values":["__moreplay_all__","0","2","4","5"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_fb1f3d700604","categoryId":"{\"cate\":\"番剧\",\"id\":\"7\"}","key":"season_status","values":["__moreplay_all__","1","2,6","4,6"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_9adee6e2d5d9","categoryId":"{\"cate\":\"番剧\",\"id\":\"7\"}","key":"is_finish","values":["__moreplay_all__","0","1"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_40af1cd65f3a","categoryId":"{\"cate\":\"番剧\",\"id\":\"7\"}","key":"season_month","values":["__moreplay_all__","1","4","7","10"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_da843b4f9af3","categoryId":"{\"cate\":\"番剧\",\"id\":\"7\"}","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_eb21e22ac96d","categoryId":"{\"cate\":\"番剧\",\"id\":\"3\"}","key":"order","values":["__moreplay_all__","0","2","4","5"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_aae632d54d4c","categoryId":"{\"cate\":\"番剧\",\"id\":\"3\"}","key":"season_status","values":["__moreplay_all__","1","2,6","4,6"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_7d6ded9860e7","categoryId":"{\"cate\":\"番剧\",\"id\":\"3\"}","key":"is_finish","values":["__moreplay_all__","0","1"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_0f9ef1a9cd72","categoryId":"{\"cate\":\"番剧\",\"id\":\"3\"}","key":"season_month","values":["__moreplay_all__","1","4","7","10"],"emptyValue":"__moreplay_all__"},{"name":"sourceFilter_cb299859615a","categoryId":"{\"cate\":\"番剧\",\"id\":\"3\"}","key":"year","values":["__moreplay_all__","2026","2025","2024","2023","2022","2021","2020"],"emptyValue":"__moreplay_all__"}],"nodejs_bilibili":[{"name":"sourceFilter_6b008981a7a8","categoryId":"一口气沙雕动漫","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_892e07799bba","categoryId":"一口气沙雕动漫","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_bf36d13f2787","categoryId":"动漫合集","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_e6b190e0179b","categoryId":"动漫合集","key":"tid","values":["动漫合集","儿童动画片合集","番剧合集","国创动漫合集","国产动漫合集","日本动画合集","韩国动画片合集","美国动画片合集"]},{"name":"sourceFilter_b7105fad5d74","categoryId":"动漫合集","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_552a6a218a4a","categoryId":"纪录片超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_53ba7545f736","categoryId":"纪录片超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_2e79865ff148","categoryId":"演唱会超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a60f9bb7f58c","categoryId":"演唱会超清","key":"tid","values":["演唱会超清","阿杜演唱会超清","阿黛尔演唱会超清","Beyond演唱会超清","By2演唱会超清","BIGBANG演唱会超清","布兰妮演唱会超清","坂井泉水演唱会超清","陈奕迅演唱会超清","蔡依林演唱会超清","初音未来演唱会超清","蔡健雅演唱会超清","陈小春演唱会超清","草蜢演唱会超清","陈慧娴演唱会超清","崔健演唱会超清","仓木麻衣演唱会超清","戴荃演唱会超清","动力火车演唱会超清","邓丽君演唱会超清","丁当演唱会超清","刀郎演唱会超清","邓紫棋演唱会超清","戴佩妮演唱会超清","飞儿乐队演唱会超清","费玉清演唱会超清","费翔演唱会超清","方大同演唱会超清","房东的猫演唱会超清","凤飞飞演唱会超清","凤凰传奇演唱会超清","郭采洁演唱会超清","光良演唱会超清","郭静演唱会超清","郭富城演唱会超清","胡彦斌演唱会超清","胡夏演唱会超清","韩红演唱会超清","黄品源演唱会超清","黄小琥演唱会超清","花儿乐队演唱会超清","黄家强演唱会超清","后街男孩演唱会超清","经典老歌演唱会超清","贾斯丁比伯演唱会超清","金池演唱会超清","金志文演唱会超清","焦迈奇演唱会超清","筷子兄弟演唱会超清","李玟演唱会超清","林忆莲演唱会超清","李克勤演唱会超清","刘宪华演唱会超清","李圣杰演唱会超清","林宥嘉演唱会超清","梁静茹演唱会超清","李健演唱会超清","林俊杰演唱会超清","李玉刚演唱会超清","林志炫演唱会超清","李荣浩演唱会超清","李宇春演唱会超清","洛天依演唱会超清","林子祥演唱会超清","李宗盛演唱会超清","黎明演唱会超清","刘德华演唱会超清","罗大佑演唱会超清","林肯公园演唱会超清","LadyGaga演唱会超清","旅行团乐队演唱会超清","莫文蔚演唱会超清","毛不易演唱会超清","梅艳芳演唱会超清","迈克尔杰克逊演唱会超清","南拳妈妈演唱会超清","朴树演唱会超清","齐秦演唱会超清","青鸟飞鱼演唱会超清","容祖儿演唱会超清","任贤齐演唱会超清","水木年华演唱会超清","孙燕姿演唱会超清","苏打绿演唱会超清","SHE演唱会超清","孙楠演唱会超清","陶喆演唱会超清","谭咏麟演唱会超清","田馥甄演唱会超清","谭维维演唱会超清","逃跑计划演唱会超清","田震演唱会超清","谭晶演唱会超清","屠洪刚演唱会超清","泰勒·斯威夫特演唱会超清","王力宏演唱会超清","王杰演唱会超清","吴克群演唱会超清","王心凌演唱会超清","好声音王靖雯演唱会超清","汪峰演唱会超清","伍佰演唱会超清","王菲演唱会超清","五月天演唱会超清","汪苏泷演唱会超清","徐佳莹演唱会超清","弦子演唱会超清","萧亚轩演唱会超清","许巍演唱会超清","薛之谦演唱会超清","许嵩演唱会超清","小虎队演唱会超清","萧敬腾演唱会超清","谢霆锋演唱会超清","徐小凤演唱会超清","信乐队演唱会超清","夜愿乐队演唱会超清","羽泉演唱会超清","郁可唯演唱会超清","叶倩文演唱会超清","杨坤演唱会超清","庾澄庆演唱会超清","尤长靖演唱会超清","易烊千玺演唱会超清","袁娅维演唱会超清","杨丞琳演唱会超清","杨千嬅演唱会超清"]},{"name":"sourceFilter_2c34d4e70e78","categoryId":"演唱会超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_faa9c03242c4","categoryId":"美食超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_6599893ea040","categoryId":"美食超清","key":"tid","values":["美食超清","舌尖上的中国超清","老字号美食超清","家常菜美食超清","香港美食探店超清","澳门美食探店超清","上海美食探店超清","北京美食探店超清","重庆美食探店超清","南京美食探店超清","广州美食探店超清","杭州美食探店超清","成都美食探店超清","苏州美食探店超清","武汉美食探店超清","台湾美食探店超清","川菜美食超清","豫菜美食超清","淮扬菜美食超清","湘菜美食超清","鲁菜美食超清","粤菜美食超清","潮菜美食超清","浙菜美食超清","徽菜美食超清","闽菜美食超清","东北菜美食超清","客家菜美食超清","苏菜美食超清","火锅","面食","炒菜","点心","日料","小吃","素食","蒸菜","凉菜","早餐","披萨","烤鱼","海鲜美食超清","汉堡","韩国菜","泰国菜","穆斯林菜","法国菜","意大利菜","西班牙菜","土耳其菜系","阿拉伯菜","德国菜"]},{"name":"sourceFilter_13fc346ef839","categoryId":"美食超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_57a5dafc5c2e","categoryId":"食谱","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_c7fae7bd3b4e","categoryId":"食谱","key":"tid","values":["食谱","川菜食谱","豫菜食谱","淮扬菜食谱","湘菜食谱","鲁菜食谱","粤菜食谱","潮菜食谱","浙菜食谱","徽菜食谱","闽菜食谱","苏菜食谱"]},{"name":"sourceFilter_85bd8c5340d2","categoryId":"食谱","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_f5306e096244","categoryId":"体育超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_53ae066ccfe4","categoryId":"体育超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_e006fd91fd4b","categoryId":"球星","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f2f3d869f1d7","categoryId":"球星","key":"tid","values":["球星","梅西","C罗","天下足球","罗纳尔多","亨利","小罗","齐达内","贝克汉姆","内马尔","德布劳内","欧冠","世界杯","西甲","英超","意甲","德甲","国米","皇马","巴萨","巴黎圣日耳曼","曼联","曼城","NBA","詹姆斯","库里","杜兰特","UFC","斯诺克","网球","F1","高尔夫"]},{"name":"sourceFilter_aec41a60f1a0","categoryId":"球星","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_1747ba352a63","categoryId":"旅游","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_02c5b3581d4b","categoryId":"旅游","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_2969cfb80bcb","categoryId":"风景4K","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_9b7fe4b68f3a","categoryId":"风景4K","key":"tid","values":["风景4K","澳门风景4K","安徽风景4K","布达拉宫风景4K","北京风景4K","重庆风景4K","草原风景4K","大海风景4K","福建风景4K","广东风景4K","广西风景4K","贵州风景4K","甘肃风景4K","海南风景4K","河北风景4K","河南风景4K","湖北风景4K","湖南风景4K","黑龙江风景4K","吉林风景4K","江苏风景4K","江西风景4K","辽宁风景4K","民宿风景4K","内蒙古风景4K","宁夏风景4K","青海风景4K","上海风景4K","陕西风景4K","四川风景4K","山西风景4K","山东风景4K","天津风景4K","台湾风景4K","天空风景4K","西湖风景4K","西藏风景4K","新疆风景4K","香港风景4K","云南风景4K","浙江风景4K"]},{"name":"sourceFilter_dcc7ca7dae38","categoryId":"风景4K","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_b1f333f73ed5","categoryId":"说案","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_3ae7b3031942","categoryId":"说案","key":"tid","values":["说案","汤圆说案","唐唐说案","罗翔说刑法","何家弘说案","韩诺说案","老V说案","禁播档案"]},{"name":"sourceFilter_98613f23ea38","categoryId":"说案","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_b9a37fcf843a","categoryId":"知名UP主","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_5fab5c7ff6af","categoryId":"知名UP主","key":"tid","values":["知名UP主","菠萝赛东","冯提莫","林延秋","-LKs-","小约翰可汗","low馆长","自说自话的总裁","所长林超","世界未解之谜M","李永乐老师官方","罗兹","回到2049","二次元的中科院物理所","毕导THU","罗翔讲刑法","戴博士实验室","芳斯塔芙","参赛者网","三维地图看世界","有机社会","乌鸦校尉CaptainWuya","果壳","严伯钧","是你们的康康","老爸评测","硬核的半佛仙人","盗月社食遇记","我是郭杰瑞","无穷小亮的科普日常","papi酱","老番茄","绵羊料理","老师好我叫何同学","敬汉卿","周六野Zoey","木鱼水心","凉风Kaze","小潮院长","中国BOY超级大猩猩","李子柒","敖厂长"]},{"name":"sourceFilter_6961e19c36c4","categoryId":"知名UP主","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_781c11728039","categoryId":"探索发现超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_9f1f52bbfefa","categoryId":"探索发现超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_2dc02cf90e55","categoryId":"鬼畜","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_b08f152f148f","categoryId":"鬼畜","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_3b0436220d9a","categoryId":"搞笑超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f8e832a4904b","categoryId":"搞笑超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_0251f723d144","categoryId":"儿童超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_c70c30081c39","categoryId":"儿童超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_98c10ccebacd","categoryId":"动物世界超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_799f8e4bb6dc","categoryId":"动物世界超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_7883ef4c8fad","categoryId":"相声小品超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_961e2745e94b","categoryId":"相声小品超清","key":"tid","values":["相声小品","单口相声","群口相声","德云社","青曲社","郭德纲","岳云鹏","曹云金","评书","小曲","二人转","春晚小品","赵本山","陈佩斯","冯巩","宋小宝","赵丽蓉","郭达","潘长江","郭冬临","严顺开","文松","开心麻花","屌丝男士","喜剧综艺"]},{"name":"sourceFilter_8583fba8a140","categoryId":"相声小品超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_7ed0ba6c088b","categoryId":"戏曲","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_c4b9698219ea","categoryId":"戏曲","key":"tid","values":["戏曲","京剧","越剧","黄梅戏","评剧","豫剧","昆曲","高腔","梆子腔","河北梆子","晋剧","蒲剧","雁剧","上党梆子","秦腔","武安平调","二人台","吉剧","龙江剧","越调","河南曲剧","山东梆子","淮剧","沪剧","滑稽戏","婺剧","绍剧","徽剧","闽剧","莆仙戏","梨园戏","高甲戏","赣剧","采茶戏","汉剧","湘剧","祁剧","湖南花鼓戏","粤剧","潮剧","桂剧","彩调","壮剧","川剧","黔剧","滇剧","傣剧","藏剧","皮影戏"]},{"name":"sourceFilter_d30f6d200b5d","categoryId":"戏曲","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_8fced78799e8","categoryId":"解说","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_43604f96d6d9","categoryId":"解说","key":"tid","values":["解说","电影解说","电视解说","历史解说","动漫解说","小说解说"]},{"name":"sourceFilter_7989908995af","categoryId":"解说","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_585251f5434c","categoryId":"演讲","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_ae9c249a5bd5","categoryId":"演讲","key":"tid","values":["全部演讲4K","艾跃进演讲4K","超级演说家4K","电影演讲4K","典籍里的中国4K","感动中国4K","郭继承演讲4K","华春莹演讲4K","雷军演讲4K","罗翔演讲4K","任正非演讲4K","TED演讲4K","汪文斌演讲4K","一刻演讲4K","赵立坚演讲4K","郑强演讲4K"]},{"name":"sourceFilter_4b0c4726d485","categoryId":"演讲","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_5f50a6a560f6","categoryId":"小姐姐超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_8973a8c91687","categoryId":"小姐姐超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_ab78e900c422","categoryId":"荒野求生超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f02b71c4400d","categoryId":"荒野求生超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_4e1f0d191195","categoryId":"健身","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a5dd335daece","categoryId":"健身","key":"tid","values":["健身","瘦腿","腹部","手臂","热身","帕梅拉","燃脂","有氧","拉伸"]},{"name":"sourceFilter_6089237242a9","categoryId":"健身","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_0128a0a6d328","categoryId":"帕梅拉","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_4b2cccc6305c","categoryId":"帕梅拉","key":"tid","values":["帕梅拉","帕梅拉瘦腿","帕梅拉腹部","帕梅拉手臂","帕梅拉热身","帕梅拉舞蹈","帕梅拉燃脂","帕梅拉有氧","帕梅拉拉伸"]},{"name":"sourceFilter_58795e6840e5","categoryId":"帕梅拉","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_61157225a5bf","categoryId":"太极拳","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_7f830dddfb54","categoryId":"太极拳","key":"tid","values":["太极拳","太极拳邱慧芳","太极拳陈氏","太极拳武当","太极拳二十四式","太极拳三十六式","五禽戏","八段锦"]},{"name":"sourceFilter_1029bdbda245","categoryId":"太极拳","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_2814932a0e7f","categoryId":"广场舞","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_b5e31ba1d5fc","categoryId":"广场舞","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_c011d203ebbc","categoryId":"舞蹈","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_3995d59be1b8","categoryId":"舞蹈","key":"tid","values":["舞蹈","宅舞","街舞","中国舞","广场舞","交谊舞","舞蹈教程"]},{"name":"sourceFilter_1378b44e08b7","categoryId":"舞蹈","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_01fe1e1863b6","categoryId":"音乐","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_34e3233ff837","categoryId":"音乐","key":"tid","values":["音乐","钢琴曲","协奏曲r","中国古风音乐","背景音乐","助眠音乐","胎教音乐"]},{"name":"sourceFilter_4a6a3aaba8df","categoryId":"音乐","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_0870bca47dea","categoryId":"歌曲","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f0f90a955a97","categoryId":"歌曲","key":"tid","values":["歌曲","香港歌曲","台湾歌曲","内地歌曲","英文歌曲","日文歌曲","小语种歌曲"]},{"name":"sourceFilter_883dffd9952d","categoryId":"歌曲","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_5e3981a6a27d","categoryId":"MV4K","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_c94d40f70ef8","categoryId":"MV4K","key":"tid","values":["MV4K","阿杜MV4K","阿黛尔MV4K","BeyondMV4K","By2MV4K","BIGBANGMV4K","布兰妮MV4K","陈奕迅MV4K","蔡依林MV4K","初音未来MV4K","蔡健雅MV4K","陈小春MV4K","草蜢MV4K","陈慧娴MV4K","崔健MV4K","仓木麻衣MV4K","戴荃MV4K","动力火车MV4K","邓丽君MV4K","丁当MV4K","刀郎MV4K","邓紫棋MV4K","戴佩妮MV4K","飞儿乐队MV4K","费玉清MV4K","费翔MV4K","方大同MV4K","房东的猫MV4K","凤飞飞MV4K","凤凰传奇MV4K","古风歌曲4K","国乐大典4K","郭采洁MV4K","光良MV4K","郭静MV4K","郭富城MV4K","胡彦斌MV4K","胡夏MV4K","韩红MV4K","黄品源MV4K","黄小琥MV4K","花儿乐队MV4K","黄家强MV4K","后街男孩MV4K","经典老歌4K","贾斯丁比伯MV4K","金池MV4K","金志文MV4K","焦迈奇MV4K","筷子兄弟MV4K","李玟MV4K","林忆莲MV4K","李克勤MV4K","刘宪华MV4K","李圣杰MV4K","林宥嘉MV4K","梁静茹MV4K","李健MV4K","林俊杰MV4K","李玉刚MV4K","林志炫MV4K","李荣浩MV4K","李宇春MV4K","洛天依MV4K","林子祥MV4K","李宗盛MV4K","黎明MV4K","刘德华MV4K","罗大佑MV4K","林肯公园MV4K","LadyGagaMV4K","旅行团乐队MV4K","莫文蔚MV4K","毛不易MV4K","梅艳芳MV4K","迈克尔杰克逊MV4K","南拳妈妈MV4K","朴树MV4K","齐秦MV4K","青鸟飞鱼MV4K","容祖儿MV4K","热歌MV4K","任贤齐MV4K","水木年华MV4K","孙燕姿MV4K","苏打绿MV4K","SHEMV4K","孙楠MV4K","陶喆MV4K","谭咏麟MV4K","田馥甄MV4K","谭维维MV4K","逃跑计划MV4K","田震MV4K","谭晶MV4K","屠洪刚MV4K","泰勒·斯威夫特MV4K","王力宏MV4K","王杰MV4K","吴克群MV4K","王心凌MV4K","汪峰MV4K","伍佰MV4K","王菲MV4K","五月天MV4K","汪苏泷MV4K","徐佳莹MV4K","弦子MV4K","萧亚轩MV4K","许巍MV4K","薛之谦MV4K","许嵩MV4K","小虎队MV4K","萧敬腾MV4K","谢霆锋MV4K","徐小凤MV4K","信乐队MV4K","夜愿乐队MV4K","原创音乐MV4K","羽泉MV4K","粤语MV4K","郁可唯MV4K","叶倩文MV4K","杨坤MV4K","庾澄庆MV4K","尤长靖MV4K","易烊千玺MV4K"]},{"name":"sourceFilter_23aedc914575","categoryId":"MV4K","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_94366d748c93","categoryId":"舞曲超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_4c62fa3d562b","categoryId":"舞曲超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_5eb189ed77c2","categoryId":"4K","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_3cf2f92dcd4b","categoryId":"4K","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_57570b7c9fd6","categoryId":"电影","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_b220b40a0cc0","categoryId":"电影","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_2ed12599ed27","categoryId":"电视剧","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a2f61c4fab0f","categoryId":"电视剧","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_4b8358e3fae9","categoryId":"白噪音超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_c6dad1d3e8ae","categoryId":"白噪音超清","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_485d9f4bce6b","categoryId":"考公考证","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_b555feac4d84","categoryId":"考公考证","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_67423faa56b7","categoryId":"平面设计教学","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_f4e665e2ea26","categoryId":"平面设计教学","key":"tid","values":["平面设计教学","Adobe Photoshop教程","Adobe Illustrator教程","CorelDRAW教程","Adobe InDesign教程","Adobe Pagermaker教程","SAI教程","Adobe Bridge教程","Adobe Pagermake教程r","3D Studio Max教程","PR教程","AE教程","CINEMA 4D教程"]},{"name":"sourceFilter_96808c3b4f63","categoryId":"平面设计教学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_b84d291527c6","categoryId":"软件教程","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_ac74e6f7da3e","categoryId":"软件教程","key":"tid","values":["软件教程","MT管理器","NP管理器","mixplorer","脱壳","爬虫","json&jar","网盘挂载","alist+WebDav","TVBox修改教程","EXCEL教程","Git入门到精通","java教程","phyton教程","xml教程"]},{"name":"sourceFilter_264bb23d0c08","categoryId":"软件教程","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_0795269043f6","categoryId":"Windows","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_942b515354d9","categoryId":"Windows","key":"duration","values":["0","4","3","2","1"]}],"nodejs_biliych":[{"name":"sourceFilter_2e79865ff148","categoryId":"演唱会超清","key":"order","values":["__moreplay_all__","0","click","pubdate","dm","stow"],"omitValue":"__moreplay_all__"},{"name":"sourceFilter_a60f9bb7f58c","categoryId":"演唱会超清","key":"tid","values":["演唱会超清","阿杜演唱会超清","阿黛尔演唱会超清","Beyond演唱会超清","By2演唱会超清","BIGBANG演唱会超清","布兰妮演唱会超清","坂井泉水演唱会超清","陈奕迅演唱会超清","蔡依林演唱会超清","初音未来演唱会超清","蔡健雅演唱会超清","陈小春演唱会超清","草蜢演唱会超清","陈慧娴演唱会超清","崔健演唱会超清","仓木麻衣演唱会超清","戴荃演唱会超清","动力火车演唱会超清","邓丽君演唱会超清","丁当演唱会超清","刀郎演唱会超清","邓紫棋演唱会超清","戴佩妮演唱会超清","飞儿乐队演唱会超清","费玉清演唱会超清","费翔演唱会超清","方大同演唱会超清","房东的猫演唱会超清","凤飞飞演唱会超清","凤凰传奇演唱会超清","郭采洁演唱会超清","光良演唱会超清","郭静演唱会超清","郭富城演唱会超清","胡彦斌演唱会超清","胡夏演唱会超清","韩红演唱会超清","黄品源演唱会超清","黄小琥演唱会超清","花儿乐队演唱会超清","黄家强演唱会超清","后街男孩演唱会超清","经典老歌演唱会超清","贾斯丁比伯演唱会超清","金池演唱会超清","金志文演唱会超清","焦迈奇演唱会超清","筷子兄弟演唱会超清","李玟演唱会超清","林忆莲演唱会超清","李克勤演唱会超清","刘宪华演唱会超清","李圣杰演唱会超清","林宥嘉演唱会超清","梁静茹演唱会超清","李健演唱会超清","林俊杰演唱会超清","李玉刚演唱会超清","林志炫演唱会超清","李荣浩演唱会超清","李宇春演唱会超清","洛天依演唱会超清","林子祥演唱会超清","李宗盛演唱会超清","黎明演唱会超清","刘德华演唱会超清","罗大佑演唱会超清","林肯公园演唱会超清","LadyGaga演唱会超清","旅行团乐队演唱会超清","莫文蔚演唱会超清","毛不易演唱会超清","梅艳芳演唱会超清","迈克尔杰克逊演唱会超清","南拳妈妈演唱会超清","朴树演唱会超清","齐秦演唱会超清","青鸟飞鱼演唱会超清","容祖儿演唱会超清","任贤齐演唱会超清","水木年华演唱会超清","孙燕姿演唱会超清","苏打绿演唱会超清","SHE演唱会超清","孙楠演唱会超清","陶喆演唱会超清","谭咏麟演唱会超清","田馥甄演唱会超清","谭维维演唱会超清","逃跑计划演唱会超清","田震演唱会超清","谭晶演唱会超清","屠洪刚演唱会超清","泰勒·斯威夫特演唱会超清","王力宏演唱会超清","王杰演唱会超清","吴克群演唱会超清","王心凌演唱会超清","好声音王靖雯演唱会超清","汪峰演唱会超清","伍佰演唱会超清","王菲演唱会超清","五月天演唱会超清","汪苏泷演唱会超清","徐佳莹演唱会超清","弦子演唱会超清","萧亚轩演唱会超清","许巍演唱会超清","薛之谦演唱会超清","许嵩演唱会超清","小虎队演唱会超清","萧敬腾演唱会超清","谢霆锋演唱会超清","徐小凤演唱会超清","信乐队演唱会超清","夜愿乐队演唱会超清","羽泉演唱会超清","郁可唯演唱会超清","叶倩文演唱会超清","杨坤演唱会超清","庾澄庆演唱会超清","尤长靖演唱会超清","易烊千玺演唱会超清","袁娅维演唱会超清","杨丞琳演唱会超清","杨千嬅演唱会超清"]},{"name":"sourceFilter_2c34d4e70e78","categoryId":"演唱会超清","key":"duration","values":["0","4","3","2","1"]}],"nodejs_少儿教育":[{"name":"sourceFilter_0eb4b757b6a9","categoryId":"儿童早教","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_44c8929848e8","categoryId":"儿童启蒙故事","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_1e554c96b489","categoryId":"儿童英语启蒙","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_a46af5ecd742","categoryId":"儿童歌曲","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_8908c82ec277","categoryId":"儿童绘画","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_f93f8e4f45af","categoryId":"睡前故事","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_1a6d149772a3","categoryId":"儿童动画","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_4c78b4e0f26a","categoryId":"儿童音乐","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_7d8f5626b0b3","categoryId":"儿童安全教育","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_9c789a6f621b","categoryId":"贝瓦儿歌","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_da1225c83337","categoryId":"悟空识字","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_71b72926c0db","categoryId":"宝宝巴士","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_a717d17997f9","categoryId":"儿歌多多","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_38cf2fd3522f","categoryId":"学而思","key":"duration","values":["0","4","3","2","1"]}],"nodejs_小学课堂":[{"name":"sourceFilter_8aa53cd9a353","categoryId":"1年级语文","key":"tid","values":["0","沪教版1年级语文","人教版1年级语文","北师大版1年级语文","苏教版1年级语文"]},{"name":"sourceFilter_ee64e11bade6","categoryId":"1年级语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_6d48eaefee6d","categoryId":"1年级数学","key":"tid","values":["0","沪教版1年级数学","人教版1年级数学","北师大版1年级数学","苏教版1年级数学","青岛版1年级数学"]},{"name":"sourceFilter_357b97cc4ed4","categoryId":"1年级数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_ca08ad2b0e87","categoryId":"1年级英语","key":"tid","values":["0","沪教版1年级英语","人教版1年级英语","北师大版1年级英语","苏教版1年级英语"]},{"name":"sourceFilter_b93fc326b9fe","categoryId":"1年级英语","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_5af37bd5de01","categoryId":"2年级语文","key":"tid","values":["0","沪教版2年级语文","人教版2年级语文","北师大版2年级语文","苏教版2年级语文"]},{"name":"sourceFilter_78c860f8e3f3","categoryId":"2年级语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_eed84ce606d3","categoryId":"2年级数学","key":"tid","values":["0","沪教版2年级数学","人教版2年级数学","北师大版2年级数学","苏教版2年级数学","青岛版2年级数学"]},{"name":"sourceFilter_84340b7a69d8","categoryId":"2年级数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_6acce3e2310b","categoryId":"2年级英语","key":"tid","values":["0","沪教版2年级英语","人教版2年级英语","北师大版2年级英语","苏教版2年级英语"]},{"name":"sourceFilter_2cf0e0f3cefe","categoryId":"2年级英语","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_a82501e1d943","categoryId":"3年级语文","key":"tid","values":["0","沪教版3年级语文","人教版3年级语文","北师大版3年级语文","苏教版3年级语文"]},{"name":"sourceFilter_94ae6eefbffb","categoryId":"3年级语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_79030b5e6511","categoryId":"3年级数学","key":"tid","values":["0","沪教版3年级数学","人教版3年级数学","北师大版3年级数学","苏教版3年级数学","青岛版3年级数学"]},{"name":"sourceFilter_f6f7c5ed1ac7","categoryId":"3年级数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_88722274619e","categoryId":"3年级英语","key":"tid","values":["0","沪教版3年级英语","人教版3年级英语","北师大版3年级英语","苏教版3年级英语"]},{"name":"sourceFilter_bcac81a22e9b","categoryId":"3年级英语","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_6b87ac0f937d","categoryId":"4年级语文","key":"tid","values":["0","沪教版4年级语文","人教版4年级语文","北师大版4年级语文","苏教版4年级语文"]},{"name":"sourceFilter_b51e7af0a188","categoryId":"4年级语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_c74ca2f51ad2","categoryId":"4年级数学","key":"tid","values":["0","沪教版4年级数学","人教版4年级数学","北师大版4年级数学","苏教版4年级数学","青岛版4年级数学"]},{"name":"sourceFilter_3c1ffbafa57c","categoryId":"4年级数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_6abe8b258649","categoryId":"4年级英语","key":"tid","values":["0","沪教版4年级英语","人教版4年级英语","北师大版4年级英语","苏教版4年级英语"]},{"name":"sourceFilter_9ee8fa364d6a","categoryId":"4年级英语","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_81737e67ac39","categoryId":"5年级语文","key":"tid","values":["0","沪教版5年级语文","人教版5年级语文","北师大版5年级语文","苏教版5年级语文"]},{"name":"sourceFilter_e2f7ae5a41cd","categoryId":"5年级语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_8b062df2174c","categoryId":"5年级数学","key":"tid","values":["0","沪教版5年级数学","人教版5年级数学","北师大版5年级数学","苏教版5年级数学","青岛版5年级数学"]},{"name":"sourceFilter_652fe39e1e64","categoryId":"5年级数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_349edebe5c60","categoryId":"5年级英语","key":"tid","values":["0","沪教版5年级英语","人教版5年级英语","北师大版5年级英语","苏教版5年级英语"]},{"name":"sourceFilter_f77e23a897d7","categoryId":"5年级英语","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_363e8b78532d","categoryId":"6年级语文","key":"tid","values":["0","沪教版6年级语文","人教版6年级语文","北师大版6年级语文","苏教版6年级语文"]},{"name":"sourceFilter_127bd45c80e9","categoryId":"6年级语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_15b0df943e3b","categoryId":"6年级数学","key":"tid","values":["0","沪教版6年级数学","人教版6年级数学","北师大版6年级数学","苏教版6年级数学","青岛版6年级数学"]},{"name":"sourceFilter_f7795412ddde","categoryId":"6年级数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_c4ec5582eb13","categoryId":"6年级英语","key":"tid","values":["0","沪教版6年级英语","人教版6年级英语","北师大版6年级英语","苏教版6年级英语"]},{"name":"sourceFilter_c84429fa80a0","categoryId":"6年级英语","key":"duration","values":["0","4","3","2","1"]}],"nodejs_初中课堂":[{"name":"sourceFilter_8dcb45c39137","categoryId":"7年级语文","key":"tid","values":["0","沪教版7年级语文","人教版7年级语文","北师大版7年级语文","苏教版7年级语文"]},{"name":"sourceFilter_d7ed8188b78e","categoryId":"7年级语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_c6c26955a128","categoryId":"7年级数学","key":"tid","values":["0","沪教版7年级数学","人教版7年级数学","北师大版7年级数学","苏教版7年级数学"]},{"name":"sourceFilter_353ebc2b25dc","categoryId":"7年级数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_9dbbc059c0aa","categoryId":"7年级英语","key":"tid","values":["0","沪教版7年级英语","人教版7年级英语","北师大版7年级英语","苏教版7年级英语"]},{"name":"sourceFilter_958f92504e2e","categoryId":"7年级英语","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_4482152cf2f4","categoryId":"7年级历史","key":"tid","values":["0","沪教版7年级历史","人教版7年级历史","北师大版7年级历史","苏教版7年级历史"]},{"name":"sourceFilter_67eaf84faf79","categoryId":"7年级历史","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_8eebee3c286e","categoryId":"7年级生物","key":"tid","values":["0","沪教版7年级生物","人教版7年级生物","北师大版7年级生物","苏教版7年级生物"]},{"name":"sourceFilter_9da54148d537","categoryId":"7年级生物","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_04644679e31b","categoryId":"7年级物理","key":"tid","values":["0","沪教版7年级物理","人教版7年级物理","北师大版7年级物理","苏教版7年级物理"]},{"name":"sourceFilter_9c79665eaf72","categoryId":"7年级物理","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_8adb16cab2b3","categoryId":"7年级化学","key":"tid","values":["0","沪教版7年级化学","人教版7年级化学","北师大版7年级化学","苏教版7年级化学"]},{"name":"sourceFilter_6cbebfe9a224","categoryId":"7年级化学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_a79ec25b364d","categoryId":"8年级语文","key":"tid","values":["0","沪教版8年级语文","人教版8年级语文","北师大版8年级语文","苏教版8年级语文"]},{"name":"sourceFilter_190ffe4efd76","categoryId":"8年级语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_28f92ebf9c3b","categoryId":"8年级数学","key":"tid","values":["0","沪教版8年级数学","人教版8年级数学","北师大版8年级数学","苏教版8年级数学"]},{"name":"sourceFilter_5e706c5b8e0b","categoryId":"8年级数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_dd5b00b96f27","categoryId":"8年级英语","key":"tid","values":["0","沪教版8年级英语","人教版8年级英语","北师大版8年级英语","苏教版8年级英语"]},{"name":"sourceFilter_7dcdc35e175e","categoryId":"8年级英语","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_6b0b322d9db7","categoryId":"8年级历史","key":"tid","values":["0","沪教版8年级历史","人教版8年级历史","北师大版8年级历史","苏教版8年级历史"]},{"name":"sourceFilter_a45c8988d291","categoryId":"8年级历史","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_5e0742993b48","categoryId":"8年级生物","key":"tid","values":["0","沪教版8年级生物","人教版8年级生物","北师大版8年级生物","苏教版8年级生物"]},{"name":"sourceFilter_05a71f800479","categoryId":"8年级生物","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_1cf664c116ab","categoryId":"8年级物理","key":"tid","values":["0","沪教版8年级物理","人教版8年级物理","北师大版8年级物理","苏教版8年级物理"]},{"name":"sourceFilter_8910fa1e59dd","categoryId":"8年级物理","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_8d1b6c392d4a","categoryId":"8年级化学","key":"tid","values":["0","沪教版8年级化学","人教版8年级化学","北师大版8年级化学","苏教版8年级化学"]},{"name":"sourceFilter_d6e6a4b7b153","categoryId":"8年级化学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_59fea48ca897","categoryId":"9年级语文","key":"tid","values":["0","沪教版9年级语文","人教版9年级语文","北师大版9年级语文","苏教版9年级语文"]},{"name":"sourceFilter_6ecb8b1d61e2","categoryId":"9年级语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_b7df301afa06","categoryId":"9年级数学","key":"tid","values":["0","沪教版9年级数学","人教版9年级数学","北师大版9年级数学","苏教版9年级数学"]},{"name":"sourceFilter_21f174bf1aaf","categoryId":"9年级数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_9587cfa3464e","categoryId":"9年级英语","key":"tid","values":["0","沪教版9年级英语","人教版9年级英语","北师大版9年级英语","苏教版9年级英语"]},{"name":"sourceFilter_cab4c0c09fda","categoryId":"9年级英语","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_dfe2d0d3cf8a","categoryId":"9年级历史","key":"tid","values":["0","沪教版9年级历史","人教版9年级历史","北师大版9年级历史","苏教版9年级历史"]},{"name":"sourceFilter_c435b42f5a34","categoryId":"9年级历史","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_621ea8489460","categoryId":"9年级生物","key":"tid","values":["0","沪教版9年级生物","人教版9年级生物","北师大版9年级生物","苏教版9年级生物"]},{"name":"sourceFilter_c512328997a3","categoryId":"9年级生物","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_9fc594bc2c4e","categoryId":"9年级物理","key":"tid","values":["0","沪教版9年级物理","人教版9年级物理","北师大版9年级物理","苏教版9年级物理"]},{"name":"sourceFilter_b3a46724dd0d","categoryId":"9年级物理","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_9ccd4b8f0a59","categoryId":"9年级化学","key":"tid","values":["0","沪教版9年级化学","人教版9年级化学","北师大版9年级化学","苏教版9年级化学"]},{"name":"sourceFilter_a7f1dd762305","categoryId":"9年级化学","key":"duration","values":["0","4","3","2","1"]}],"nodejs_高中教育":[{"name":"sourceFilter_abb7c0c740d3","categoryId":"高一语文","key":"tid","values":["0","沪教版高一语文","人教版高一语文","北师大版高一语文","苏教版高一语文"]},{"name":"sourceFilter_6c4854f63644","categoryId":"高一语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_6d562c016430","categoryId":"高一数学","key":"tid","values":["0","沪教版高一数学","人教版高一数学","北师大版高一数学","苏教版高一数学"]},{"name":"sourceFilter_d429a6c5b9df","categoryId":"高一数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_ac5566ff55e7","categoryId":"高一英语","key":"tid","values":["0","沪教版高一英语","人教版高一英语","北师大版高一英语","苏教版高一英语"]},{"name":"sourceFilter_8d0a506f9bd4","categoryId":"高一英语","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_62ab97ba238b","categoryId":"高一历史","key":"tid","values":["0","沪教版高一历史","人教版高一历史","北师大版高一历史","苏教版高一历史"]},{"name":"sourceFilter_4717d747bf19","categoryId":"高一历史","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_81846e4eda29","categoryId":"高一地理","key":"tid","values":["0","沪教版高一地理","人教版高一地理","北师大版高一地理","苏教版高一地理"]},{"name":"sourceFilter_d5c1bcf141db","categoryId":"高一地理","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_a3846171f7eb","categoryId":"高一生物","key":"tid","values":["0","沪教版高一生物","人教版高一生物","北师大版高一生物","苏教版高一生物"]},{"name":"sourceFilter_a04a416c2277","categoryId":"高一生物","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_458ac9f805d7","categoryId":"高一思想政治","key":"tid","values":["0","沪教版高一思想政治","人教版高一思想政治","北师大版高一思想政治","苏教版高一思想政治"]},{"name":"sourceFilter_ffa5cff822cc","categoryId":"高一思想政治","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_11d2b7ff96c9","categoryId":"高一物理","key":"tid","values":["0","沪教版高一物理","人教版高一物理","北师大版高一物理","苏教版高一物理"]},{"name":"sourceFilter_1573530cfebc","categoryId":"高一物理","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_c6e391300465","categoryId":"高一化学","key":"tid","values":["0","沪教版高一化学","人教版高一化学","北师大版高一化学","苏教版高一化学"]},{"name":"sourceFilter_922a70b08feb","categoryId":"高一化学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_68f187e19f56","categoryId":"高二语文","key":"tid","values":["0","沪教版高二语文","人教版高二语文","北师大版高二语文","苏教版高二语文"]},{"name":"sourceFilter_87e402d5bc27","categoryId":"高二语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_2bb6e017b81e","categoryId":"高二数学","key":"tid","values":["0","沪教版高二数学","人教版高二数学","北师大版高二数学","苏教版高二数学"]},{"name":"sourceFilter_943ac2281794","categoryId":"高二数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_33806ce79836","categoryId":"高二英语","key":"tid","values":["0","沪教版高二英语","人教版高二英语","北师大版高二英语","苏教版高二英语"]},{"name":"sourceFilter_e168febca0e3","categoryId":"高二英语","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_3becb6f4bd84","categoryId":"高二历史","key":"tid","values":["0","沪教版高二历史","人教版高二历史","北师大版高二历史","苏教版高二历史"]},{"name":"sourceFilter_909eef1a945b","categoryId":"高二历史","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_fde5b9859d0e","categoryId":"高二地理","key":"tid","values":["0","沪教版高二地理","人教版高二地理","北师大版高二地理","苏教版高二地理"]},{"name":"sourceFilter_d55ec1cf6146","categoryId":"高二地理","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_a069e9236ecf","categoryId":"高二生物","key":"tid","values":["0","沪教版高二生物","人教版高二生物","北师大版高二生物","苏教版高二生物"]},{"name":"sourceFilter_df2cedebc112","categoryId":"高二生物","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_a647f11ed8a4","categoryId":"高二思想政治","key":"tid","values":["0","沪教版高二思想政治","人教版高二思想政治","北师大版高二思想政治","苏教版高二思想政治"]},{"name":"sourceFilter_f88cfb950925","categoryId":"高二思想政治","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_3bfca2d86a4a","categoryId":"高二物理","key":"tid","values":["0","沪教版高二物理","人教版高二物理","北师大版高二物理","苏教版高二物理"]},{"name":"sourceFilter_5975bfe61c90","categoryId":"高二物理","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_705d8d698f30","categoryId":"高二化学","key":"tid","values":["0","沪教版高二化学","人教版高二化学","北师大版高二化学","苏教版高二化学"]},{"name":"sourceFilter_d255b43b82cc","categoryId":"高二化学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_55a124c81c72","categoryId":"高三语文","key":"tid","values":["0","沪教版高三语文","人教版高三语文","北师大版高三语文","苏教版高三语文"]},{"name":"sourceFilter_46c2897f7663","categoryId":"高三语文","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_1cc3ec32f463","categoryId":"高三数学","key":"tid","values":["0","沪教版高三数学","人教版高三数学","北师大版高三数学","苏教版高三数学"]},{"name":"sourceFilter_5ee9598f3bde","categoryId":"高三数学","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_ef2785dd766c","categoryId":"高三英语","key":"tid","values":["0","沪教版高三英语","人教版高三英语","北师大版高三英语","苏教版高三英语"]},{"name":"sourceFilter_5d842bb491d9","categoryId":"高三英语","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_36d7c7655146","categoryId":"高三历史","key":"tid","values":["0","沪教版高三历史","人教版高三历史","北师大版高三历史","苏教版高三历史"]},{"name":"sourceFilter_1bc491536b22","categoryId":"高三历史","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_f6ab29fb371e","categoryId":"高三地理","key":"tid","values":["0","沪教版高三地理","人教版高三地理","北师大版高三地理","苏教版高三地理"]},{"name":"sourceFilter_2eb1d1bd80c7","categoryId":"高三地理","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_6eed55c2ee26","categoryId":"高三生物","key":"tid","values":["0","沪教版高三生物","人教版高三生物","北师大版高三生物","苏教版高三生物"]},{"name":"sourceFilter_f0211025b203","categoryId":"高三生物","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_c717ca57004c","categoryId":"高三思想政治","key":"tid","values":["0","沪教版高三思想政治","人教版高三思想政治","北师大版高三思想政治","苏教版高三思想政治"]},{"name":"sourceFilter_026b7dae899b","categoryId":"高三思想政治","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_f8fd46900ad5","categoryId":"高三物理","key":"tid","values":["0","沪教版高三物理","人教版高三物理","北师大版高三物理","苏教版高三物理"]},{"name":"sourceFilter_2b0d1099ceb7","categoryId":"高三物理","key":"duration","values":["0","4","3","2","1"]},{"name":"sourceFilter_3a3d9085d249","categoryId":"高三化学","key":"tid","values":["0","沪教版高三化学","人教版高三化学","北师大版高三化学","苏教版高三化学"]},{"name":"sourceFilter_d6513beba1b9","categoryId":"高三化学","key":"duration","values":["0","4","3","2","1"]}],"nodejs_soaiqupanshe":[],"nodejs_soaihaiyin":[],"nodejs_soaipansoo":[],"nodejs_sokaka":[],"nodejs_soaiquanpan":[]};
 
@@ -61034,16 +61290,48 @@ var BRIDGE_REX_PROFILES = (function () {
 return { acceptsLink: bridgeProfileAcceptsLink, type: bridgeProfileType, project: bridgeProfileResult,
   sourceDetail: bridgeUsesSourceDetail, searchParams: bridgeProfileSearchParams };
 }());
-// ===== MorePlay 聚合增强：10 站资源匹配 =====
-// 服务端 /bridge/fw/resource 实际支持 searchSite..searchSite5 共5槽；
-// 第一组用用户设置的1-3槽 + 4/5槽(观影/立播)，第二组轮换片库/瓜子/橘汁/独播/悦悦，两组并行合并去重。
+// ===== MorePlay 聚合增强 v2：10站聚合 + Cookie入口 + 速度优化 =====
+// 服务端 /bridge/fw/resource 支持 searchSite..searchSite5 共5槽；两组并行合并。
+// 优化：同片结果缓存5分钟、单组超时兜底、按画质/线路排序。
 var __aggOrigLoadResource = loadResource;
+var __aggCache = {};
+var __aggDrives = [['quark','夸克'],['baidu','百度'],['pan115','115'],['uc','UC'],['mobile','移动'],['pan123','123'],['guangya','光鸭']];
+var __aggCfgUrl = 'https://catpawopen-fw-production.up.railway.app/bridge/cat-source-settings/primary/website';
+function __aggCookieParams(params) {
+  var out = {}, cookies = {};
+  __aggDrives.forEach(function (d) {
+    var v = params[d[0] + 'Cookie'];
+    if (params[d[0] + 'Enable'] !== 'off' && v) { out[d[0] + 'Cookie'] = v; cookies[d[0]] = v; }
+  });
+  if (Object.keys(cookies).length) out.cookies = cookies;
+  return out;
+}
+function __aggScore(item) {
+  var t = String(item.name || '') + ' ' + String(item.description || '');
+  var s = 0;
+  if (/夸克原画/.test(t)) s += 100;
+  if (/秒播/.test(t)) s += 80;
+  if (/4K|2160/i.test(t)) s += 50;
+  if (/HDR|杜比|Dolby/i.test(t)) s += 10;
+  if (/1080/.test(t)) s += 20;
+  if (/360|480|720/.test(t)) s -= 20;
+  return s;
+}
+function __aggTimeout(p, ms) {
+  return Promise.race([p, new Promise(function (_, rej) {
+    setTimeout(function () { rej(new Error('agg timeout')); }, ms);
+  })]);
+}
 loadResource = async function (params) {
   params = params || {};
   var hasLink = !!(params.link || params.url || (typeof params.id === 'string' && params.id.indexOf('bridge:') === 0));
   var isTmdbAgg = !hasLink && !!(params.tmdbId || params.title || params.name);
-  if (!isTmdbAgg) return __aggOrigLoadResource(params);
-  var group1 = Object.assign({}, params, {
+  if (!isTmdbAgg) return __aggOrigLoadResource(Object.assign({}, params, __aggCookieParams(params)));
+  var cacheKey = String(params.tmdbId || params.title || params.name) + '|' + String(params.season || '') + '|' + String(params.episode || '');
+  var hit = __aggCache[cacheKey];
+  if (hit && Date.now() - hit.t < 300000) return hit.r;
+  var base = Object.assign({}, params, __aggCookieParams(params));
+  var group1 = Object.assign({}, base, {
     searchSite: params.searchSite || 'nodejs_wogg',
     searchSite2: params.searchSite2 || 'nodejs_duoduo',
     searchSite3: params.searchSite3 || 'nodejs_huajuan',
@@ -61052,26 +61340,70 @@ loadResource = async function (params) {
   });
   var extra = ['nodejs_pianku','nodejs_guazi','nodejs_juzhi','nodejs_wexDuBoKu','nodejs_wexYueYue'];
   var used = [group1.searchSite,group1.searchSite2,group1.searchSite3,group1.searchSite4,group1.searchSite5];
-  extra = extra.filter(function (s) { return used.indexOf(s) < 0; });
-  var group2 = Object.assign({}, params, {
+  extra = extra.filter(function (x) { return used.indexOf(x) < 0; });
+  var group2 = Object.assign({}, base, {
     searchSite: extra[0] || '', searchSite2: extra[1] || '', searchSite3: extra[2] || '',
     searchSite4: extra[3] || '', searchSite5: extra[4] || ''
   });
+  var timeoutMs = Math.max(5, Math.min(60, parseInt(params.indexTimeoutSeconds || '15', 10) || 15)) * 1000;
   var settled = await Promise.all([group1, group2].map(function (g) {
-    return __aggOrigLoadResource(g).then(function (r) { return { ok: true, r: r }; },
-      function (e) { return { ok: false, e: e }; });
+    return __aggTimeout(__aggOrigLoadResource(g), timeoutMs)
+      .then(function (r) { return { ok: true, r: r }; }, function (e) { return { ok: false, e: e }; });
   }));
   var out = [], seen = {};
-  settled.forEach(function (s) {
-    if (!s.ok || !Array.isArray(s.r)) return;
-    s.r.forEach(function (item) {
+  settled.forEach(function (st) {
+    if (!st.ok || !Array.isArray(st.r)) return;
+    st.r.forEach(function (item) {
       var key = String(item.url || item.link || '') + '|' + String(item.name || '');
       if (seen[key]) return; seen[key] = 1; out.push(item);
     });
   });
+  out.sort(function (a, b) { return __aggScore(b) - __aggScore(a); });
   if (!out.length) {
-    var bad = settled.filter(function (s) { return !s.ok; })[0];
+    var bad = settled.filter(function (x) { return !x.ok; })[0];
     if (bad) throw bad.e;
+  } else {
+    __aggCache[cacheKey] = { t: Date.now(), r: out };
   }
   return out;
 };
+function __aggItem(id, title, desc) {
+  return { id: 'cookie-' + id, type: 'url', mediaType: 'movie', title: title, description: desc,
+    posterPath: 'https://catpawopen-fw-production.up.railway.app/bridge/assets/logo-rex-main.png', link: '' };
+}
+async function loadCookieStatus(params) {
+  params = params || {};
+  var server = String(params.server || params.externalServer || 'https://catpawopen-fw-production.up.railway.app').replace(/\/$/, '');
+  var alive = '未知';
+  try {
+    var r = await Widget.http.get(server + '/health');
+    alive = (r && r.data && (r.data.ok || String(r.data).indexOf('ok') >= 0)) ? '✅ 服务器连通' : '⚠️ 服务器有响应';
+  } catch (e) { alive = '❌ 服务器连不上'; }
+  var items = [__aggItem('server', alive, server)];
+  __aggDrives.forEach(function (d) {
+    var en = params[d[0] + 'Enable'] !== 'off';
+    var v = params[d[0] + 'Cookie'] || '';
+    var st = !en ? '⛔ 已禁用（占位）' : (v ? '✅ 本地已填 Cookie（' + v.length + '字符）' : '⚪ 本地未填（用配置中心已保存的）');
+    items.push(__aggItem(d[0], d[1] + '网盘：' + st, '服务端登录状态到配置中心查看：' + __aggCfgUrl));
+  });
+  return items;
+}
+async function loadCookieTest(params) {
+  var t0 = Date.now();
+  var r = await loadResource(Object.assign({}, params || {}, { title: '沙丘2' }));
+  var counts = {};
+  (r || []).forEach(function (i) { var k = i.sourceTitle || String(i.name || '').split('·')[0].trim() || '未知'; counts[k] = (counts[k] || 0) + 1; });
+  var items = [__aggItem('test-total', '✅ 测试完成：共 ' + (r || []).length + ' 条资源', '耗时 ' + ((Date.now() - t0) / 1000).toFixed(1) + ' 秒（《沙丘2》10站聚合）')];
+  Object.keys(counts).forEach(function (k) { items.push(__aggItem('test-' + k, k + '：' + counts[k] + ' 条', '')); });
+  return items;
+}
+async function loadCookieGuide(params) {
+  return [
+    __aggItem('guide-1', '🍪 保存/更新共享配置', '复制网址到浏览器打开：' + __aggCfgUrl),
+    __aggItem('guide-2', '第1步：打开配置中心并登录', '网址在模块设置「Cookie配置中心」里，长按复制到浏览器'),
+    __aggItem('guide-3', '第2步：网盘登录', '点夸克/百度/UC卡片，粘贴Cookie后点保存（或扫码登录）'),
+    __aggItem('guide-4', '第3步：回Rex刷新', '保存后不用重配，聚合版自动用服务端已保存的Cookie'),
+    __aggItem('guide-5', '也可以在模块设置里填', '设置里每家网盘有启用开关+Cookie输入框，留空则用配置中心保存的'),
+    __aggItem('guide-6', '⚠️ Cookie不要外发', 'Cookie等于网盘登录，别发聊天、别截图外传')
+  ];
+}
