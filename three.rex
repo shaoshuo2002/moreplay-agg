@@ -10,7 +10,7 @@
       "requiredVersion": "0.0.1",
       "version": "1.0.1-single",
       "author": "阿硕",
-      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@main/mushroom.js"
+      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@2cd79e301c390a740cc64fc863d6316bc05f431d/mushroom.js"
     },
     {
       "id": "ppnix.single",
@@ -19,7 +19,7 @@
       "requiredVersion": "0.0.1",
       "version": "1.0.1-single",
       "author": "阿硕",
-      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@main/ppnix.js"
+      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@2cd79e301c390a740cc64fc863d6316bc05f431d/ppnix.js"
     },
     {
       "id": "dushe.single",
@@ -28,7 +28,7 @@
       "requiredVersion": "0.0.1",
       "version": "1.0.1-single",
       "author": "阿硕",
-      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@main/dushe.js"
+      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@2cd79e301c390a740cc64fc863d6316bc05f431d/dushe.js"
     }
   ]
 }
