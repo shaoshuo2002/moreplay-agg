@@ -8,27 +8,27 @@
       "title": "蘑菇影视·单站模块",
       "description": "单站点：蘑菇影视入口+聚合搜索+配置中心",
       "requiredVersion": "0.0.1",
-      "version": "1.0.1-single",
+      "version": "1.0.2-single",
       "author": "阿硕",
-      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@2cd79e301c390a740cc64fc863d6316bc05f431d/mushroom.js"
+      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@0ad601d554d059dbc58659964f27b8e2ccf8a9cd/mushroom.js"
     },
     {
       "id": "ppnix.single",
       "title": "PPnix·单站模块",
       "description": "单站点：PPnix入口+聚合搜索+配置中心",
       "requiredVersion": "0.0.1",
-      "version": "1.0.1-single",
+      "version": "1.0.2-single",
       "author": "阿硕",
-      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@2cd79e301c390a740cc64fc863d6316bc05f431d/ppnix.js"
+      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@0ad601d554d059dbc58659964f27b8e2ccf8a9cd/ppnix.js"
     },
     {
       "id": "dushe.single",
       "title": "毒舌电影·单站模块",
       "description": "单站点：毒舌电影入口+聚合搜索+配置中心",
       "requiredVersion": "0.0.1",
-      "version": "1.0.1-single",
+      "version": "1.0.2-single",
       "author": "阿硕",
-      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@2cd79e301c390a740cc64fc863d6316bc05f431d/dushe.js"
+      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@0ad601d554d059dbc58659964f27b8e2ccf8a9cd/dushe.js"
     }
   ]
 }
