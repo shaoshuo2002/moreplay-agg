@@ -10,7 +10,7 @@
       "requiredVersion": "0.0.1",
       "version": "3.2.4-agg2",
       "author": "墨白",
-      "url": "https://cdn.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@main/widget.js"
+      "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@main/widget.js"
     },
     {
       "id": "forward.catpawopen.bridge",
