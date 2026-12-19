@@ -9,7 +9,7 @@
       "description": "全新单模块：78站全在模块列表+全局参数+配置中心+网盘配置+站点监控",
       "requiredVersion": "0.0.1",
       "version": "1.0.0-new",
-      "author": "墨白",
+      "author": "阿硕",
       "url": "https://testingcf.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@main/niuyuan-new.js"
     }
   ]

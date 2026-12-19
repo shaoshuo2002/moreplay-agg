@@ -5,7 +5,7 @@ var WidgetMetadata = {
  "version": "1.0.0-new",
  "requiredVersion": "0.0.1",
  "description": "全新单模块：9280牛源78站全在模块列表+全局参数+配置中心+网盘配置+站点监控。源 https://9280.kstore.vip/cat/index.js.md5 由自有服务器桥接。Cookie自己填，留空用配置中心已保存的。",
- "author": "墨白",
+ "author": "阿硕",
  "iconurl": "https://catpawopen-fw-production.up.railway.app/bridge/assets/logo-rex-main.png",
  "site": "https://catpawopen-fw-production.up.railway.app/bridge/info",
  "detailCacheDuration": 300,
