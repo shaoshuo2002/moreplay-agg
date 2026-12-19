@@ -2,9 +2,9 @@
 var WidgetMetadata = {
  "id": "mushroom.single",
  "title": "蘑菇影视·单站模块",
- "version": "1.0.1-single",
+ "version": "1.0.2-single",
  "requiredVersion": "0.0.1",
- "description": "单站点模块：只含🎬 蘑菇影视入口（分类/筛选与服务器一致）+聚合搜索（loadResource 只匹配本站）+配置中心。源由自有 MorePlay 服务器桥接，站点标识 cat.72da5f3724e6efc8304a.nodejs_mogo。",
+ "description": "单站点模块：只含🎬 蘑菇影视简单分类入口+聚合搜索（loadResource 只匹配本站）。源由自有 MorePlay 服务器桥接，站点标识 cat.72da5f3724e6efc8304a.nodejs_mogo。",
  "author": "阿硕",
  "iconurl": "https://catpawopen-fw-production.up.railway.app/bridge/assets/logo-rex-main.png",
  "site": "https://catpawopen-fw-production.up.railway.app/bridge/info",
@@ -12,10 +12,10 @@ var WidgetMetadata = {
  "globalParams": [],
  "modules": [
   {
-   "id": "catpawSite_1dd269649979",
-   "title": "🎬 蘑菇影视",
+   "id": "catpawSite_1dd269649979_20",
+   "title": "电影",
    "functionName": "loadList",
-   "cacheDuration": 86400,
+   "cacheDuration": 3600,
    "params": [
     {
      "name": "siteId",
@@ -26,1614 +26,108 @@ var WidgetMetadata = {
     {
      "name": "categoryId",
      "title": "分类",
-     "type": "enumeration",
-     "value": "35",
-     "enumOptions": [
-      {
-       "title": "连续剧",
-       "value": "35"
-      },
-      {
-       "title": "电影",
-       "value": "20"
-      },
-      {
-       "title": "综艺节目",
-       "value": "43"
-      },
-      {
-       "title": "短剧",
-       "value": "55"
-      },
-      {
-       "title": "动漫",
-       "value": "48"
-      },
-      {
-       "title": "影视解说",
-       "value": "54"
-      },
-      {
-       "title": "预告片",
-       "value": "63"
-      }
-     ]
+     "type": "constant",
+     "value": "20"
     },
     {
-     "name": "sourceFilter_1a6398cfcf0d",
-     "title": "类型",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "国产剧",
-       "value": "36"
-      },
-      {
-       "title": "韩剧",
-       "value": "37"
-      },
-      {
-       "title": "台剧",
-       "value": "38"
-      },
-      {
-       "title": "美剧",
-       "value": "39"
-      },
-      {
-       "title": "港剧",
-       "value": "40"
-      },
-      {
-       "title": "泰国剧",
-       "value": "41"
-      },
-      {
-       "title": "海外剧",
-       "value": "42"
-      },
-      {
-       "title": "日剧",
-       "value": "64"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "35"
-      ]
-     }
+     "name": "page",
+     "title": "页码",
+     "type": "page"
+    }
+   ]
+  },
+  {
+   "id": "catpawSite_1dd269649979_35",
+   "title": "剧集",
+   "functionName": "loadList",
+   "cacheDuration": 3600,
+   "params": [
+    {
+     "name": "siteId",
+     "title": "站点标识",
+     "type": "constant",
+     "value": "cat.72da5f3724e6efc8304a.nodejs_mogo"
     },
     {
-     "name": "sourceFilter_d02790e5bd05",
-     "title": "地区",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "中国",
-       "value": "中国"
-      },
-      {
-       "title": "韩国",
-       "value": "韩国"
-      },
-      {
-       "title": "香港",
-       "value": "香港"
-      },
-      {
-       "title": "台湾",
-       "value": "台湾"
-      },
-      {
-       "title": "日本",
-       "value": "日本"
-      },
-      {
-       "title": "美国",
-       "value": "美国"
-      },
-      {
-       "title": "泰国",
-       "value": "泰国"
-      },
-      {
-       "title": "英国",
-       "value": "英国"
-      },
-      {
-       "title": "新加坡",
-       "value": "新加坡"
-      },
-      {
-       "title": "其他",
-       "value": "其他"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "35"
-      ]
-     }
+     "name": "categoryId",
+     "title": "分类",
+     "type": "constant",
+     "value": "35"
     },
     {
-     "name": "sourceFilter_1cb24808593e",
-     "title": "剧情",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "喜剧",
-       "value": "喜剧"
-      },
-      {
-       "title": "爱情",
-       "value": "爱情"
-      },
-      {
-       "title": "恐怖",
-       "value": "恐怖"
-      },
-      {
-       "title": "动作",
-       "value": "动作"
-      },
-      {
-       "title": "科幻",
-       "value": "科幻"
-      },
-      {
-       "title": "剧情",
-       "value": "剧情"
-      },
-      {
-       "title": "战争",
-       "value": "战争"
-      },
-      {
-       "title": "警匪",
-       "value": "警匪"
-      },
-      {
-       "title": "犯罪",
-       "value": "犯罪"
-      },
-      {
-       "title": "古装",
-       "value": "古装"
-      },
-      {
-       "title": "青春偶像",
-       "value": "青春偶像"
-      },
-      {
-       "title": "家庭",
-       "value": "家庭"
-      },
-      {
-       "title": "奇幻",
-       "value": "奇幻"
-      },
-      {
-       "title": "历史",
-       "value": "历史"
-      },
-      {
-       "title": "经典",
-       "value": "经典"
-      },
-      {
-       "title": "乡村",
-       "value": "乡村"
-      },
-      {
-       "title": "情景",
-       "value": "情景"
-      },
-      {
-       "title": "商战",
-       "value": "商战"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "35"
-      ]
-     }
+     "name": "page",
+     "title": "页码",
+     "type": "page"
+    }
+   ]
+  },
+  {
+   "id": "catpawSite_1dd269649979_48",
+   "title": "动漫",
+   "functionName": "loadList",
+   "cacheDuration": 3600,
+   "params": [
+    {
+     "name": "siteId",
+     "title": "站点标识",
+     "type": "constant",
+     "value": "cat.72da5f3724e6efc8304a.nodejs_mogo"
     },
     {
-     "name": "sourceFilter_505a2b13e50c",
-     "title": "语言",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "国语",
-       "value": "国语"
-      },
-      {
-       "title": "英语",
-       "value": "英语"
-      },
-      {
-       "title": "粤语",
-       "value": "粤语"
-      },
-      {
-       "title": "闽南语",
-       "value": "闽南语"
-      },
-      {
-       "title": "韩语",
-       "value": "韩语"
-      },
-      {
-       "title": "日语",
-       "value": "日语"
-      },
-      {
-       "title": "法语",
-       "value": "法语"
-      },
-      {
-       "title": "德语",
-       "value": "德语"
-      },
-      {
-       "title": "泰语",
-       "value": "泰语"
-      },
-      {
-       "title": "其它",
-       "value": "其它"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "35"
-      ]
-     }
+     "name": "categoryId",
+     "title": "分类",
+     "type": "constant",
+     "value": "48"
     },
     {
-     "name": "sourceFilter_9661659b476a",
-     "title": "年份",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "2026",
-       "value": "2026"
-      },
-      {
-       "title": "2025",
-       "value": "2025"
-      },
-      {
-       "title": "2024",
-       "value": "2024"
-      },
-      {
-       "title": "2023",
-       "value": "2023"
-      },
-      {
-       "title": "2022",
-       "value": "2022"
-      },
-      {
-       "title": "2021",
-       "value": "2021"
-      },
-      {
-       "title": "2020",
-       "value": "2020"
-      },
-      {
-       "title": "2019",
-       "value": "2019"
-      },
-      {
-       "title": "2018",
-       "value": "2018"
-      },
-      {
-       "title": "2017",
-       "value": "2017"
-      },
-      {
-       "title": "2016",
-       "value": "2016"
-      },
-      {
-       "title": "2015",
-       "value": "2015"
-      },
-      {
-       "title": "2014",
-       "value": "2014"
-      },
-      {
-       "title": "2013",
-       "value": "2013"
-      },
-      {
-       "title": "2012",
-       "value": "2012"
-      },
-      {
-       "title": "2011",
-       "value": "2011"
-      },
-      {
-       "title": "2010",
-       "value": "2010"
-      },
-      {
-       "title": "2009",
-       "value": "2009"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "35"
-      ]
-     }
+     "name": "page",
+     "title": "页码",
+     "type": "page"
+    }
+   ]
+  },
+  {
+   "id": "catpawSite_1dd269649979_43",
+   "title": "综艺",
+   "functionName": "loadList",
+   "cacheDuration": 3600,
+   "params": [
+    {
+     "name": "siteId",
+     "title": "站点标识",
+     "type": "constant",
+     "value": "cat.72da5f3724e6efc8304a.nodejs_mogo"
     },
     {
-     "name": "sourceFilter_6e84512446bc",
-     "title": "排序",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "时间排序",
-       "value": "time"
-      },
-      {
-       "title": "人气排序",
-       "value": "hits"
-      },
-      {
-       "title": "评分排序",
-       "value": "score"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "35"
-      ]
-     }
+     "name": "categoryId",
+     "title": "分类",
+     "type": "constant",
+     "value": "43"
     },
     {
-     "name": "sourceFilter_5b648e01f94d",
-     "title": "类型",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "动作片",
-       "value": "21"
-      },
-      {
-       "title": "喜剧片",
-       "value": "22"
-      },
-      {
-       "title": "爱情片",
-       "value": "23"
-      },
-      {
-       "title": "科幻片",
-       "value": "24"
-      },
-      {
-       "title": "恐怖片",
-       "value": "25"
-      },
-      {
-       "title": "剧情片",
-       "value": "26"
-      },
-      {
-       "title": "战争片",
-       "value": "27"
-      },
-      {
-       "title": "犯罪片",
-       "value": "28"
-      },
-      {
-       "title": "悬疑片",
-       "value": "29"
-      },
-      {
-       "title": "动画片",
-       "value": "30"
-      },
-      {
-       "title": "奇幻片",
-       "value": "32"
-      },
-      {
-       "title": "纪录片",
-       "value": "33"
-      },
-      {
-       "title": "邵氏电影",
-       "value": "34"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "20"
-      ]
-     }
+     "name": "page",
+     "title": "页码",
+     "type": "page"
+    }
+   ]
+  },
+  {
+   "id": "catpawSite_1dd269649979_55",
+   "title": "短剧",
+   "functionName": "loadList",
+   "cacheDuration": 3600,
+   "params": [
+    {
+     "name": "siteId",
+     "title": "站点标识",
+     "type": "constant",
+     "value": "cat.72da5f3724e6efc8304a.nodejs_mogo"
     },
     {
-     "name": "sourceFilter_791043864d3c",
-     "title": "地区",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "中国",
-       "value": "中国"
-      },
-      {
-       "title": "香港",
-       "value": "香港"
-      },
-      {
-       "title": "台湾",
-       "value": "台湾"
-      },
-      {
-       "title": "美国",
-       "value": "美国"
-      },
-      {
-       "title": "法国",
-       "value": "法国"
-      },
-      {
-       "title": "英国",
-       "value": "英国"
-      },
-      {
-       "title": "日本",
-       "value": "日本"
-      },
-      {
-       "title": "韩国",
-       "value": "韩国"
-      },
-      {
-       "title": "德国",
-       "value": "德国"
-      },
-      {
-       "title": "泰国",
-       "value": "泰国"
-      },
-      {
-       "title": "印度",
-       "value": "印度"
-      },
-      {
-       "title": "意大利",
-       "value": "意大利"
-      },
-      {
-       "title": "西班牙",
-       "value": "西班牙"
-      },
-      {
-       "title": "加拿大",
-       "value": "加拿大"
-      },
-      {
-       "title": "其他",
-       "value": "其他"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "20"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_241519741591",
-     "title": "剧情",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "喜剧",
-       "value": "喜剧"
-      },
-      {
-       "title": "爱情",
-       "value": "爱情"
-      },
-      {
-       "title": "恐怖",
-       "value": "恐怖"
-      },
-      {
-       "title": "动作",
-       "value": "动作"
-      },
-      {
-       "title": "科幻",
-       "value": "科幻"
-      },
-      {
-       "title": "剧情",
-       "value": "剧情"
-      },
-      {
-       "title": "战争",
-       "value": "战争"
-      },
-      {
-       "title": "警匪",
-       "value": "警匪"
-      },
-      {
-       "title": "犯罪",
-       "value": "犯罪"
-      },
-      {
-       "title": "动画",
-       "value": "动画"
-      },
-      {
-       "title": "奇幻",
-       "value": "奇幻"
-      },
-      {
-       "title": "武侠",
-       "value": "武侠"
-      },
-      {
-       "title": "冒险",
-       "value": "冒险"
-      },
-      {
-       "title": "枪战",
-       "value": "枪战"
-      },
-      {
-       "title": "悬疑",
-       "value": "悬疑"
-      },
-      {
-       "title": "惊悚",
-       "value": "惊悚"
-      },
-      {
-       "title": "经典",
-       "value": "经典"
-      },
-      {
-       "title": "青春",
-       "value": "青春"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "20"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_a9e46923305f",
-     "title": "语言",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "国语",
-       "value": "国语"
-      },
-      {
-       "title": "英语",
-       "value": "英语"
-      },
-      {
-       "title": "粤语",
-       "value": "粤语"
-      },
-      {
-       "title": "闽南语",
-       "value": "闽南语"
-      },
-      {
-       "title": "韩语",
-       "value": "韩语"
-      },
-      {
-       "title": "日语",
-       "value": "日语"
-      },
-      {
-       "title": "法语",
-       "value": "法语"
-      },
-      {
-       "title": "德语",
-       "value": "德语"
-      },
-      {
-       "title": "泰语",
-       "value": "泰语"
-      },
-      {
-       "title": "其它",
-       "value": "其它"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "20"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_d1ba0fe1b95b",
-     "title": "年份",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "2026",
-       "value": "2026"
-      },
-      {
-       "title": "2025",
-       "value": "2025"
-      },
-      {
-       "title": "2024",
-       "value": "2024"
-      },
-      {
-       "title": "2023",
-       "value": "2023"
-      },
-      {
-       "title": "2022",
-       "value": "2022"
-      },
-      {
-       "title": "2021",
-       "value": "2021"
-      },
-      {
-       "title": "2020",
-       "value": "2020"
-      },
-      {
-       "title": "2019",
-       "value": "2019"
-      },
-      {
-       "title": "2018",
-       "value": "2018"
-      },
-      {
-       "title": "2017",
-       "value": "2017"
-      },
-      {
-       "title": "2016",
-       "value": "2016"
-      },
-      {
-       "title": "2015",
-       "value": "2015"
-      },
-      {
-       "title": "2014",
-       "value": "2014"
-      },
-      {
-       "title": "2013",
-       "value": "2013"
-      },
-      {
-       "title": "2012",
-       "value": "2012"
-      },
-      {
-       "title": "2011",
-       "value": "2011"
-      },
-      {
-       "title": "2010",
-       "value": "2010"
-      },
-      {
-       "title": "2009",
-       "value": "2009"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "20"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_9b0df30c5163",
-     "title": "排序",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "时间排序",
-       "value": "time"
-      },
-      {
-       "title": "人气排序",
-       "value": "hits"
-      },
-      {
-       "title": "评分排序",
-       "value": "score"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "20"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_28973ecb5c78",
-     "title": "类型",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "大陆综艺",
-       "value": "44"
-      },
-      {
-       "title": "日韩综艺",
-       "value": "45"
-      },
-      {
-       "title": "港台综艺",
-       "value": "46"
-      },
-      {
-       "title": "欧美综艺",
-       "value": "47"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "43"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_95ad6c9b2684",
-     "title": "地区",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "内地",
-       "value": "内地"
-      },
-      {
-       "title": "港台",
-       "value": "港台"
-      },
-      {
-       "title": "日韩",
-       "value": "日韩"
-      },
-      {
-       "title": "欧美",
-       "value": "欧美"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "43"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_e0eb903e43fa",
-     "title": "剧情",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "选秀",
-       "value": "选秀"
-      },
-      {
-       "title": "情感",
-       "value": "情感"
-      },
-      {
-       "title": "访谈",
-       "value": "访谈"
-      },
-      {
-       "title": "播报",
-       "value": "播报"
-      },
-      {
-       "title": "旅游",
-       "value": "旅游"
-      },
-      {
-       "title": "音乐",
-       "value": "音乐"
-      },
-      {
-       "title": "美食",
-       "value": "美食"
-      },
-      {
-       "title": "纪实",
-       "value": "纪实"
-      },
-      {
-       "title": "曲艺",
-       "value": "曲艺"
-      },
-      {
-       "title": "生活",
-       "value": "生活"
-      },
-      {
-       "title": "游戏互动",
-       "value": "游戏互动"
-      },
-      {
-       "title": "财经",
-       "value": "财经"
-      },
-      {
-       "title": "求职",
-       "value": "求职"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "43"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_8c22d937ac90",
-     "title": "语言",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "国语",
-       "value": "国语"
-      },
-      {
-       "title": "英语",
-       "value": "英语"
-      },
-      {
-       "title": "粤语",
-       "value": "粤语"
-      },
-      {
-       "title": "闽南语",
-       "value": "闽南语"
-      },
-      {
-       "title": "韩语",
-       "value": "韩语"
-      },
-      {
-       "title": "日语",
-       "value": "日语"
-      },
-      {
-       "title": "其它",
-       "value": "其它"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "43"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_d88e28268439",
-     "title": "年份",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "2026",
-       "value": "2026"
-      },
-      {
-       "title": "2025",
-       "value": "2025"
-      },
-      {
-       "title": "2024",
-       "value": "2024"
-      },
-      {
-       "title": "2023",
-       "value": "2023"
-      },
-      {
-       "title": "2022",
-       "value": "2022"
-      },
-      {
-       "title": "2021",
-       "value": "2021"
-      },
-      {
-       "title": "2020",
-       "value": "2020"
-      },
-      {
-       "title": "2019",
-       "value": "2019"
-      },
-      {
-       "title": "2018",
-       "value": "2018"
-      },
-      {
-       "title": "2017",
-       "value": "2017"
-      },
-      {
-       "title": "2016",
-       "value": "2016"
-      },
-      {
-       "title": "2015",
-       "value": "2015"
-      },
-      {
-       "title": "2014",
-       "value": "2014"
-      },
-      {
-       "title": "2013",
-       "value": "2013"
-      },
-      {
-       "title": "2012",
-       "value": "2012"
-      },
-      {
-       "title": "2011",
-       "value": "2011"
-      },
-      {
-       "title": "2010",
-       "value": "2010"
-      },
-      {
-       "title": "2009",
-       "value": "2009"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "43"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_629f8e0514f0",
-     "title": "排序",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "时间排序",
-       "value": "time"
-      },
-      {
-       "title": "人气排序",
-       "value": "hits"
-      },
-      {
-       "title": "评分排序",
-       "value": "score"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "43"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_919ebfafb3e9",
-     "title": "类型",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "国产动漫",
-       "value": "49"
-      },
-      {
-       "title": "日韩动漫",
-       "value": "50"
-      },
-      {
-       "title": "欧美动漫",
-       "value": "51"
-      },
-      {
-       "title": "港台动漫",
-       "value": "52"
-      },
-      {
-       "title": "海外动漫",
-       "value": "53"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "48"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_8917c5c71558",
-     "title": "地区",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "48"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_66b4f9b5eea9",
-     "title": "剧情",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "48"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_5da057ba285f",
-     "title": "语言",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "国语",
-       "value": "国语"
-      },
-      {
-       "title": "英语",
-       "value": "英语"
-      },
-      {
-       "title": "粤语",
-       "value": "粤语"
-      },
-      {
-       "title": "闽南语",
-       "value": "闽南语"
-      },
-      {
-       "title": "韩语",
-       "value": "韩语"
-      },
-      {
-       "title": "日语",
-       "value": "日语"
-      },
-      {
-       "title": "其它",
-       "value": "其它"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "48"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_5c86ec9b2b2d",
-     "title": "年份",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "2026",
-       "value": "2026"
-      },
-      {
-       "title": "2025",
-       "value": "2025"
-      },
-      {
-       "title": "2024",
-       "value": "2024"
-      },
-      {
-       "title": "2023",
-       "value": "2023"
-      },
-      {
-       "title": "2022",
-       "value": "2022"
-      },
-      {
-       "title": "2021",
-       "value": "2021"
-      },
-      {
-       "title": "2020",
-       "value": "2020"
-      },
-      {
-       "title": "2019",
-       "value": "2019"
-      },
-      {
-       "title": "2018",
-       "value": "2018"
-      },
-      {
-       "title": "2017",
-       "value": "2017"
-      },
-      {
-       "title": "2016",
-       "value": "2016"
-      },
-      {
-       "title": "2015",
-       "value": "2015"
-      },
-      {
-       "title": "2014",
-       "value": "2014"
-      },
-      {
-       "title": "2013",
-       "value": "2013"
-      },
-      {
-       "title": "2012",
-       "value": "2012"
-      },
-      {
-       "title": "2011",
-       "value": "2011"
-      },
-      {
-       "title": "2010",
-       "value": "2010"
-      },
-      {
-       "title": "2009",
-       "value": "2009"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "48"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_5457284526e1",
-     "title": "排序",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "时间排序",
-       "value": "time"
-      },
-      {
-       "title": "人气排序",
-       "value": "hits"
-      },
-      {
-       "title": "评分排序",
-       "value": "score"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "48"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_e0fe2859a32b",
-     "title": "类型",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "54"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_594dea6e2cda",
-     "title": "地区",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "54"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_8e1396c09eac",
-     "title": "剧情",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "54"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_1b6b12b073b6",
-     "title": "语言",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "54"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_c2533f7f88c6",
-     "title": "年份",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "54"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_d3b651900a2b",
-     "title": "排序",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "时间排序",
-       "value": "time"
-      },
-      {
-       "title": "人气排序",
-       "value": "hits"
-      },
-      {
-       "title": "评分排序",
-       "value": "score"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "54"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_60b2007ef551",
-     "title": "类型",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "63"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_866bc664b472",
-     "title": "地区",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "63"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_ff7ed0887db7",
-     "title": "剧情",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "63"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_5ff2a4eef862",
-     "title": "语言",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "63"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_4d6c820d9f87",
-     "title": "年份",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "63"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_30f0794defb1",
-     "title": "排序",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "时间排序",
-       "value": "time"
-      },
-      {
-       "title": "人气排序",
-       "value": "hits"
-      },
-      {
-       "title": "评分排序",
-       "value": "score"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "63"
-      ]
-     }
+     "name": "categoryId",
+     "title": "分类",
+     "type": "constant",
+     "value": "55"
     },
     {
      "name": "page",
@@ -1644,29 +138,31 @@ var WidgetMetadata = {
   },
   {
    "id": "loadResource",
-   "title": "外部资源匹配",
+   "title": "播放资源",
+   "subtitle": "TMDB详情聚合本站资源",
    "functionName": "loadResource",
-   "params": []
-  },
-  {
-   "id": "configCenter",
-   "title": "⚙️ 配置中心",
-   "functionName": "loadConfigCenter",
-   "params": []
-  },
-  {
-   "id": "searchSubtitle",
-   "title": "当前资源字幕",
-   "functionName": "searchSubtitle",
-   "params": []
-  },
-  {
-   "id": "loadSubtitle",
-   "title": "当前资源字幕",
-   "functionName": "loadSubtitle",
+   "type": "stream",
+   "cacheDuration": 0,
    "params": []
   }
- ]
+ ],
+ "search": {
+  "id": "search",
+  "title": "搜索",
+  "functionName": "search",
+  "params": [
+   {
+    "name": "keyword",
+    "title": "关键词",
+    "type": "input"
+   },
+   {
+    "name": "page",
+    "title": "页码",
+    "type": "page"
+   }
+  ]
+ }
 };
 
 var DEFAULT_SERVER = "https://catpawopen-fw-production.up.railway.app";
@@ -1961,5 +457,19 @@ if (typeof loadDetail === 'function') {
       if (p.link && String(p.link).indexOf('catpawopen:') === 0) return loadResource(p);
       throw e;
     }
+  };
+}
+
+// ===== 搜索写死默认：只搜本站 =====
+if (typeof search === 'function') {
+  var __singleOrigSearch = search;
+  search = async function (params) {
+    var p = __singleParams(params, false);
+    p.server = __singleDefaults.server; p.externalServer = '';
+    p.indexTimeoutSeconds = '15'; p.tmdbEnhancement = 'off';
+    p.searchSite = __singleDefaults.searchSite;
+    p.searchSite2 = ''; p.searchSite3 = ''; p.searchSite4 = ''; p.searchSite5 = '';
+    if (!p.keyword && p.title) p.keyword = p.title;
+    return __singleOrigSearch(p);
   };
 }

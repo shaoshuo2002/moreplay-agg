@@ -2,9 +2,9 @@
 var WidgetMetadata = {
  "id": "dushe.single",
  "title": "毒舌电影·单站模块",
- "version": "1.0.1-single",
+ "version": "1.0.2-single",
  "requiredVersion": "0.0.1",
- "description": "单站点模块：只含🎬 91毒舌电影入口（分类/筛选与服务器一致）+聚合搜索（loadResource 只匹配本站）+配置中心。源由自有 MorePlay 服务器桥接，站点标识 cat.72da5f3724e6efc8304a.nodejs_duse。",
+ "description": "单站点模块：只含🎬 91毒舌电影简单分类入口+聚合搜索（loadResource 只匹配本站）。源由自有 MorePlay 服务器桥接，站点标识 cat.72da5f3724e6efc8304a.nodejs_duse。",
  "author": "阿硕",
  "iconurl": "https://catpawopen-fw-production.up.railway.app/bridge/assets/logo-rex-main.png",
  "site": "https://catpawopen-fw-production.up.railway.app/bridge/info",
@@ -12,10 +12,10 @@ var WidgetMetadata = {
  "globalParams": [],
  "modules": [
   {
-   "id": "catpawSite_22e4148116a0",
-   "title": "🎬 91毒舌电影",
+   "id": "catpawSite_22e4148116a0_1",
+   "title": "电影",
    "functionName": "loadList",
-   "cacheDuration": 86400,
+   "cacheDuration": 3600,
    "params": [
     {
      "name": "siteId",
@@ -26,1510 +26,108 @@ var WidgetMetadata = {
     {
      "name": "categoryId",
      "title": "分类",
-     "type": "enumeration",
-     "value": "1",
-     "enumOptions": [
-      {
-       "title": "电影",
-       "value": "1"
-      },
-      {
-       "title": "连续剧",
-       "value": "2"
-      },
-      {
-       "title": "动漫",
-       "value": "3"
-      },
-      {
-       "title": "综艺纪录",
-       "value": "4"
-      },
-      {
-       "title": "短剧",
-       "value": "6"
-      }
-     ]
+     "type": "constant",
+     "value": "1"
     },
     {
-     "name": "sourceFilter_3da24ad70e4a",
-     "title": "类型",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "剧情",
-       "value": "剧情"
-      },
-      {
-       "title": "喜剧",
-       "value": "喜剧"
-      },
-      {
-       "title": "动作",
-       "value": "动作"
-      },
-      {
-       "title": "爱情",
-       "value": "爱情"
-      },
-      {
-       "title": "恐怖",
-       "value": "恐怖"
-      },
-      {
-       "title": "惊悚",
-       "value": "惊悚"
-      },
-      {
-       "title": "犯罪",
-       "value": "犯罪"
-      },
-      {
-       "title": "科幻",
-       "value": "科幻"
-      },
-      {
-       "title": "悬疑",
-       "value": "悬疑"
-      },
-      {
-       "title": "奇幻",
-       "value": "奇幻"
-      },
-      {
-       "title": "冒险",
-       "value": "冒险"
-      },
-      {
-       "title": "战争",
-       "value": "战争"
-      },
-      {
-       "title": "历史",
-       "value": "历史"
-      },
-      {
-       "title": "古装",
-       "value": "古装"
-      },
-      {
-       "title": "家庭",
-       "value": "家庭"
-      },
-      {
-       "title": "传记",
-       "value": "传记"
-      },
-      {
-       "title": "武侠",
-       "value": "武侠"
-      },
-      {
-       "title": "歌舞",
-       "value": "歌舞"
-      },
-      {
-       "title": "短片",
-       "value": "短片"
-      },
-      {
-       "title": "动画",
-       "value": "动画"
-      },
-      {
-       "title": "儿童",
-       "value": "儿童"
-      },
-      {
-       "title": "职场",
-       "value": "职场"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "1"
-      ]
-     }
+     "name": "page",
+     "title": "页码",
+     "type": "page"
+    }
+   ]
+  },
+  {
+   "id": "catpawSite_22e4148116a0_2",
+   "title": "剧集",
+   "functionName": "loadList",
+   "cacheDuration": 3600,
+   "params": [
+    {
+     "name": "siteId",
+     "title": "站点标识",
+     "type": "constant",
+     "value": "cat.72da5f3724e6efc8304a.nodejs_duse"
     },
     {
-     "name": "sourceFilter_604bda719eec",
-     "title": "地区",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "大陆",
-       "value": "中国大陆"
-      },
-      {
-       "title": "香港",
-       "value": "中国香港"
-      },
-      {
-       "title": "台湾",
-       "value": "中国台湾"
-      },
-      {
-       "title": "美国",
-       "value": "美国"
-      },
-      {
-       "title": "日本",
-       "value": "日本"
-      },
-      {
-       "title": "韩国",
-       "value": "韩国"
-      },
-      {
-       "title": "英国",
-       "value": "英国"
-      },
-      {
-       "title": "法国",
-       "value": "法国"
-      },
-      {
-       "title": "德国",
-       "value": "德国"
-      },
-      {
-       "title": "印度",
-       "value": "印度"
-      },
-      {
-       "title": "泰国",
-       "value": "泰国"
-      },
-      {
-       "title": "丹麦",
-       "value": "丹麦"
-      },
-      {
-       "title": "瑞典",
-       "value": "瑞典"
-      },
-      {
-       "title": "巴西",
-       "value": "巴西"
-      },
-      {
-       "title": "加拿大",
-       "value": "加拿大"
-      },
-      {
-       "title": "俄罗斯",
-       "value": "俄罗斯"
-      },
-      {
-       "title": "意大利",
-       "value": "意大利"
-      },
-      {
-       "title": "比利时",
-       "value": "比利时"
-      },
-      {
-       "title": "爱尔兰",
-       "value": "爱尔兰"
-      },
-      {
-       "title": "西班牙",
-       "value": "西班牙"
-      },
-      {
-       "title": "澳大利亚",
-       "value": "澳大利亚"
-      },
-      {
-       "title": "其他",
-       "value": "其他"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "1"
-      ]
-     }
+     "name": "categoryId",
+     "title": "分类",
+     "type": "constant",
+     "value": "2"
     },
     {
-     "name": "sourceFilter_6b576dd439a7",
-     "title": "语言",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "国语",
-       "value": "国语"
-      },
-      {
-       "title": "粤语",
-       "value": "粤语"
-      },
-      {
-       "title": "英语",
-       "value": "英语"
-      },
-      {
-       "title": "日语",
-       "value": "日语"
-      },
-      {
-       "title": "韩语",
-       "value": "韩语"
-      },
-      {
-       "title": "法语",
-       "value": "法语"
-      },
-      {
-       "title": "其他",
-       "value": "其他"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "1"
-      ]
-     }
+     "name": "page",
+     "title": "页码",
+     "type": "page"
+    }
+   ]
+  },
+  {
+   "id": "catpawSite_22e4148116a0_3",
+   "title": "动漫",
+   "functionName": "loadList",
+   "cacheDuration": 3600,
+   "params": [
+    {
+     "name": "siteId",
+     "title": "站点标识",
+     "type": "constant",
+     "value": "cat.72da5f3724e6efc8304a.nodejs_duse"
     },
     {
-     "name": "sourceFilter_8bdde66aaf7b",
-     "title": "年份",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "2027",
-       "value": "2027"
-      },
-      {
-       "title": "2026",
-       "value": "2026"
-      },
-      {
-       "title": "2025",
-       "value": "2025"
-      },
-      {
-       "title": "2024",
-       "value": "2024"
-      },
-      {
-       "title": "2023",
-       "value": "2023"
-      },
-      {
-       "title": "2022",
-       "value": "2022"
-      },
-      {
-       "title": "2021",
-       "value": "2021"
-      },
-      {
-       "title": "2020",
-       "value": "2020"
-      },
-      {
-       "title": "10年代",
-       "value": "2010_2019"
-      },
-      {
-       "title": "00年代",
-       "value": "2000_2009"
-      },
-      {
-       "title": "90年代",
-       "value": "1990_1999"
-      },
-      {
-       "title": "80年代",
-       "value": "1980_1989"
-      },
-      {
-       "title": "更早",
-       "value": "0_1979"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "1"
-      ]
-     }
+     "name": "categoryId",
+     "title": "分类",
+     "type": "constant",
+     "value": "3"
     },
     {
-     "name": "sourceFilter_99b2e3c48a4e",
-     "title": "排序",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "综合",
-       "value": "1"
-      },
-      {
-       "title": "最新",
-       "value": "2"
-      },
-      {
-       "title": "最热",
-       "value": "3"
-      },
-      {
-       "title": "评分",
-       "value": "4"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "1"
-      ]
-     }
+     "name": "page",
+     "title": "页码",
+     "type": "page"
+    }
+   ]
+  },
+  {
+   "id": "catpawSite_22e4148116a0_4",
+   "title": "综艺",
+   "functionName": "loadList",
+   "cacheDuration": 3600,
+   "params": [
+    {
+     "name": "siteId",
+     "title": "站点标识",
+     "type": "constant",
+     "value": "cat.72da5f3724e6efc8304a.nodejs_duse"
     },
     {
-     "name": "sourceFilter_f3d7258160f3",
-     "title": "类型",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "剧情",
-       "value": "剧情"
-      },
-      {
-       "title": "爱情",
-       "value": "爱情"
-      },
-      {
-       "title": "喜剧",
-       "value": "喜剧"
-      },
-      {
-       "title": "犯罪",
-       "value": "犯罪"
-      },
-      {
-       "title": "悬疑",
-       "value": "悬疑"
-      },
-      {
-       "title": "古装",
-       "value": "古装"
-      },
-      {
-       "title": "动作",
-       "value": "动作"
-      },
-      {
-       "title": "家庭",
-       "value": "家庭"
-      },
-      {
-       "title": "惊悚",
-       "value": "惊悚"
-      },
-      {
-       "title": "奇幻",
-       "value": "奇幻"
-      },
-      {
-       "title": "美剧",
-       "value": "美剧"
-      },
-      {
-       "title": "科幻",
-       "value": "科幻"
-      },
-      {
-       "title": "历史",
-       "value": "历史"
-      },
-      {
-       "title": "战争",
-       "value": "战争"
-      },
-      {
-       "title": "韩剧",
-       "value": "韩剧"
-      },
-      {
-       "title": "武侠",
-       "value": "武侠"
-      },
-      {
-       "title": "言情",
-       "value": "言情"
-      },
-      {
-       "title": "恐怖",
-       "value": "恐怖"
-      },
-      {
-       "title": "冒险",
-       "value": "冒险"
-      },
-      {
-       "title": "都市",
-       "value": "都市"
-      },
-      {
-       "title": "职场",
-       "value": "职场"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "2"
-      ]
-     }
+     "name": "categoryId",
+     "title": "分类",
+     "type": "constant",
+     "value": "4"
     },
     {
-     "name": "sourceFilter_1562866343fa",
-     "title": "地区",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "大陆",
-       "value": "中国大陆"
-      },
-      {
-       "title": "香港",
-       "value": "中国香港"
-      },
-      {
-       "title": "韩国",
-       "value": "韩国"
-      },
-      {
-       "title": "美国",
-       "value": "美国"
-      },
-      {
-       "title": "日本",
-       "value": "日本"
-      },
-      {
-       "title": "法国",
-       "value": "法国"
-      },
-      {
-       "title": "英国",
-       "value": "英国"
-      },
-      {
-       "title": "德国",
-       "value": "德国"
-      },
-      {
-       "title": "台湾",
-       "value": "中国台湾"
-      },
-      {
-       "title": "泰国",
-       "value": "泰国"
-      },
-      {
-       "title": "印度",
-       "value": "印度"
-      },
-      {
-       "title": "其他",
-       "value": "其他"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "2"
-      ]
-     }
+     "name": "page",
+     "title": "页码",
+     "type": "page"
+    }
+   ]
+  },
+  {
+   "id": "catpawSite_22e4148116a0_6",
+   "title": "短剧",
+   "functionName": "loadList",
+   "cacheDuration": 3600,
+   "params": [
+    {
+     "name": "siteId",
+     "title": "站点标识",
+     "type": "constant",
+     "value": "cat.72da5f3724e6efc8304a.nodejs_duse"
     },
     {
-     "name": "sourceFilter_575303f0dcdb",
-     "title": "语言",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "国语",
-       "value": "国语"
-      },
-      {
-       "title": "粤语",
-       "value": "粤语"
-      },
-      {
-       "title": "英语",
-       "value": "英语"
-      },
-      {
-       "title": "日语",
-       "value": "日语"
-      },
-      {
-       "title": "韩语",
-       "value": "韩语"
-      },
-      {
-       "title": "法语",
-       "value": "法语"
-      },
-      {
-       "title": "其他",
-       "value": "其他"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "2"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_a40d92d29492",
-     "title": "年份",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "2027",
-       "value": "2027"
-      },
-      {
-       "title": "2026",
-       "value": "2026"
-      },
-      {
-       "title": "2025",
-       "value": "2025"
-      },
-      {
-       "title": "2024",
-       "value": "2024"
-      },
-      {
-       "title": "2023",
-       "value": "2023"
-      },
-      {
-       "title": "2022",
-       "value": "2022"
-      },
-      {
-       "title": "2021",
-       "value": "2021"
-      },
-      {
-       "title": "2020",
-       "value": "2020"
-      },
-      {
-       "title": "10年代",
-       "value": "2010_2019"
-      },
-      {
-       "title": "00年代",
-       "value": "2000_2009"
-      },
-      {
-       "title": "90年代",
-       "value": "1990_1999"
-      },
-      {
-       "title": "80年代",
-       "value": "1980_1989"
-      },
-      {
-       "title": "更早",
-       "value": "0_1979"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "2"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_e252a4a89362",
-     "title": "排序",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "综合",
-       "value": "1"
-      },
-      {
-       "title": "最新",
-       "value": "2"
-      },
-      {
-       "title": "最热",
-       "value": "3"
-      },
-      {
-       "title": "评分",
-       "value": "4"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "2"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_e6c819dbe71c",
-     "title": "类型",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "动态漫画",
-       "value": "动态漫画"
-      },
-      {
-       "title": "剧情",
-       "value": "剧情"
-      },
-      {
-       "title": "动画",
-       "value": "动画"
-      },
-      {
-       "title": "喜剧",
-       "value": "喜剧"
-      },
-      {
-       "title": "冒险",
-       "value": "冒险"
-      },
-      {
-       "title": "动作",
-       "value": "动作"
-      },
-      {
-       "title": "奇幻",
-       "value": "奇幻"
-      },
-      {
-       "title": "科幻",
-       "value": "科幻"
-      },
-      {
-       "title": "儿童",
-       "value": "儿童"
-      },
-      {
-       "title": "搞笑",
-       "value": "搞笑"
-      },
-      {
-       "title": "爱情",
-       "value": "爱情"
-      },
-      {
-       "title": "家庭",
-       "value": "家庭"
-      },
-      {
-       "title": "短片",
-       "value": "短片"
-      },
-      {
-       "title": "热血",
-       "value": "热血"
-      },
-      {
-       "title": "益智",
-       "value": "益智"
-      },
-      {
-       "title": "悬疑",
-       "value": "悬疑"
-      },
-      {
-       "title": "经典",
-       "value": "经典"
-      },
-      {
-       "title": "校园",
-       "value": "校园"
-      },
-      {
-       "title": "Anime",
-       "value": "Anime"
-      },
-      {
-       "title": "运动",
-       "value": "运动"
-      },
-      {
-       "title": "亲子",
-       "value": "亲子"
-      },
-      {
-       "title": "青春",
-       "value": "青春"
-      },
-      {
-       "title": "恋爱",
-       "value": "恋爱"
-      },
-      {
-       "title": "武侠",
-       "value": "武侠"
-      },
-      {
-       "title": "惊悚",
-       "value": "惊悚"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "3"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_773d8c9ee61c",
-     "title": "地区",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "日本",
-       "value": "日本"
-      },
-      {
-       "title": "大陆",
-       "value": "中国大陆"
-      },
-      {
-       "title": "台湾",
-       "value": "中国台湾"
-      },
-      {
-       "title": "美国",
-       "value": "美国"
-      },
-      {
-       "title": "香港",
-       "value": "中国香港"
-      },
-      {
-       "title": "韩国",
-       "value": "韩国"
-      },
-      {
-       "title": "英国",
-       "value": "英国"
-      },
-      {
-       "title": "法国",
-       "value": "法国"
-      },
-      {
-       "title": "德国",
-       "value": "德国"
-      },
-      {
-       "title": "印度",
-       "value": "印度"
-      },
-      {
-       "title": "泰国",
-       "value": "泰国"
-      },
-      {
-       "title": "丹麦",
-       "value": "丹麦"
-      },
-      {
-       "title": "瑞典",
-       "value": "瑞典"
-      },
-      {
-       "title": "巴西",
-       "value": "巴西"
-      },
-      {
-       "title": "加拿大",
-       "value": "加拿大"
-      },
-      {
-       "title": "俄罗斯",
-       "value": "俄罗斯"
-      },
-      {
-       "title": "意大利",
-       "value": "意大利"
-      },
-      {
-       "title": "比利时",
-       "value": "比利时"
-      },
-      {
-       "title": "爱尔兰",
-       "value": "爱尔兰"
-      },
-      {
-       "title": "西班牙",
-       "value": "西班牙"
-      },
-      {
-       "title": "澳大利亚",
-       "value": "澳大利亚"
-      },
-      {
-       "title": "其他",
-       "value": "其他"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "3"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_f5b24b05a04b",
-     "title": "语言",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "国语",
-       "value": "国语"
-      },
-      {
-       "title": "粤语",
-       "value": "粤语"
-      },
-      {
-       "title": "英语",
-       "value": "英语"
-      },
-      {
-       "title": "日语",
-       "value": "日语"
-      },
-      {
-       "title": "韩语",
-       "value": "韩语"
-      },
-      {
-       "title": "法语",
-       "value": "法语"
-      },
-      {
-       "title": "其他",
-       "value": "其他"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "3"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_2e13a696ef93",
-     "title": "年份",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "2027",
-       "value": "2027"
-      },
-      {
-       "title": "2026",
-       "value": "2026"
-      },
-      {
-       "title": "2025",
-       "value": "2025"
-      },
-      {
-       "title": "2024",
-       "value": "2024"
-      },
-      {
-       "title": "2023",
-       "value": "2023"
-      },
-      {
-       "title": "2022",
-       "value": "2022"
-      },
-      {
-       "title": "2021",
-       "value": "2021"
-      },
-      {
-       "title": "2020",
-       "value": "2020"
-      },
-      {
-       "title": "10年代",
-       "value": "2010_2019"
-      },
-      {
-       "title": "00年代",
-       "value": "2000_2009"
-      },
-      {
-       "title": "90年代",
-       "value": "1990_1999"
-      },
-      {
-       "title": "80年代",
-       "value": "1980_1989"
-      },
-      {
-       "title": "更早",
-       "value": "0_1979"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "3"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_64bd6efb812c",
-     "title": "排序",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "综合",
-       "value": "1"
-      },
-      {
-       "title": "最新",
-       "value": "2"
-      },
-      {
-       "title": "最热",
-       "value": "3"
-      },
-      {
-       "title": "评分",
-       "value": "4"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "3"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_c2654cd209a0",
-     "title": "类型",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "纪录",
-       "value": "纪录"
-      },
-      {
-       "title": "真人秀",
-       "value": "真人秀"
-      },
-      {
-       "title": "记录",
-       "value": "记录"
-      },
-      {
-       "title": "脱口秀",
-       "value": "脱口秀"
-      },
-      {
-       "title": "剧情",
-       "value": "剧情"
-      },
-      {
-       "title": "历史",
-       "value": "历史"
-      },
-      {
-       "title": "喜剧",
-       "value": "喜剧"
-      },
-      {
-       "title": "传记",
-       "value": "传记"
-      },
-      {
-       "title": "相声",
-       "value": "相声"
-      },
-      {
-       "title": "节目",
-       "value": "节目"
-      },
-      {
-       "title": "歌舞",
-       "value": "歌舞"
-      },
-      {
-       "title": "冒险",
-       "value": "冒险"
-      },
-      {
-       "title": "运动",
-       "value": "运动"
-      },
-      {
-       "title": "Season",
-       "value": "Season"
-      },
-      {
-       "title": "犯罪",
-       "value": "犯罪"
-      },
-      {
-       "title": "短片",
-       "value": "短片"
-      },
-      {
-       "title": "搞笑",
-       "value": "搞笑"
-      },
-      {
-       "title": "晚会",
-       "value": "晚会"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "4"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_3b5069632366",
-     "title": "地区",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "大陆",
-       "value": "中国大陆"
-      },
-      {
-       "title": "香港",
-       "value": "中国香港"
-      },
-      {
-       "title": "台湾",
-       "value": "中国台湾"
-      },
-      {
-       "title": "美国",
-       "value": "美国"
-      },
-      {
-       "title": "日本",
-       "value": "日本"
-      },
-      {
-       "title": "韩国",
-       "value": "韩国"
-      },
-      {
-       "title": "其他",
-       "value": "其他"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "4"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_b82bb07beada",
-     "title": "语言",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "国语",
-       "value": "国语"
-      },
-      {
-       "title": "粤语",
-       "value": "粤语"
-      },
-      {
-       "title": "英语",
-       "value": "英语"
-      },
-      {
-       "title": "日语",
-       "value": "日语"
-      },
-      {
-       "title": "韩语",
-       "value": "韩语"
-      },
-      {
-       "title": "法语",
-       "value": "法语"
-      },
-      {
-       "title": "其他",
-       "value": "其他"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "4"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_f8fde0aa994f",
-     "title": "年份",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "2027",
-       "value": "2027"
-      },
-      {
-       "title": "2026",
-       "value": "2026"
-      },
-      {
-       "title": "2025",
-       "value": "2025"
-      },
-      {
-       "title": "2024",
-       "value": "2024"
-      },
-      {
-       "title": "2023",
-       "value": "2023"
-      },
-      {
-       "title": "2022",
-       "value": "2022"
-      },
-      {
-       "title": "2021",
-       "value": "2021"
-      },
-      {
-       "title": "2020",
-       "value": "2020"
-      },
-      {
-       "title": "10年代",
-       "value": "2010_2019"
-      },
-      {
-       "title": "00年代",
-       "value": "2000_2009"
-      },
-      {
-       "title": "90年代",
-       "value": "1990_1999"
-      },
-      {
-       "title": "80年代",
-       "value": "1980_1989"
-      },
-      {
-       "title": "更早",
-       "value": "0_1979"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "4"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_c2dc7d8f0789",
-     "title": "排序",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "综合",
-       "value": "1"
-      },
-      {
-       "title": "最新",
-       "value": "2"
-      },
-      {
-       "title": "最热",
-       "value": "3"
-      },
-      {
-       "title": "评分",
-       "value": "4"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "4"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_841b96b9d18a",
-     "title": "类型",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "王爷太子",
-       "value": "王爷太子"
-      },
-      {
-       "title": "霸道总裁",
-       "value": "霸道总裁"
-      },
-      {
-       "title": "屌丝逆袭",
-       "value": "屌丝逆袭"
-      },
-      {
-       "title": "赘婿系列",
-       "value": "赘婿系列"
-      },
-      {
-       "title": "重生系列",
-       "value": "重生系列"
-      },
-      {
-       "title": "穿越短剧",
-       "value": "穿越短剧"
-      },
-      {
-       "title": "美女总裁",
-       "value": "美女总裁"
-      },
-      {
-       "title": "娇妻系列",
-       "value": "娇妻系列"
-      },
-      {
-       "title": "龙王系列",
-       "value": "龙王系列"
-      },
-      {
-       "title": "都市言情",
-       "value": "都市言情"
-      },
-      {
-       "title": "逆袭",
-       "value": "逆袭"
-      },
-      {
-       "title": "甜宠",
-       "value": "甜宠"
-      },
-      {
-       "title": "虐恋",
-       "value": "虐恋"
-      },
-      {
-       "title": "穿越",
-       "value": "穿越"
-      },
-      {
-       "title": "重生",
-       "value": "重生"
-      },
-      {
-       "title": "剧情",
-       "value": "剧情"
-      },
-      {
-       "title": "科幻",
-       "value": "科幻"
-      },
-      {
-       "title": "武侠",
-       "value": "武侠"
-      },
-      {
-       "title": "爱情",
-       "value": "爱情"
-      },
-      {
-       "title": "动作",
-       "value": "动作"
-      },
-      {
-       "title": "战争",
-       "value": "战争"
-      },
-      {
-       "title": "冒险",
-       "value": "冒险"
-      },
-      {
-       "title": "其它",
-       "value": "其它"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "6"
-      ]
-     }
-    },
-    {
-     "name": "sourceFilter_a980301bf26a",
-     "title": "排序",
-     "type": "enumeration",
-     "value": "__moreplay_all__",
-     "enumOptions": [
-      {
-       "title": "全部",
-       "value": "__moreplay_all__"
-      },
-      {
-       "title": "综合",
-       "value": "1"
-      },
-      {
-       "title": "最新",
-       "value": "2"
-      },
-      {
-       "title": "最热",
-       "value": "3"
-      }
-     ],
-     "belongTo": {
-      "paramName": "categoryId",
-      "value": [
-       "6"
-      ]
-     }
+     "name": "categoryId",
+     "title": "分类",
+     "type": "constant",
+     "value": "6"
     },
     {
      "name": "page",
@@ -1540,29 +138,31 @@ var WidgetMetadata = {
   },
   {
    "id": "loadResource",
-   "title": "外部资源匹配",
+   "title": "播放资源",
+   "subtitle": "TMDB详情聚合本站资源",
    "functionName": "loadResource",
-   "params": []
-  },
-  {
-   "id": "configCenter",
-   "title": "⚙️ 配置中心",
-   "functionName": "loadConfigCenter",
-   "params": []
-  },
-  {
-   "id": "searchSubtitle",
-   "title": "当前资源字幕",
-   "functionName": "searchSubtitle",
-   "params": []
-  },
-  {
-   "id": "loadSubtitle",
-   "title": "当前资源字幕",
-   "functionName": "loadSubtitle",
+   "type": "stream",
+   "cacheDuration": 0,
    "params": []
   }
- ]
+ ],
+ "search": {
+  "id": "search",
+  "title": "搜索",
+  "functionName": "search",
+  "params": [
+   {
+    "name": "keyword",
+    "title": "关键词",
+    "type": "input"
+   },
+   {
+    "name": "page",
+    "title": "页码",
+    "type": "page"
+   }
+  ]
+ }
 };
 
 var DEFAULT_SERVER = "https://catpawopen-fw-production.up.railway.app";
@@ -1857,5 +457,19 @@ if (typeof loadDetail === 'function') {
       if (p.link && String(p.link).indexOf('catpawopen:') === 0) return loadResource(p);
       throw e;
     }
+  };
+}
+
+// ===== 搜索写死默认：只搜本站 =====
+if (typeof search === 'function') {
+  var __singleOrigSearch = search;
+  search = async function (params) {
+    var p = __singleParams(params, false);
+    p.server = __singleDefaults.server; p.externalServer = '';
+    p.indexTimeoutSeconds = '15'; p.tmdbEnhancement = 'off';
+    p.searchSite = __singleDefaults.searchSite;
+    p.searchSite2 = ''; p.searchSite3 = ''; p.searchSite4 = ''; p.searchSite5 = '';
+    if (!p.keyword && p.title) p.keyword = p.title;
+    return __singleOrigSearch(p);
   };
 }
