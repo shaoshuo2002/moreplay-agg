@@ -2,9 +2,9 @@
 var WidgetMetadata = {
  "id": "niuyuan.new",
  "title": "牛源·新模块",
- "version": "1.0.0-new",
+ "version": "1.0.1-new",
  "requiredVersion": "0.0.1",
- "description": "全新单模块：9280牛源78站全在模块列表+全局参数+配置中心+网盘配置+站点监控。源 https://9280.kstore.vip/cat/index.js.md5 由自有服务器桥接。Cookie自己填，留空用配置中心已保存的。",
+ "description": "全新单模块：9280牛源78站全在模块列表+虎斑｜4K/木偶｜4K直连入口（站点监控最佳地址）+全局参数+配置中心+网盘配置+站点监控。源 https://9280.kstore.vip/cat/index.js.md5 由自有服务器桥接；虎斑/木偶服务器探活500暂不进聚合，入口直连监控最佳地址。Cookie自己填，留空用配置中心已保存的。",
  "author": "阿硕",
  "iconurl": "https://catpawopen-fw-production.up.railway.app/bridge/assets/logo-rex-main.png",
  "site": "https://catpawopen-fw-production.up.railway.app/bridge/info",
@@ -1707,23 +1707,23 @@ var WidgetMetadata = {
     ]
    }
   },
-{
-  "name": "quarkQuality",
-  "title": "夸克画质",
-  "type": "enumeration",
-  "value": "transcode",
-  "description": "原画播放客户端不支持多线程速度约100KB/s；转码更流畅。随聚合请求透传到自有服务器，实际以配置中心/服务端为准。",
-  "enumOptions": [
-   {
-    "title": "转码",
-    "value": "transcode"
-   },
-   {
-    "title": "原画",
-    "value": "original"
-   }
-  ]
- },
+  {
+   "name": "quarkQuality",
+   "title": "夸克画质",
+   "type": "enumeration",
+   "value": "transcode",
+   "description": "原画播放客户端不支持多线程速度约100KB/s；转码更流畅。随聚合请求透传到自有服务器，实际以配置中心/服务端为准。",
+   "enumOptions": [
+    {
+     "title": "转码",
+     "value": "transcode"
+    },
+    {
+     "title": "原画",
+     "value": "original"
+    }
+   ]
+  },
   {
    "name": "baiduEnable",
    "title": "百度网盘",
@@ -1904,50 +1904,64 @@ var WidgetMetadata = {
     ]
    }
   },
-{
-  "name": "thunderEnable",
-  "title": "迅雷网盘",
-  "type": "enumeration",
-  "value": "off",
-  "description": "截图里迅雷已失效；占位预留，服务端暂未接入，先禁用。到配置中心重新登录后再启用。",
-  "enumOptions": [
-   {
-    "title": "启用",
-    "value": "on"
-   },
-   {
-    "title": "禁用",
-    "value": "off"
-   }
-  ]
- },
-{
-  "name": "thunderCookie",
-  "title": "迅雷 Cookie",
-  "type": "input",
-  "value": "",
-  "description": "粘贴迅雷 Cookie（留空则用配置中心已保存的）。不要把Cookie发给任何人。",
-  "belongTo": {
-   "paramName": "thunderEnable",
-   "value": [
-    "on"
+  {
+   "name": "thunderEnable",
+   "title": "迅雷网盘",
+   "type": "enumeration",
+   "value": "off",
+   "description": "截图里迅雷已失效；占位预留，服务端暂未接入，先禁用。到配置中心重新登录后再启用。",
+   "enumOptions": [
+    {
+     "title": "启用",
+     "value": "on"
+    },
+    {
+     "title": "禁用",
+     "value": "off"
+    }
    ]
+  },
+  {
+   "name": "thunderCookie",
+   "title": "迅雷 Cookie",
+   "type": "input",
+   "value": "",
+   "description": "粘贴迅雷 Cookie（留空则用配置中心已保存的）。不要把Cookie发给任何人。",
+   "belongTo": {
+    "paramName": "thunderEnable",
+    "value": [
+     "on"
+    ]
+   }
+  },
+  {
+   "name": "monitorUrl",
+   "title": "📡 站点监控（复制到浏览器打开）",
+   "type": "input",
+   "value": "https://pan-site-monitor.douer.me",
+   "description": "监控玩偶/木偶/蜡笔/闪电/多多/欧哥/花卷/虎斑/小斑在线状态；模板「站点监控」入口实时读取其 /api/data。"
+  },
+  {
+   "name": "hubanUrl",
+   "title": "🐅 虎斑｜4K 直连地址（监控最佳）",
+   "type": "input",
+   "value": "http://38.76.197.172:16969",
+   "description": "站点监控 2026-12-19 19:01 最佳地址；入口会先实时读监控 /api/data 更新，读不到才用这里。域名变了改这里。"
+  },
+  {
+   "name": "muouUrl",
+   "title": "🪵 木偶｜4K 直连地址（监控最佳）",
+   "type": "input",
+   "value": "https://www.muoua.top",
+   "description": "站点监控 2026-12-19 19:01 最佳地址；入口会先实时读监控 /api/data 更新，读不到才用这里。域名变了改这里。"
+  },
+  {
+   "name": "extraSites",
+   "title": "🐅 扩展匹配位：木偶/虎斑/小斑（待服务器刷出）",
+   "type": "input",
+   "value": "",
+   "description": "虎斑/木偶已加直连入口（模块列表里）；服务器探活500暂未进聚合，不要乱填站点标识。探活通过后把真实站点标识填这里（多个用逗号分隔），聚合自动带上；留空不参与聚合。"
   }
- },
-{
-  "name": "monitorUrl",
-  "title": "📡 站点监控（复制到浏览器打开）",
-  "type": "input",
-  "value": "https://pan-site-monitor.douer.me",
-  "description": "监控玩偶/木偶/蜡笔/闪电/多多/欧哥/花卷/虎斑/小斑在线状态；模板「站点监控」入口实时读取其 /api/data。"
- },
- {
-  "name": "extraSites",
-  "title": "🐅 扩展匹配位：木偶/虎斑/小斑（待服务器刷出）",
-  "type": "input",
-  "value": "",
-  "description": "监控显示木偶/虎斑/小斑在线，但木偶/虎斑服务器探活未就绪、小斑候选暂无，不要乱填。探活通过/刷出后把站点标识填这里（多个用逗号分隔），聚合自动带上；留空不参与。"
- }
  ],
  "modules": [
   {
@@ -7735,6 +7749,48 @@ var WidgetMetadata = {
      "name": "page",
      "title": "页码",
      "type": "page"
+    }
+   ]
+  },
+  {
+   "id": "directHuban",
+   "title": "虎斑｜4K",
+   "functionName": "loadDirectPanSite",
+   "cacheDuration": 300,
+   "params": [
+    {
+     "name": "directSite",
+     "title": "直连站点",
+     "type": "constant",
+     "value": "虎斑"
+    },
+    {
+     "name": "keyword",
+     "title": "搜索关键词（留空看入口）",
+     "type": "input",
+     "value": "",
+     "description": "填片名后入口会提示复制到站点搜索框搜；服务器探活未过，暂不进聚合。"
+    }
+   ]
+  },
+  {
+   "id": "directMuou",
+   "title": "木偶｜4K",
+   "functionName": "loadDirectPanSite",
+   "cacheDuration": 300,
+   "params": [
+    {
+     "name": "directSite",
+     "title": "直连站点",
+     "type": "constant",
+     "value": "木偶"
+    },
+    {
+     "name": "keyword",
+     "title": "搜索关键词（留空看入口）",
+     "type": "input",
+     "value": "",
+     "description": "填片名后入口会提示复制到站点搜索框搜；服务器探活未过，暂不进聚合。"
     }
    ]
   },
@@ -61519,7 +61575,7 @@ async function loadConfigCenter(params) {
     __aggItem('cfg-uc', 'UC网盘：Cookie NORMAL / TV Token 待刷新', 'UC Cookie 已保存；TV Token 待刷新时到配置中心扫码刷新。'),
     __aggItem('cfg-thunder', '迅雷网盘：已失效', '手机号验证码登录；需要时到配置中心重新登录，模板里迅雷开关默认禁用占位。'),
     __aggItem('cfg-115', '115网盘：占位禁用', '需要时在模块设置打开115开关并填Cookie，或到配置中心保存。'),
-    __aggItem('cfg-sites', '【站源设置】牛源 78站已全开', '牛源接口 https://9280.kstore.vip/cat/index.js.md5 已在服务器加载；玩偶/多多/花卷固定参与聚合；木偶/虎斑服务器候选探活未就绪暂未启用、小斑服务器候选暂无，探活通过/刷出后填全局参数「扩展匹配位」。'),
+    __aggItem('cfg-sites', '【站源设置】牛源 78站已全开', '牛源接口 https://9280.kstore.vip/cat/index.js.md5 已在服务器加载；玩偶/多多/花卷固定参与聚合；虎斑｜4K/木偶｜4K已加直连入口在模块列表（多多后面），服务器探活500暂不进聚合；探活通过后填全局参数「扩展匹配位」进聚合。'),
     __aggItem('cfg-general', '【综合设置】', '配置中心里改服务端设置；Rex模块设置里改资源匹配站点、索引时间、各网盘开关、夸克画质。'),
     __aggItem('cfg-backup', '【备份数据】', '在配置中心备份/恢复；备份文件含Cookie，不要外发。'),
     __aggItem('cfg-local', '关于 127.0.0.1:9988', '那是本机配置中心地址，手机Rex里打不开服务器；用上面配置中心网址。')
@@ -61531,7 +61587,7 @@ async function loadSiteMonitor(params) {
   var base = String(params.monitorUrl || 'https://pan-site-monitor.douer.me').replace(/\/$/, '');
   var order = ['玩偶','木偶','多多','花卷','虎斑','小斑','欧哥','蜡笔','闪电'];
   var inServer = { '玩偶':'✅ 服务器已有 nodejs_wogg，固定聚合', '多多':'✅ 服务器已有 nodejs_duoduo，固定聚合', '花卷':'✅ 服务器已有 nodejs_huajuan，固定聚合',
-    '木偶':'⏳ 监控在线，服务器候选探活未就绪、暂未启用，探活通过后填扩展匹配位', '虎斑':'⏳ 监控在线，服务器候选探活未就绪、暂未启用，探活通过后填扩展匹配位', '小斑':'⏳ 监控在线（快映），服务器候选探活未就绪、暂未启用，探活通过后填扩展匹配位',
+    '木偶':'✅ 已加木偶｜4K直连入口（模块列表多多后面）；服务器探活500暂不进聚合，探活通过后填扩展匹配位', '虎斑':'✅ 已加虎斑｜4K直连入口（模块列表多多后面）；服务器探活500暂不进聚合，探活通过后填扩展匹配位', '小斑':'⏳ 监控在线（快映），服务器候选探活未就绪、暂未启用，探活通过后填扩展匹配位',
     '欧哥':'监控站点，服务器暂无此名', '蜡笔':'监控站点，服务器暂无此名', '闪电':'监控站点，服务器暂无此名' };
   try {
     var r = await Widget.http.get(base + '/api/data');
@@ -61551,12 +61607,49 @@ async function loadSiteMonitor(params) {
     return [
       __aggItem('mon-fallback', '📡 站点监控（复制到浏览器打开）', base + ' ｜ 实时读取失败，下面是 2026-12-19 18:01 快照'),
       __aggItem('mon-wogg', '🟢 玩偶：在线（1.08s）', '✅ 服务器已有 nodejs_wogg，固定聚合'),
-      __aggItem('mon-muou', '🟢 木偶：在线（0.33s）', '⏳ 服务器候选探活未就绪、暂未启用，探活通过后填扩展匹配位'),
+      __aggItem('mon-muou', '🟢 木偶：在线（0.33s）', '✅ 已加木偶｜4K直连入口；服务器探活500暂不进聚合'),
       __aggItem('mon-duoduo', '🟢 多多：在线（0.93s）', '✅ 服务器已有 nodejs_duoduo，固定聚合'),
       __aggItem('mon-huajuan', '🟢 花卷：在线（0.58s）', '✅ 服务器已有 nodejs_huajuan，固定聚合'),
-      __aggItem('mon-huban', '🟢 虎斑：在线（0.03s）', '⏳ 服务器候选探活未就绪、暂未启用，探活通过后填扩展匹配位'),
+      __aggItem('mon-huban', '🟢 虎斑：在线（0.03s）', '✅ 已加虎斑｜4K直连入口；服务器探活500暂不进聚合'),
       __aggItem('mon-xiaoban', '🟢 小斑：在线（0.03s）', '⏳ 服务器候选探活未就绪、暂未启用，探活通过后填扩展匹配位'),
       __aggItem('mon-others', '🟢 欧哥在线 ｜ 🔴 蜡笔离线 ｜ 🔴 闪电离线', '监控共9站，7在线2离线')
     ];
   }
+}
+
+// ===== 虎斑/木偶直连入口：服务器探活500进不了聚合，不编造site id =====
+// 实时读站点监控 /api/data 取 best_url/备用地址；读不到用全局参数/2026-12-19 19:01快照。
+async function loadDirectPanSite(params) {
+  params = params || {};
+  var name = String(params.directSite || '虎斑');
+  var fallback = {
+    '虎斑': { url: params.hubanUrl || 'http://38.76.197.172:16969', urls: [] },
+    '木偶': { url: params.muouUrl || 'https://www.muoua.top', urls: [] }
+  }[name] || { url: '', urls: [] };
+  var base = String(params.monitorUrl || 'https://pan-site-monitor.douer.me').replace(/\/$/, '');
+  var status = '未知', best = fallback.url, alts = fallback.urls, when = '2026-12-19 19:01 快照', live = false;
+  try {
+    var r = await Widget.http.get(base + '/api/data');
+    var d = (r && r.data) ? (typeof r.data === 'string' ? JSON.parse(r.data) : r.data) : null;
+    var st = d && d.sites && d.sites[name];
+    if (!st) throw new Error('no site');
+    live = true; when = d.timestamp || when;
+    status = st.status === 'success' ? '🟢 在线' : '🔴 离线';
+    if (st.best_url) best = st.best_url;
+    alts = (st.urls || []).map(function (u) { return u.url; }).filter(function (u) { return u && u !== best; });
+  } catch (e) { status = '⚪ 监控实时读取失败，用快照地址'; }
+  var kw = String(params.keyword || '').trim();
+  var items = [
+    __aggItem('direct-' + name, status + ' ' + name + '｜4K 直连入口', '最佳地址（复制到浏览器打开）：' + best + ' ｜ 数据：' + when + (live ? '（监控实时）' : '')),
+    __aggItem('direct-' + name + '-search', kw ? '🔎 搜「' + kw + '」' : '🔎 搜索用法',
+      kw ? '打开上面最佳地址，把「' + kw + '」粘到站点搜索框搜；找到网盘链接后用已配置Cookie的网盘打开。'
+         : '打开上面最佳地址，在站点搜索框输入片名搜；也可以在模块设置里给本入口填「搜索关键词」。'),
+    __aggItem('direct-' + name + '-why', '为什么不进聚合', '服务器站源探活 home 请求 HTTP 500，异常站无强制启用开关，所以暂不编造站点标识、不进10站聚合；探活通过后把真实标识填全局参数「扩展匹配位」即可进聚合。'),
+    __aggItem('direct-' + name + '-cookie', '🍪 网盘Cookie', '夸克/百度/UC已在配置中心保存，不用重填；Cookie只自己填，不要发聊天。配置中心：' + __aggCfgUrl)
+  ];
+  alts.slice(0, 4).forEach(function (u, i) {
+    items.push(__aggItem('direct-' + name + '-alt' + i, '备用地址 ' + (i + 1), u));
+  });
+  items.push(__aggItem('direct-' + name + '-mon', '📡 站点监控', base + '（地址变了先看这里，再改全局参数里的直连地址）'));
+  return items;
 }
