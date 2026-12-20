@@ -1,8 +1,8 @@
 // 蘑菇影视·单站模块（author 阿硕）：站点条目取自 MorePlay 服务器 widget.js，格式同 niuyuan-new.js
 var WidgetMetadata = {
- "id": "mushroom.single",
+ "id": "mushroom.direct",
  "title": "蘑菇影视·单站模块",
- "version": "1.0.2-single",
+ "version": "1.0.3-single",
  "requiredVersion": "0.0.1",
  "description": "单站点模块：只含🎬 蘑菇影视简单分类入口+聚合搜索（loadResource 只匹配本站）。源由自有 MorePlay 服务器桥接，站点标识 cat.72da5f3724e6efc8304a.nodejs_mogo。",
  "author": "阿硕",
@@ -451,10 +451,15 @@ loadResource = async function (params) {
 if (typeof loadDetail === 'function') {
   var __singleOrigDetail = loadDetail;
   loadDetail = async function (params) {
-    var p = __singleParams(params, false);
+    // Rex/Forward 传的是 link 字符串，不是 {link} 对象
+    var input = (typeof params === 'string') ? { link: params } : (params || {});
+    if (!input.link && input.id && String(input.id).indexOf('catpawopen:') === 0) input.link = input.id;
+    var p = __singleParams(input, false);
+    p.server = __singleDefaults.server; p.externalServer = '';
     try { return await __singleOrigDetail(p); }
     catch (e) {
       if (p.link && String(p.link).indexOf('catpawopen:') === 0) return loadResource(p);
+      if (p.title || p.name) return loadResource(p);
       throw e;
     }
   };
