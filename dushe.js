@@ -1,8 +1,8 @@
-// 毒舌电影·单站模块（author 阿硕）：站点条目取自 MorePlay 服务器 widget.js，格式同 niuyuan-new.js
+// 毒舌电影·单站模块（author 阿硕）：格式照 MorePlay 服务器 widget.js / niuyuan-new.js，单站+简单分类，无全局参数
 var WidgetMetadata = {
- "id": "dushe.direct",
+ "id": "dushe.copy",
  "title": "毒舌电影·单站模块",
- "version": "1.0.3-single",
+ "version": "1.0.4-single",
  "requiredVersion": "0.0.1",
  "description": "单站点模块：只含🎬 91毒舌电影简单分类入口+聚合搜索（loadResource 只匹配本站）。源由自有 MorePlay 服务器桥接，站点标识 cat.72da5f3724e6efc8304a.nodejs_duse。",
  "author": "阿硕",
@@ -12,10 +12,10 @@ var WidgetMetadata = {
  "globalParams": [],
  "modules": [
   {
-   "id": "catpawSite_22e4148116a0_1",
-   "title": "电影",
+   "id": "catpawSite_22e4148116a0",
+   "title": "🎬 91毒舌电影",
    "functionName": "loadList",
-   "cacheDuration": 3600,
+   "cacheDuration": 86400,
    "params": [
     {
      "name": "siteId",
@@ -26,108 +26,30 @@ var WidgetMetadata = {
     {
      "name": "categoryId",
      "title": "分类",
-     "type": "constant",
-     "value": "1"
-    },
-    {
-     "name": "page",
-     "title": "页码",
-     "type": "page"
-    }
-   ]
-  },
-  {
-   "id": "catpawSite_22e4148116a0_2",
-   "title": "剧集",
-   "functionName": "loadList",
-   "cacheDuration": 3600,
-   "params": [
-    {
-     "name": "siteId",
-     "title": "站点标识",
-     "type": "constant",
-     "value": "cat.72da5f3724e6efc8304a.nodejs_duse"
-    },
-    {
-     "name": "categoryId",
-     "title": "分类",
-     "type": "constant",
-     "value": "2"
-    },
-    {
-     "name": "page",
-     "title": "页码",
-     "type": "page"
-    }
-   ]
-  },
-  {
-   "id": "catpawSite_22e4148116a0_3",
-   "title": "动漫",
-   "functionName": "loadList",
-   "cacheDuration": 3600,
-   "params": [
-    {
-     "name": "siteId",
-     "title": "站点标识",
-     "type": "constant",
-     "value": "cat.72da5f3724e6efc8304a.nodejs_duse"
-    },
-    {
-     "name": "categoryId",
-     "title": "分类",
-     "type": "constant",
-     "value": "3"
-    },
-    {
-     "name": "page",
-     "title": "页码",
-     "type": "page"
-    }
-   ]
-  },
-  {
-   "id": "catpawSite_22e4148116a0_4",
-   "title": "综艺",
-   "functionName": "loadList",
-   "cacheDuration": 3600,
-   "params": [
-    {
-     "name": "siteId",
-     "title": "站点标识",
-     "type": "constant",
-     "value": "cat.72da5f3724e6efc8304a.nodejs_duse"
-    },
-    {
-     "name": "categoryId",
-     "title": "分类",
-     "type": "constant",
-     "value": "4"
-    },
-    {
-     "name": "page",
-     "title": "页码",
-     "type": "page"
-    }
-   ]
-  },
-  {
-   "id": "catpawSite_22e4148116a0_6",
-   "title": "短剧",
-   "functionName": "loadList",
-   "cacheDuration": 3600,
-   "params": [
-    {
-     "name": "siteId",
-     "title": "站点标识",
-     "type": "constant",
-     "value": "cat.72da5f3724e6efc8304a.nodejs_duse"
-    },
-    {
-     "name": "categoryId",
-     "title": "分类",
-     "type": "constant",
-     "value": "6"
+     "type": "enumeration",
+     "value": "1",
+     "enumOptions": [
+      {
+       "title": "电影",
+       "value": "1"
+      },
+      {
+       "title": "连续剧",
+       "value": "2"
+      },
+      {
+       "title": "动漫",
+       "value": "3"
+      },
+      {
+       "title": "综艺纪录",
+       "value": "4"
+      },
+      {
+       "title": "短剧",
+       "value": "6"
+      }
+     ]
     },
     {
      "name": "page",
@@ -138,8 +60,8 @@ var WidgetMetadata = {
   },
   {
    "id": "loadResource",
-   "title": "播放资源",
-   "subtitle": "TMDB详情聚合本站资源",
+   "title": "外部资源匹配",
+   "subtitle": "源详情匹配所属站点，TMDB 详情聚合所选搜索站点。",
    "functionName": "loadResource",
    "type": "stream",
    "cacheDuration": 0,
@@ -148,7 +70,7 @@ var WidgetMetadata = {
  ],
  "search": {
   "id": "search",
-  "title": "搜索",
+  "title": "站点搜索",
   "functionName": "search",
   "params": [
    {
@@ -451,17 +373,8 @@ loadResource = async function (params) {
 if (typeof loadDetail === 'function') {
   var __singleOrigDetail = loadDetail;
   loadDetail = async function (params) {
-    // Rex/Forward 传的是 link 字符串，不是 {link} 对象
-    var input = (typeof params === 'string') ? { link: params } : (params || {});
-    if (!input.link && input.id && String(input.id).indexOf('catpawopen:') === 0) input.link = input.id;
-    var p = __singleParams(input, false);
-    p.server = __singleDefaults.server; p.externalServer = '';
-    try { return await __singleOrigDetail(p); }
-    catch (e) {
-      if (p.link && String(p.link).indexOf('catpawopen:') === 0) return loadResource(p);
-      if (p.title || p.name) return loadResource(p);
-      throw e;
-    }
+    // Rex/Forward 传 link 字符串，返回值是详情对象（同 niuyuan-new.js），不能改对象/不能返回资源数组
+    return __singleOrigDetail(params);
   };
 }
 
