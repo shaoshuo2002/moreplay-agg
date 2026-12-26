@@ -223,7 +223,7 @@ class Spider(BaseSpider):
         ("xv|stripchat argentinian", "XVideos·Stripchat阿根廷粉嫩"),
         ("xv|stripchat chilean", "XVideos·Stripchat智利粉嫩"),
         ("xv|stripchat peruvian", "XVideos·Stripchat秘鲁粉嫩"),
-        ("xv|camgirl pink pussy", "XVideos·主播粉嫩"),
+        ("xv|asian camgirl goddess", "XVideos·亚洲主播女神粉嫩"),
         ("xv|chinese camgirl", "XVideos·糖心主播粉嫩"),
         ("xv|chinese model pink", "XVideos·苏畅主播粉嫩"),
 
