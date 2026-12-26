@@ -180,6 +180,7 @@ class Spider(BaseSpider):
         ("xv|naked news", "XVideos·裸体新闻颜值高"),
         ("teenxy|search/Naked News", "TEENXY·裸体新闻颜值高"),
         ("xv|strip game show", "XVideos·脱衣综艺颜值高"),
+        ("xv|mutual masturbation", "XVideos·互相自慰"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
