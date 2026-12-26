@@ -186,7 +186,7 @@ class Spider(BaseSpider):
         ("xv|chinese camgirl", "糖心"),
         ("xv|chinese model pink", "XVideos·苏畅主播粉嫩"),
         ("xv|stripchat asian goddess", "Stripchat"),
-        ("xv|stripchat chinese", "Stripchat中国"),
+        ("xv|stripchat chinese", "Stripchat"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
