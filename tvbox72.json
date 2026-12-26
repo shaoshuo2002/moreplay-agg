@@ -1,0 +1,14 @@
+{
+  "spider": "",
+  "sites": [
+    {
+      "key": "quanwang",
+      "name": "全网影视",
+      "type": 3,
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/e07fd932bdfbe9e8a4baaec1f0713c1858563cde/watch_nikia.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    }
+  ]
+}
