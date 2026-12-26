@@ -113,6 +113,8 @@ class Spider(BaseSpider):
         ("xv|standing", "XVideos·站着高难度"),
         ("xv|onlyfans model", "XVideos·网红OnlyFans"),
         ("xv|fansly model", "XVideos·网红Fansly"),
+        ("xv|brazzers european", "Brazzers欧美"),
+        ("xv|vixen european", "Vixen欧美"),
         ("xv|manyvids", "XVideos·网红ManyVids"),
         ("xv|jk uniform", "XVideos·JK制服"),
         ("xv|black stockings", "XVideos·黑丝"),
@@ -321,8 +323,6 @@ class Spider(BaseSpider):
                 pagecount = 999
             elif site == "ph":
                 if path == "asian":
-        ("xv|brazzers european", "Brazzers欧美"),
-        ("xv|vixen european", "Vixen欧美"),
                     url = "https://www.pornhub.com/video?c=1&page=%d" % page
                 elif path == "nikia":
                     url = "https://www.pornhub.com/video/search?search=Nikia&page=%d" % page
