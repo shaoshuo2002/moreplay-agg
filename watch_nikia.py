@@ -150,6 +150,12 @@ class Spider(BaseSpider):
         ("teenxy|search/Dorcel", "TEENXY·Dorcel粉嫩模特"),
         ("teenxy|search/Erika Lust", "TEENXY·ErikaLust粉嫩模特"),
         ("xv|slayed lesbian", "XVideos·Slayed粉嫩模特"),
+        ("teenxy|search/Girlfriends Films", "TEENXY·Girlfriends粉嫩模特"),
+        ("teenxy|search/New Sensations", "TEENXY·NewSensations粉嫩模特"),
+        ("teenxy|search/Penthouse", "TEENXY·Penthouse粉嫩模特"),
+        ("teenxy|search/Elegant Angel", "TEENXY·ElegantAngel粉嫩模特"),
+        ("teenxy|search/Scoreland", "TEENXY·Scoreland粉嫩模特"),
+        ("teenxy|search/XL Girls", "TEENXY·XLGirls粉嫩模特"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
