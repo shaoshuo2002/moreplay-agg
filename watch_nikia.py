@@ -142,7 +142,11 @@ class Spider(BaseSpider):
         ("teenxy|search/The Life Erotic", "TEENXY·LifeErotic粉嫩模特"),
         ("teenxy|search/Rylsky Art", "TEENXY·Rylsky粉嫩模特"),
         ("xv|chinese subtitles", "XVideos·中文字幕"),
-        ("xv|pink pussy masturbation model", "XVideos·粉嫩逼模特身材扣逼"),
+        ("xv|pink pussy masturbation model", "XVideos·粉嫩逼模特身材扣逼"),        ("teenxy|search/Digital Desire", "TEENXY·DigitalDesire粉嫩白皮肤"),
+        ("teenxy|search/FTV Girls", "TEENXY·FTVGirls粉嫩白皮肤"),
+        ("teenxy|search/Twistys", "TEENXY·Twistys粉嫩模特"),
+        ("xv|white skin pink pussy model", "XVideos·白皮肤粉嫩模特"),
+
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
