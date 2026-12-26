@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：全网优化版·极速直连10 TEENXY+XVideos+XNXX+Porntrex+Pornhub
+# TVBox / 影视壳子 Python 源：全网优化版·极速直连11 TEENXY+XVideos+XNXX+Porntrex+Pornhub
 # 优化版：搜索五站并行、失败自动重试、首页换Pornhub热门漂亮、搜索去重
 import html as html_lib
 import re
@@ -58,7 +58,7 @@ class Spider(BaseSpider):
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
     def getName(self):
-        return "全网优化版·极速直连10"
+        return "全网优化版·极速直连11"
 
     def init(self, extend=""):
         pass
@@ -189,8 +189,9 @@ class Spider(BaseSpider):
                 pagecount = 999
             else:
                 path = (path or "search/Nikia").strip("/")
-                if page <= 1 or path.startswith(("search/", "models/")):
-                    url, page = "%s/%s/" % (self.HOST, path), 1
+                if page <= 1:
+                    url = "%s/%s/" % (self.HOST, path)
+                    pagecount = 999
                 else:
                     url = "%s/%s/%d/" % (self.HOST, path, page)
                     pagecount = 999
