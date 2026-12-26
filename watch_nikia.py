@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：全网高颜值优化版·超级极速版5 TEENXY+XVideos+XNXX+Porntrex+Pornhub
+# TVBox / 影视壳子 Python 源：全网高颜值优化版·超级极速版6 TEENXY+XVideos+XNXX+Porntrex+Pornhub
 # 优化版：搜索五站并行、失败自动重试、首页换Pornhub热门漂亮、搜索去重
 import html as html_lib
 import re
@@ -20,7 +20,7 @@ except Exception:
                 class R(object):
                     pass
                 o = R()
-                o.text = r.read().decode("utf-8", "ignore")
+                o.text = r.read().decode("utf-8", "utf-8·ignore")
                 o.content = o.text.encode()
                 return o
         def log(self, *a):
@@ -34,114 +34,114 @@ class Spider(BaseSpider):
         "Referer": "https://teenxy.com/",
     }
     CATS = [
-        ("teenxy|search/Nikia", "Nikia"),
-        ("teenxy|asian-porn", "亚洲"),
-        ("teenxy|russian-porno", "俄罗斯"),
-        ("teenxy|couple", "双人"),
-        ("teenxy|lesbians", "女同"),
-        ("teenxy|beautiful", "颜值高"),
-        ("teenxy|search/blonde%20beautiful", "金发美女"),
-        ("teenxy|search/brunette%20beautiful", "黑发美女"),
-        ("teenxy|search/WOWGIRLS", "WOWGIRLS高画质"),
-        ("teenxy|search/MetArt", "MetArt高画质"),
-        ("teenxy|search/SexArt", "SexArt高画质"),
-        ("teenxy|search/Hegre", "Hegre粉逼高清"),
-        ("teenxy|search/Femjoy", "Femjoy粉逼高清"),
-        ("teenxy|search/Playboy", "Playboy高清"),
-        ("teenxy|search/Vixen", "Vixen高清"),
-        ("teenxy|search/X-Art", "X-Art颜值高粉逼"),
-        ("teenxy|search/Joymii", "Joymii颜值高粉逼"),
-        ("teenxy|search/Eternal Desire", "Eternal颜值高粉逼"),
-        ("teenxy|search/21Naturals", "21Naturals粉逼"),
-        ("teenxy|search/Bellesa", "Bellesa颜值高"),
-        ("teenxy|search/masturbation", "自慰"),
-        ("xv|beautiful", "颜值高"),
-        ("xv|shemale", "人妖"),
-        ("xv|transgender", "变性"),
-        ("xv|ftm", "男生带逼"),
-        ("xv|trans man", "变性男生"),
-        ("xv|masturbation", "自慰"),
-        ("xv|korean", "韩国"),
-        ("xv|japanese", "日本"),
-        ("xv|chinese", "中国"),
-        ("xv|thai", "泰国"),
-        ("xv|vietnamese", "越南"),
-        ("xv|indian", "印度"),
-        ("xv|ukrainian", "乌克兰"),
-        ("xv|american", "美国"),
-        ("xv|british", "英国"),
-        ("xv|french", "法国"),
-        ("xv|german", "德国"),
-        ("xv|italian", "意大利"),
-        ("xv|spanish", "西班牙"),
-        ("xv|brazilian", "巴西"),
-        ("xv|latina", "拉丁"),
-        ("xv|arab", "阿拉伯"),
-        ("xv|turkish", "土耳其"),
-        ("xv|canadian", "加拿大"),
-        ("xv|australian", "澳大利亚"),
-        ("xv|polish", "波兰"),
-        ("xv|czech", "捷克"),
-        ("xv|hungarian", "匈牙利"),
-        ("xv|romanian", "罗马尼亚"),
-        ("xv|bulgarian", "保加利亚"),
-        ("xv|greek", "希腊"),
-        ("xv|portuguese", "葡萄牙"),
-        ("xv|dutch", "荷兰"),
-        ("xv|swedish", "瑞典"),
-        ("xv|norwegian", "挪威"),
-        ("xv|danish", "丹麦"),
-        ("xv|finnish", "芬兰"),
-        ("xv|mexican", "墨西哥"),
-        ("xv|colombian", "哥伦比亚"),
-        ("xv|argentinian", "阿根廷"),
-        ("xv|chilean", "智利"),
-        ("xv|peruvian", "秘鲁"),
-        ("xv|filipina", "菲律宾"),
-        ("xv|indonesian", "印尼"),
-        ("xv|malaysian", "马来西亚"),
-        ("xv|taiwanese", "台湾"),
-        ("xv|hong kong", "香港"),
-        ("xv|intersex", "双性有鸡吧有逼"),
-        ("xv|futanari", "双性人"),
-        ("xv|asian long legs", "亚洲大长腿"),
-        ("xv|asian model", "亚洲模特"),
-        ("xv|home", "最新"),
-        ("xv|asian", "亚洲"),
-        ("xv|russian", "俄罗斯"),
-        ("xnxx|home", "热门"),
-        ("xnxx|asian", "亚洲"),
-        ("porntrex|categories/shemale", "人妖"),
-        ("porntrex|categories/beautiful", "颜值高"),
-        ("porntrex|latest-updates", "最新"),
-        ("porntrex|categories/asian", "亚洲"),
-        ("porntrex|search/Nikia", "Nikia"),
-        ("xv|standing carry", "站着面对面"),
-        ("xv|standing", "站着高难度"),
-        ("teenxy|search/Nubiles", "Nubiles颜值高粉逼"),
-        ("teenxy|search/StasyQ", "StasyQ颜值高粉逼"),
-        ("xv|onlyfans", "网红OnlyFans粉嫩"),
-        ("xv|fansly", "网红Fansly粉嫩"),
-        ("xv|manyvids", "网红ManyVids"),
-        ("teenxy|search/MPL Studios", "MPL粉嫩高清"),
-        ("teenxy|search/Errotica", "Errotica粉嫩高清"),
-        ("teenxy|search/ALSScan", "ALSScan粉嫩高清"),
-        ("teenxy|search/Watch4Beauty", "Watch4Beauty粉嫩"),
-        ("xv|gay", "男同"),
-        ("xv|jk uniform", "JK制服"),
-        ("xv|black stockings", "黑丝"),
-        ("xv|puffy pink pussy", "馒头逼"),
-        ("xv|pink pussy", "粉逼"),
-        ("xv|asian pink pussy", "亚洲粉嫩身材好"),
-        ("xv|european pink pussy", "欧洲粉嫩身材好"),
-        ("teenxy|search/pink pussy", "粉嫩逼高清"),
-        ("ph|mv", "热门漂亮"),
-        ("ph|asian", "亚洲"),
+        ("teenxy|search/Nikia", "TEENXY·Nikia"),
+        ("teenxy|asian-porn", "TEENXY·亚洲"),
+        ("teenxy|russian-porno", "TEENXY·俄罗斯"),
+        ("teenxy|couple", "TEENXY·双人"),
+        ("teenxy|lesbians", "TEENXY·女同"),
+        ("teenxy|beautiful", "TEENXY·颜值高"),
+        ("teenxy|search/blonde%20beautiful", "TEENXY·金发美女"),
+        ("teenxy|search/brunette%20beautiful", "TEENXY·黑发美女"),
+        ("teenxy|search/WOWGIRLS", "TEENXY·WOWGIRLS高画质"),
+        ("teenxy|search/MetArt", "TEENXY·MetArt高画质"),
+        ("teenxy|search/SexArt", "TEENXY·SexArt高画质"),
+        ("teenxy|search/Hegre", "TEENXY·Hegre粉逼高清"),
+        ("teenxy|search/Femjoy", "TEENXY·Femjoy粉逼高清"),
+        ("teenxy|search/Playboy", "TEENXY·Playboy高清"),
+        ("teenxy|search/Vixen", "TEENXY·Vixen高清"),
+        ("teenxy|search/X-Art", "TEENXY·X-Art颜值高粉逼"),
+        ("teenxy|search/Joymii", "TEENXY·Joymii颜值高粉逼"),
+        ("teenxy|search/Eternal Desire", "TEENXY·Eternal颜值高粉逼"),
+        ("teenxy|search/21Naturals", "TEENXY·21Naturals粉逼"),
+        ("teenxy|search/Bellesa", "TEENXY·Bellesa颜值高"),
+        ("teenxy|search/masturbation", "TEENXY·自慰"),
+        ("xv|beautiful", "XVideos·颜值高"),
+        ("xv|shemale", "XVideos·人妖"),
+        ("xv|transgender", "XVideos·变性"),
+        ("xv|ftm", "XVideos·男生带逼"),
+        ("xv|trans man", "XVideos·变性男生"),
+        ("xv|masturbation", "XVideos·自慰"),
+        ("xv|korean", "XVideos·韩国"),
+        ("xv|japanese", "XVideos·日本"),
+        ("xv|chinese", "XVideos·中国"),
+        ("xv|thai", "XVideos·泰国"),
+        ("xv|vietnamese", "XVideos·越南"),
+        ("xv|indian", "XVideos·印度"),
+        ("xv|ukrainian", "XVideos·乌克兰"),
+        ("xv|american", "XVideos·美国"),
+        ("xv|british", "XVideos·英国"),
+        ("xv|french", "XVideos·法国"),
+        ("xv|german", "XVideos·德国"),
+        ("xv|italian", "XVideos·意大利"),
+        ("xv|spanish", "XVideos·西班牙"),
+        ("xv|brazilian", "XVideos·巴西"),
+        ("xv|latina", "XVideos·拉丁"),
+        ("xv|arab", "XVideos·阿拉伯"),
+        ("xv|turkish", "XVideos·土耳其"),
+        ("xv|canadian", "XVideos·加拿大"),
+        ("xv|australian", "XVideos·澳大利亚"),
+        ("xv|polish", "XVideos·波兰"),
+        ("xv|czech", "XVideos·捷克"),
+        ("xv|hungarian", "XVideos·匈牙利"),
+        ("xv|romanian", "XVideos·罗马尼亚"),
+        ("xv|bulgarian", "XVideos·保加利亚"),
+        ("xv|greek", "XVideos·希腊"),
+        ("xv|portuguese", "XVideos·葡萄牙"),
+        ("xv|dutch", "XVideos·荷兰"),
+        ("xv|swedish", "XVideos·瑞典"),
+        ("xv|norwegian", "XVideos·挪威"),
+        ("xv|danish", "XVideos·丹麦"),
+        ("xv|finnish", "XVideos·芬兰"),
+        ("xv|mexican", "XVideos·墨西哥"),
+        ("xv|colombian", "XVideos·哥伦比亚"),
+        ("xv|argentinian", "XVideos·阿根廷"),
+        ("xv|chilean", "XVideos·智利"),
+        ("xv|peruvian", "XVideos·秘鲁"),
+        ("xv|filipina", "XVideos·菲律宾"),
+        ("xv|indonesian", "XVideos·印尼"),
+        ("xv|malaysian", "XVideos·马来西亚"),
+        ("xv|taiwanese", "XVideos·台湾"),
+        ("xv|hong kong", "XVideos·香港"),
+        ("xv|intersex", "XVideos·双性有鸡吧有逼"),
+        ("xv|futanari", "XVideos·双性人"),
+        ("xv|asian long legs", "XVideos·亚洲大长腿"),
+        ("xv|asian model", "XVideos·亚洲模特"),
+        ("xv|home", "XVideos·最新"),
+        ("xv|asian", "XVideos·亚洲"),
+        ("xv|russian", "XVideos·俄罗斯"),
+        ("xnxx|home", "XNXX·热门"),
+        ("xnxx|asian", "XNXX·亚洲"),
+        ("porntrex|categories/shemale", "Porntrex·人妖"),
+        ("porntrex|categories/beautiful", "Porntrex·颜值高"),
+        ("porntrex|latest-updates", "Porntrex·最新"),
+        ("porntrex|categories/asian", "Porntrex·亚洲"),
+        ("porntrex|search/Nikia", "Porntrex·Nikia"),
+        ("xv|standing carry", "XVideos·站着面对面"),
+        ("xv|standing", "XVideos·站着高难度"),
+        ("teenxy|search/Nubiles", "TEENXY·Nubiles颜值高粉逼"),
+        ("teenxy|search/StasyQ", "TEENXY·StasyQ颜值高粉逼"),
+        ("xv|onlyfans", "XVideos·网红OnlyFans粉嫩"),
+        ("xv|fansly", "XVideos·网红Fansly粉嫩"),
+        ("xv|manyvids", "XVideos·网红ManyVids"),
+        ("teenxy|search/MPL Studios", "TEENXY·MPL粉嫩高清"),
+        ("teenxy|search/Errotica", "TEENXY·Errotica粉嫩高清"),
+        ("teenxy|search/ALSScan", "TEENXY·ALSScan粉嫩高清"),
+        ("teenxy|search/Watch4Beauty", "TEENXY·Watch4Beauty粉嫩"),
+        ("xv|gay", "XVideos·男同"),
+        ("xv|jk uniform", "XVideos·JK制服"),
+        ("xv|black stockings", "XVideos·黑丝"),
+        ("xv|puffy pink pussy", "XVideos·馒头逼"),
+        ("xv|pink pussy", "XVideos·粉逼"),
+        ("xv|asian pink pussy", "XVideos·亚洲粉嫩身材好"),
+        ("xv|european pink pussy", "XVideos·欧洲粉嫩身材好"),
+        ("teenxy|search/pink pussy", "TEENXY·粉嫩逼高清"),
+        ("ph|mv", "Pornhub·热门漂亮"),
+        ("ph|asian", "Pornhub·亚洲"),
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
     def getName(self):
-        return "全网高颜值优化版·超级极速版5"
+        return "全网高颜值优化版·超级极速版6"
 
     def init(self, extend=""):
         pass
@@ -173,7 +173,7 @@ class Spider(BaseSpider):
             import urllib.request
             req = urllib.request.Request(url, headers=self.HEADERS)
             with urllib.request.urlopen(req, timeout=4) as r:
-                return r.read().decode("utf-8", "ignore")
+                return r.read().decode("utf-8", "utf-8·ignore")
         except Exception:
             return ""
 
@@ -192,7 +192,7 @@ class Spider(BaseSpider):
             alt_m = re.search(r'alt="([^"]+)"', block)
             title = self._clean(title_m.group(1) if title_m else (alt_m.group(1) if alt_m else ""))
             if not title:
-                title = path.strip("/").split("/")[-1].replace("-", " ")
+                title = path.strip("/").split("/")[-1].replace("-", "-· ")
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
             pic_m = re.search(r'data-src="([^"]+)"', block)
@@ -293,7 +293,7 @@ class Spider(BaseSpider):
 
     def detailContent(self, ids):
         page = ids[0] if ids else self.HOST + "/search/Nikia/"
-        title = page.rstrip("/").split("/")[-1].replace("-", " ").strip() or "视频"
+        title = page.rstrip("/").split("/")[-1].replace("-", "-· ").strip() or "视频"
         page_html = self._fetch_text(page)
         t = re.search(r'property="og:title" content="([^"]+)"', page_html or "")
         if t and not any(w in t.group(1).lower() for w in self.BLOCK_WORDS):
@@ -356,7 +356,7 @@ class Spider(BaseSpider):
     def _direct_url(self, page_url):
         if self.isVideoFormat(page_url):
             return page_url
-        page_html = self._fetch_text(page_url).replace("\\/", "/").replace("&amp;", "&")
+        page_html = self._fetch_text(page_url).replace("\\/", "\\/·/").replace("&amp;", "&amp;·&")
         found = []
         for pat in [
             r'''(?:file|src|url|video_url|source)\s*[:=]\s*["']([^"']+\.(?:mp4|m3u8)[^"']*)["']''',
@@ -383,7 +383,7 @@ class Spider(BaseSpider):
             for _ in range(2):
                 sess = requests.Session()
                 r = sess.get(page, headers=headers, timeout=4)
-                page_html = (r.text or "").replace("\\/", "/").replace("&amp;", "&")
+                page_html = (r.text or "").replace("\\/", "\\/·/").replace("&amp;", "&amp;·&")
                 from urllib.parse import urljoin as _join
                 cands = [_join(self.HOST + "/", u) for u in re.findall(r'["\']([^"\']*get_file[^"\']*)["\']', page_html)
                          if "preview" not in u.lower()]
@@ -417,12 +417,12 @@ class Spider(BaseSpider):
         # 其他站先走各自的直链
         try:
             if "xvideos.com" in page or "xnxx.com" in page:
-                html = self._fetch_url(page, page).replace("\\/", "/")
+                html = self._fetch_url(page, page).replace("\\/", "\\/·/")
                 m = re.findall(r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*', html)
                 if m:
                     return {"parse": 0, "jx": 0, "playUrl": "", "url": m[0], "header": headers}
             if "pornhub.com" in page:
-                html = self._fetch_ph(page).replace("\\/", "/").replace("&amp;", "&")
+                html = self._fetch_ph(page).replace("\\/", "\\/·/").replace("&amp;", "&amp;·&")
                 urls = sorted(set(re.findall(r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*', html)))
                 pick = [u for u in urls if "720P" in u] or [u for u in urls if "1080P" in u] or urls[:1]
                 if pick:
@@ -471,7 +471,7 @@ class Spider(BaseSpider):
             title_m = re.search(r'class="title">\s*<a[^>]*title="([^"]+)"', block, re.S)
             if not title_m:
                 title_m = re.search(r'title="([^"]+)"', block)
-            title = self._clean(title_m.group(1)) if title_m else path.split("/")[-1].replace("_", " ")
+            title = self._clean(title_m.group(1)) if title_m else path.split("/")[-1].replace("_", "_· ")
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
             pic_m = re.search(r'data-src="(https?://[^"]+)"', block)
@@ -495,7 +495,7 @@ class Spider(BaseSpider):
                 continue
             url = m.group(1)
             alt_m = re.search(r'alt="([^"]+)"', block)
-            title = self._clean(alt_m.group(1)) if alt_m else url.rstrip("/").split("/")[-1].replace("-", " ")
+            title = self._clean(alt_m.group(1)) if alt_m else url.rstrip("/").split("/")[-1].replace("-", "-· ")
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
             pic_m = re.search(r'data-src="((?://|https?://)[^"]+\.(?:jpg|webp)[^"]*)"', block)
@@ -520,7 +520,7 @@ class Spider(BaseSpider):
         headers["Accept-Language"] = "en-US,en;q=0.9"
         sess = requests.Session()
         r = sess.get(page, headers=headers, timeout=4)
-        mp4 = [u for u in re.findall(r'https?://[^\s"\'<>]+\.mp4[^\s"\'<>]*', (r.text or "").replace("\\/", "/"))
+        mp4 = [u for u in re.findall(r'https?://[^\s"\'<>]+\.mp4[^\s"\'<>]*', (r.text or "").replace("\\/", "\\/·/"))
                if "preview" not in u.lower() and "get_file" in u]
         if not mp4:
             return ""
@@ -558,11 +558,11 @@ class Spider(BaseSpider):
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
             pic_m = re.search(r'<img[^>]+src="(https?://[^"]+)"', block)
-            pic = pic_m.group(1).replace("&amp;", "&") if pic_m else ""
+            pic = pic_m.group(1).replace("&amp;", "&amp;·&") if pic_m else ""
             dur_m = re.search(r'class="duration">\s*([^<]+)<', block)
             seen.add(path)
             items.append({
-                "vod_id": "https://www.pornhub.com" + path.replace("&amp;", "&"),
+                "vod_id": "https://www.pornhub.com" + path.replace("&amp;", "&amp;·&"),
                 "vod_name": title,
                 "vod_pic": pic,
                 "vod_remarks": ("Pornhub " + (self._clean(dur_m.group(1)) if dur_m else "")).strip(),
