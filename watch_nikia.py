@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：全网优化版·极速直连3 TEENXY+XVideos+XNXX+Porntrex+Pornhub
+# TVBox / 影视壳子 Python 源：全网优化版·极速直连4 TEENXY+XVideos+XNXX+Porntrex+Pornhub
 # 优化版：搜索五站并行、失败自动重试、首页换Pornhub热门漂亮、搜索去重
 import html as html_lib
 import re
@@ -39,7 +39,7 @@ class Spider(BaseSpider):
         ("teenxy|russian-porno", "TEENXY·俄罗斯"),
         ("teenxy|beautiful", "TEENXY·美女"),
         ("teenxy|couple", "TEENXY·双人"),
-        ("teenxy|lesbian", "TEENXY·女同"),
+        ("teenxy|lesbians", "TEENXY·女同"),
         ("xv|home", "XVideos·最新"),
         ("xv|asian", "XVideos·亚洲"),
         ("xv|russian", "XVideos·俄罗斯"),
@@ -55,7 +55,7 @@ class Spider(BaseSpider):
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
     def getName(self):
-        return "全网优化版·极速直连3"
+        return "全网优化版·极速直连4"
 
     def init(self, extend=""):
         pass
@@ -75,15 +75,11 @@ class Spider(BaseSpider):
     def localProxy(self, param):
         return None
 
-    _cache={}
     def _fetch_text(self, url):
-        if url in self._cache:
-            return self._cache[url]
         try:
             rsp = self.fetch(url, headers=self.HEADERS)
             text = getattr(rsp, "text", "") or ""
             if text:
-                self._cache[url]=text
                 return text
         except Exception:
             pass
@@ -200,6 +196,11 @@ class Spider(BaseSpider):
                     v["vod_remarks"] = ("TEENXY " + v.get("vod_remarks", "")).strip()
         except Exception:
             vids = []
+        seen=set(); uniq=[]
+        for v in vids:
+            if v.get("vod_id") not in seen:
+                seen.add(v.get("vod_id")); uniq.append(v)
+        vids=uniq
         return {"list": vids, "page": page, "pagecount": pagecount if vids else 1,
                 "limit": 60, "total": 999999 if vids else 0}
 
