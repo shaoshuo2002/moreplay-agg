@@ -183,7 +183,7 @@ class Spider(BaseSpider):
         ("xv|mutual masturbation", "XVideos·互相自慰"),
         ("xv|chaturbate", "XVideos·Chaturbate直播回放"),
         ("xv|asian camgirl goddess", "XVideos·亚洲主播女神粉嫩"),
-        ("xv|chinese camgirl", "XVideos·糖心主播粉嫩"),
+        ("xv|chinese camgirl", "糖心"),
         ("xv|chinese model pink", "XVideos·苏畅主播粉嫩"),
         ("xv|stripchat asian goddess", "Stripchat"),
 
