@@ -176,6 +176,10 @@ class Spider(BaseSpider):
         ("teenxy|search/Vixen", "TEENXY·Vixen粉嫩模特"),
         ("teenxy|search/Blacked Raw", "TEENXY·BlackedRaw粉嫩"),
         ("teenxy|search/Tushy Raw", "TEENXY·TushyRaw粉嫩"),
+        ("xv|adult game show", "XVideos·成人综艺颜值高"),
+        ("xv|naked news", "XVideos·裸体新闻颜值高"),
+        ("teenxy|search/Naked News", "TEENXY·裸体新闻颜值高"),
+        ("xv|strip game show", "XVideos·脱衣综艺颜值高"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
