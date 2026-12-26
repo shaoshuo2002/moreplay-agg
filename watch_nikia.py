@@ -160,6 +160,12 @@ class Spider(BaseSpider):
         ("teenxy|search/Reality Kings", "TEENXY·RealityKings粉嫩模特"),
         ("teenxy|search/Naughty America", "TEENXY·NaughtyAmerica粉嫩模特"),
         ("teenxy|search/Bang Bros", "TEENXY·BangBros粉嫩模特"),
+        ("teenxy|search/Tushy", "TEENXY·Tushy粉嫩模特"),
+        ("teenxy|search/Blacked", "TEENXY·Blacked粉嫩模特"),
+        ("teenxy|search/Deeper", "TEENXY·Deeper粉嫩模特"),
+        ("teenxy|search/Jules Jordan", "TEENXY·JulesJordan粉嫩模特"),
+        ("teenxy|search/Mofos", "TEENXY·Mofos粉嫩模特"),
+        ("teenxy|search/Fake Taxi", "TEENXY·FakeTaxi粉嫩模特"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
