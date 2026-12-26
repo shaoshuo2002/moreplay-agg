@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：全网影视最终版 TEENXY+XVideos+XNXX+Porntrex+Pornhub
+# TVBox / 影视壳子 Python 源：全网影视最终版2 TEENXY+XVideos+XNXX+Porntrex+Pornhub
 # 优化版：搜索五站并行、失败自动重试、首页换Pornhub热门漂亮、搜索去重
 import html as html_lib
 import re
@@ -141,7 +141,7 @@ class Spider(BaseSpider):
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
     def getName(self):
-        return "全网影视最终版"
+        return "全网影视最终版2"
 
     def init(self, extend=""):
         pass
@@ -406,7 +406,7 @@ class Spider(BaseSpider):
             return master_url
         pick = variants[-1]
         for v in variants:
-            if "720" in v:
+            if "480" in v:
                 pick = v
         return urljoin(master_url, pick)
 
@@ -424,7 +424,7 @@ class Spider(BaseSpider):
             if "pornhub.com" in page:
                 html = self._fetch_ph(page).replace("\\/", "\\/·/").replace("&amp;", "&amp;·&")
                 urls = sorted(set(re.findall(r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*', html)))
-                pick = [u for u in urls if "720P" in u] or [u for u in urls if "1080P" in u] or urls[:1]
+                pick = [u for u in urls if "480P" in u] or [u for u in urls if "720P" in u] or urls[:1]
                 if pick:
                     return {"parse": 0, "jx": 0, "playUrl": "", "url": pick[0], "header": headers}
             if "porntrex.com" in page:
@@ -527,7 +527,7 @@ class Spider(BaseSpider):
         # 优先 720p（1080 太吃流量），没有就最高的
         pick = None
         for u in mp4:
-            if "_720p" in u:
+            if "_480p" in u:
                 pick = u
         if not pick:
             pick = mp4[-1]
