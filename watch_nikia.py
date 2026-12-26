@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：全网优化版·极速直连24 TEENXY+XVideos+XNXX+Porntrex+Pornhub
+# TVBox / 影视壳子 Python 源：全网优化版·极速直连25 TEENXY+XVideos+XNXX+Porntrex+Pornhub
 # 优化版：搜索五站并行、失败自动重试、首页换Pornhub热门漂亮、搜索去重
 import html as html_lib
 import re
@@ -116,13 +116,15 @@ class Spider(BaseSpider):
         ("porntrex|latest-updates", "最新"),
         ("porntrex|categories/asian", "亚洲"),
         ("porntrex|search/Nikia", "Nikia"),
+        ("xv|standing face to face", "站着面对面"),
+        ("xv|standing sex", "站着高难度"),
         ("ph|mv", "热门漂亮"),
         ("ph|asian", "亚洲"),
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
     def getName(self):
-        return "全网优化版·极速直连24"
+        return "全网优化版·极速直连25"
 
     def init(self, extend=""):
         pass
