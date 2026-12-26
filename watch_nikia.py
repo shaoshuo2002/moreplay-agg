@@ -187,6 +187,9 @@ class Spider(BaseSpider):
         ("xv|chinese model pink", "XVideos·苏畅主播粉嫩"),
         ("xv|stripchat asian goddess", "Stripchat"),
         ("xv|stripchat chinese", "Stripchat"),
+        ("xv|pink pussy hd model", "XVideos·粉逼身材好画质高"),
+        ("xv|puffy pink pussy hd", "XVideos·馒头粉逼画质高"),
+        ("teenxy|search/WOWGIRLS pink", "TEENXY·WOWGIRLS粉嫩高清"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
