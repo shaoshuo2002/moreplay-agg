@@ -166,6 +166,12 @@ class Spider(BaseSpider):
         ("teenxy|search/Jules Jordan", "TEENXY·JulesJordan粉嫩模特"),
         ("teenxy|search/Mofos", "TEENXY·Mofos粉嫩模特"),
         ("teenxy|search/Fake Taxi", "TEENXY·FakeTaxi粉嫩模特"),
+        ("xv|pink pussy close up", "XVideos·粉逼特写"),
+        ("xv|puffy pink pussy closeup", "XVideos·馒头粉逼特写"),
+        ("xv|asian pink pussy close up", "XVideos·亚洲粉逼特写"),
+        ("xv|european pink pussy", "XVideos·欧洲粉逼"),
+        ("teenxy|search/pink pussy", "TEENXY·粉逼高清"),
+        ("xv|shaved pink pussy", "XVideos·白虎粉逼"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
