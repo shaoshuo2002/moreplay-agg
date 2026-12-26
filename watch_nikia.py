@@ -35,7 +35,6 @@ class Spider(BaseSpider):
     }
     CATS = [
         ("xv|chinese subtitles", "XVideos·中文字幕"),
-        ("xv|intersex", "XVideos·双性有鸡吧有逼"),
         ("teenxy|search/Nikia", "TEENXY·Nikia"),
         ("teenxy|asian-porn", "TEENXY·亚洲"),
         ("teenxy|russian-porno", "TEENXY·俄罗斯"),
@@ -135,6 +134,7 @@ class Spider(BaseSpider):
         ("xv|pink pussy", "XVideos·粉逼"),
         ("xv|asian pink pussy", "XVideos·亚洲粉嫩身材好"),
         ("xv|european pink pussy", "XVideos·欧洲粉嫩身材好"),
+        ("xv|intersex", "XVideos·双性有鸡吧有逼"),
         ("teenxy|search/pink pussy", "TEENXY·粉嫩逼高清"),
         ("ph|mv", "Pornhub·热门漂亮"),
         ("ph|asian", "Pornhub·亚洲"),
