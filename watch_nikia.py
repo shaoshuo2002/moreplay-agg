@@ -34,10 +34,6 @@ class Spider(BaseSpider):
         "Referer": "https://teenxy.com/",
     }
     CATS = [
-        ("teenxy|search/Viv Thomas", "TEENXY·VivThomas粉嫩模特"),
-        ("teenxy|search/MetArt X", "TEENXY·MetArtX粉嫩模特"),
-        ("teenxy|search/The Life Erotic", "TEENXY·LifeErotic粉嫩模特"),
-        ("teenxy|search/Rylsky Art", "TEENXY·Rylsky粉嫩模特"),
         ("teenxy|search/Nikia", "TEENXY·Nikia"),
         ("teenxy|asian-porn", "TEENXY·亚洲"),
         ("teenxy|russian-porno", "TEENXY·俄罗斯"),
@@ -65,7 +61,6 @@ class Spider(BaseSpider):
         ("teenxy|search/ALSScan", "TEENXY·ALSScan粉嫩高清"),
         ("teenxy|search/Watch4Beauty", "TEENXY·Watch4Beauty粉嫩"),
         ("teenxy|search/pink pussy", "TEENXY·粉嫩逼高清"),
-        ("xv|chinese subtitles", "XVideos·中文字幕"),
         ("xv|beautiful", "XVideos·颜值高"),
         ("xv|ftm", "XVideos·男生带逼"),
         ("xv|korean", "XVideos·韩国"),
@@ -134,7 +129,6 @@ class Spider(BaseSpider):
         ("ph|mv", "Pornhub·热门漂亮"),
         ("ph|asian", "Pornhub·亚洲"),
         ("teenxy|search/masturbation", "TEENXY·自慰"),
-        ("xv|pink pussy masturbation model", "XVideos·粉嫩逼模特身材扣逼"),
         ("xv|shemale", "XVideos·人妖"),
         ("xv|transgender", "XVideos·变性"),
         ("xv|trans man", "XVideos·变性男生"),
@@ -143,6 +137,12 @@ class Spider(BaseSpider):
         ("xv|gay", "XVideos·男同"),
         ("xv|intersex", "XVideos·双性有鸡吧有逼"),
         ("porntrex|categories/shemale", "Porntrex·人妖"),
+        ("teenxy|search/Viv Thomas", "TEENXY·VivThomas粉嫩模特"),
+        ("teenxy|search/MetArt X", "TEENXY·MetArtX粉嫩模特"),
+        ("teenxy|search/The Life Erotic", "TEENXY·LifeErotic粉嫩模特"),
+        ("teenxy|search/Rylsky Art", "TEENXY·Rylsky粉嫩模特"),
+        ("xv|chinese subtitles", "XVideos·中文字幕"),
+        ("xv|pink pussy masturbation model", "XVideos·粉嫩逼模特身材扣逼"),
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
