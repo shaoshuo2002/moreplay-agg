@@ -7,6 +7,7 @@ import re
 import sys
 from urllib.parse import quote
 
+
 sys.path.append("..")
 try:
     from base.spider import Spider as BaseSpider
@@ -136,12 +137,6 @@ class Spider(BaseSpider):
         return {"list": self._home_list()}
 
     def _home_list(self):
-        try:
-            vids = self._parse_ph(self._fetch_ph("https://www.pornhub.com/video?o=mv&page=1"))
-            if vids:
-                return vids
-        except Exception:
-            pass
         return self._parse_list(self._fetch_text(self.HOST + "/search/Nikia/"))
 
     def categoryContent(self, tid, pg, filter, extend):
