@@ -146,13 +146,11 @@ class Spider(BaseSpider):
         ("teenxy|search/FTV Girls", "TEENXY·FTVGirls粉嫩白皮肤"),
         ("teenxy|search/Twistys", "TEENXY·Twistys粉嫩模特"),
         ("xv|white skin pink pussy model", "XVideos·白皮肤粉嫩模特"),
-        ("teenxy|search/Lesbea", "TEENXY·Lesbea粉嫩模特"),
         ("teenxy|search/Dorcel", "TEENXY·Dorcel粉嫩模特"),
         ("xv|erika lust", "XVideos·ErikaLust粉嫩模特"),
         ("xv|slayed lesbian", "XVideos·Slayed粉嫩模特"),
         ("xv|girlfriends films", "XVideos·Girlfriends粉嫩模特"),
         ("xv|new sensations", "XVideos·NewSensations粉嫩模特"),
-        ("teenxy|search/Penthouse", "TEENXY·Penthouse粉嫩模特"),
         ("xv|elegant angel", "XVideos·ElegantAngel粉嫩模特"),
         ("teenxy|search/Scoreland", "TEENXY·Scoreland粉嫩模特"),
         ("xv|xl girls", "XVideos·XLGirls粉嫩模特"),
@@ -162,7 +160,6 @@ class Spider(BaseSpider):
         ("xv|bang bros", "XVideos·BangBros粉嫩模特"),
         ("teenxy|search/Tushy", "TEENXY·Tushy粉嫩模特"),
         ("teenxy|search/Blacked", "TEENXY·Blacked粉嫩模特"),
-        ("teenxy|search/Deeper", "TEENXY·Deeper粉嫩模特"),
         ("xv|jules jordan", "XVideos·JulesJordan粉嫩模特"),
         ("teenxy|search/Mofos", "TEENXY·Mofos粉嫩模特"),
         ("xv|fake taxi", "XVideos·FakeTaxi粉嫩模特"),
@@ -176,6 +173,9 @@ class Spider(BaseSpider):
         ("xv|digital playground", "XVideos·DigitalPlayground粉嫩"),
         ("xv|wicked pictures", "XVideos·Wicked粉嫩模特"),
         ("xv|mile high", "XVideos·MileHigh粉嫩模特"),
+        ("teenxy|search/Vixen", "TEENXY·Vixen粉嫩模特"),
+        ("teenxy|search/Blacked Raw", "TEENXY·BlackedRaw粉嫩"),
+        ("teenxy|search/Tushy Raw", "TEENXY·TushyRaw粉嫩"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
