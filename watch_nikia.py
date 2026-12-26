@@ -34,6 +34,7 @@ class Spider(BaseSpider):
         "Referer": "https://teenxy.com/",
     }
     CATS = [
+        ("xv|intersex", "XVideos·双性有鸡吧有逼"),
         ("teenxy|search/Nikia", "TEENXY·Nikia"),
         ("teenxy|asian-porn", "TEENXY·亚洲"),
         ("teenxy|russian-porno", "TEENXY·俄罗斯"),
@@ -102,7 +103,6 @@ class Spider(BaseSpider):
         ("xv|malaysian", "XVideos·马来西亚"),
         ("xv|taiwanese", "XVideos·台湾"),
         ("xv|hong kong", "XVideos·香港"),
-        ("xv|intersex", "XVideos·双性有鸡吧有逼"),
         ("xv|futanari", "XVideos·双性人"),
         ("xv|asian long legs", "XVideos·亚洲大长腿"),
         ("xv|asian model", "XVideos·亚洲模特"),
