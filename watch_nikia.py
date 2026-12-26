@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：全网高颜值优化版·超级极速版3 TEENXY+XVideos+XNXX+Porntrex+Pornhub
+# TVBox / 影视壳子 Python 源：全网高颜值优化版·超级极速版4 TEENXY+XVideos+XNXX+Porntrex+Pornhub
 # 优化版：搜索五站并行、失败自动重试、首页换Pornhub热门漂亮、搜索去重
 import html as html_lib
 import re
@@ -130,7 +130,7 @@ class Spider(BaseSpider):
         ("xv|gay", "男同"),
         ("xv|jk uniform", "JK制服"),
         ("xv|black stockings", "黑丝"),
-        ("xv|puffy pussy", "馒头逼"),
+        ("xv|puffy pink pussy", "馒头逼"),
         ("xv|pink pussy", "粉逼"),
         ("ph|mv", "热门漂亮"),
         ("ph|asian", "亚洲"),
@@ -138,7 +138,7 @@ class Spider(BaseSpider):
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
     def getName(self):
-        return "全网高颜值优化版·超级极速版3"
+        return "全网高颜值优化版·超级极速版4"
 
     def init(self, extend=""):
         pass
