@@ -35,6 +35,7 @@ class Spider(BaseSpider):
     }
     CATS = [
         ("xv|chinese subtitles", "XVideos·中文字幕"),
+        ("xv|pink pussy masturbation model", "XVideos·粉嫩逼模特身材扣逼"),
         ("teenxy|search/Nikia", "TEENXY·Nikia"),
         ("teenxy|asian-porn", "TEENXY·亚洲"),
         ("teenxy|russian-porno", "TEENXY·俄罗斯"),
