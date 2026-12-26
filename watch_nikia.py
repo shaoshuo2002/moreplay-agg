@@ -306,8 +306,8 @@ class Spider(BaseSpider):
             "vod_remarks": "",
             "vod_actor": "Nikia" if "nikia" in page.lower() else "",
             "vod_content": title,
-            "vod_play_from": "1080P",
-            "vod_play_url": "1080P$" + page + "|1080",
+            "vod_play_from": "720P",
+            "vod_play_url": "720P$" + page + "|720",
         }]}
 
     def searchContent(self, key, quick, pg="1"):
