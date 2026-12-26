@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：全网高颜值优化版·超级极速版6 TEENXY+XVideos+XNXX+Porntrex+Pornhub
+# TVBox / 影视壳子 Python 源：全网高颜值优化版·超级直连极速版 TEENXY+XVideos+XNXX+Porntrex+Pornhub
 # 优化版：搜索五站并行、失败自动重试、首页换Pornhub热门漂亮、搜索去重
 import html as html_lib
 import re
@@ -16,7 +16,7 @@ except Exception:
         def fetch(self, url, headers=None, **kw):
             import urllib.request
             req = urllib.request.Request(url, headers=headers or {})
-            with urllib.request.urlopen(req, timeout=4) as r:
+            with urllib.request.urlopen(req, timeout=3) as r:
                 class R(object):
                     pass
                 o = R()
@@ -141,7 +141,7 @@ class Spider(BaseSpider):
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
     def getName(self):
-        return "全网高颜值优化版·超级极速版6"
+        return "全网高颜值优化版·超级直连极速版"
 
     def init(self, extend=""):
         pass
@@ -172,7 +172,7 @@ class Spider(BaseSpider):
         try:
             import urllib.request
             req = urllib.request.Request(url, headers=self.HEADERS)
-            with urllib.request.urlopen(req, timeout=4) as r:
+            with urllib.request.urlopen(req, timeout=3) as r:
                 return r.read().decode("utf-8", "utf-8·ignore")
         except Exception:
             return ""
@@ -382,7 +382,7 @@ class Spider(BaseSpider):
             import requests
             for _ in range(2):
                 sess = requests.Session()
-                r = sess.get(page, headers=headers, timeout=4)
+                r = sess.get(page, headers=headers, timeout=3)
                 page_html = (r.text or "").replace("\\/", "\\/·/").replace("&amp;", "&amp;·&")
                 from urllib.parse import urljoin as _join
                 cands = [_join(self.HOST + "/", u) for u in re.findall(r'["\']([^"\']*get_file[^"\']*)["\']', page_html)
@@ -391,7 +391,7 @@ class Spider(BaseSpider):
                     return ""
                 h2 = dict(headers)
                 h2["Referer"] = page
-                mr = sess.get(cands[0], headers=h2, timeout=4)
+                mr = sess.get(cands[0], headers=h2, timeout=3)
                 master_url, master_text = mr.url, mr.text or ""
                 if "#EXTM3U" in master_text:
                     break
@@ -450,7 +450,7 @@ class Spider(BaseSpider):
         headers["Accept-Language"] = "en-US,en;q=0.9,zh-CN;q=0.8"
         try:
             import requests
-            r = requests.get(url, headers=headers, timeout=4)
+            r = requests.get(url, headers=headers, timeout=3)
             if r.text:
                 return r.text
         except Exception:
@@ -519,7 +519,7 @@ class Spider(BaseSpider):
         headers = dict(self.HEADERS)
         headers["Accept-Language"] = "en-US,en;q=0.9"
         sess = requests.Session()
-        r = sess.get(page, headers=headers, timeout=4)
+        r = sess.get(page, headers=headers, timeout=3)
         mp4 = [u for u in re.findall(r'https?://[^\s"\'<>]+\.mp4[^\s"\'<>]*', (r.text or "").replace("\\/", "\\/·/"))
                if "preview" not in u.lower() and "get_file" in u]
         if not mp4:
@@ -534,7 +534,7 @@ class Spider(BaseSpider):
         h2 = dict(headers)
         h2["Referer"] = page
         h2["Range"] = "bytes=0-1023"
-        rr = sess.get(pick, headers=h2, timeout=4, stream=True)
+        rr = sess.get(pick, headers=h2, timeout=3, stream=True)
         final = rr.url
         rr.close()
         return final if final.startswith("http") else pick
@@ -579,7 +579,7 @@ class Spider(BaseSpider):
         }
         try:
             import requests
-            r = requests.get(url, headers=headers, timeout=4)
+            r = requests.get(url, headers=headers, timeout=3)
             return r.text or ""
         except Exception:
             return ""
