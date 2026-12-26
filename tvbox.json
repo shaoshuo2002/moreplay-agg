@@ -5,7 +5,7 @@
       "key": "quanwang",
       "name": "全网优化版",
       "type": 3,
-      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/main/watch_nikia.py",
+      "api": "https://cdn.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@f291006f4c3cce3d01520d4369914d8c0c3d4629/watch_nikia.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
