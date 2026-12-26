@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：全网影视最终版1080 TEENXY+XVideos+XNXX+Porntrex+Pornhub
+# TVBox / 影视壳子 Python 源：全网影视最终版1080画质版 TEENXY+XVideos+XNXX+Porntrex+Pornhub
 # 优化版：搜索五站并行、失败自动重试、首页换Pornhub热门漂亮、搜索去重
 import html as html_lib
 import re
@@ -20,7 +20,7 @@ except Exception:
                 class R(object):
                     pass
                 o = R()
-                o.text = r.read().decode("utf-8", "utf-8·ignore")
+                o.text = r.read().decode("utf-8", "ignore")
                 o.content = o.text.encode()
                 return o
         def log(self, *a):
@@ -141,7 +141,7 @@ class Spider(BaseSpider):
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
     def getName(self):
-        return "全网影视最终版1080"
+        return "全网影视最终版1080画质版"
 
     def init(self, extend=""):
         pass
@@ -173,7 +173,7 @@ class Spider(BaseSpider):
             import urllib.request
             req = urllib.request.Request(url, headers=self.HEADERS)
             with urllib.request.urlopen(req, timeout=3) as r:
-                return r.read().decode("utf-8", "utf-8·ignore")
+                return r.read().decode("utf-8", "ignore")
         except Exception:
             return ""
 
@@ -192,7 +192,7 @@ class Spider(BaseSpider):
             alt_m = re.search(r'alt="([^"]+)"', block)
             title = self._clean(title_m.group(1) if title_m else (alt_m.group(1) if alt_m else ""))
             if not title:
-                title = path.strip("/").split("/")[-1].replace("-", "-· ")
+                title = path.strip("/").split("/")[-1].replace("-", " ")
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
             pic_m = re.search(r'data-src="([^"]+)"', block)
@@ -293,7 +293,7 @@ class Spider(BaseSpider):
 
     def detailContent(self, ids):
         page = ids[0] if ids else self.HOST + "/search/Nikia/"
-        title = page.rstrip("/").split("/")[-1].replace("-", "-· ").strip() or "视频"
+        title = page.rstrip("/").split("/")[-1].replace("-", " ").strip() or "视频"
         page_html = self._fetch_text(page)
         t = re.search(r'property="og:title" content="([^"]+)"', page_html or "")
         if t and not any(w in t.group(1).lower() for w in self.BLOCK_WORDS):
@@ -306,8 +306,8 @@ class Spider(BaseSpider):
             "vod_remarks": "",
             "vod_actor": "Nikia" if "nikia" in page.lower() else "",
             "vod_content": title,
-            "vod_play_from": ("XVideos" if "xvideos.com" in page else "XNXX" if "xnxx.com" in page else "Porntrex" if "porntrex.com" in page else "Pornhub" if "pornhub.com" in page else "TEENXY"),
-            "vod_play_url": "正片$" + page,
+            "vod_play_from": "480P$$$720P$$$1080P",
+            "vod_play_url": "480P$" + page + "|480$$$720P$" + page + "|720$$$1080P$" + page + "|1080",
         }]}
 
     def searchContent(self, key, quick, pg="1"):
@@ -356,7 +356,7 @@ class Spider(BaseSpider):
     def _direct_url(self, page_url):
         if self.isVideoFormat(page_url):
             return page_url
-        page_html = self._fetch_text(page_url).replace("\\/", "\\/·/").replace("&amp;", "&amp;·&")
+        page_html = self._fetch_text(page_url).replace("\\/", "/").replace("&amp;", "&")
         found = []
         for pat in [
             r'''(?:file|src|url|video_url|source)\s*[:=]\s*["']([^"']+\.(?:mp4|m3u8)[^"']*)["']''',
@@ -370,7 +370,7 @@ class Spider(BaseSpider):
         found.sort(key=lambda u: (0 if ".m3u8" in u.lower() else 1, -len(u)))
         return found[0]
 
-    def _resolve_m3u8(self, page):
+    def _resolve_m3u8(self, page, quality="1080"):
         # TEENXY 的 get_file 地址会跳转到 CDN，返回 HLS 主列表；
         # 必须用同一个会话先开页面再取列表，解析出真正的 .m3u8，壳子才能播。
         from urllib.parse import urljoin
@@ -383,7 +383,7 @@ class Spider(BaseSpider):
             for _ in range(2):
                 sess = requests.Session()
                 r = sess.get(page, headers=headers, timeout=3)
-                page_html = (r.text or "").replace("\\/", "\\/·/").replace("&amp;", "&amp;·&")
+                page_html = (r.text or "").replace("\\/", "/").replace("&amp;", "&")
                 from urllib.parse import urljoin as _join
                 cands = [_join(self.HOST + "/", u) for u in re.findall(r'["\']([^"\']*get_file[^"\']*)["\']', page_html)
                          if "preview" not in u.lower()]
@@ -406,35 +406,38 @@ class Spider(BaseSpider):
             return master_url
         pick = variants[-1]
         for v in variants:
-            if "1080" in v:
+            if quality in v:
                 pick = v
         return urljoin(master_url, pick)
 
     def playerContent(self, flag, id, vipFlags):
         page = id or self.HOST
+        quality = "1080"
+        if "|" in page:
+            page, quality = page.rsplit("|", 1)
         headers = dict(self.HEADERS)
         headers["Referer"] = page if page.startswith("http") else self.HOST + "/"
         # 其他站先走各自的直链
         try:
             if "xvideos.com" in page or "xnxx.com" in page:
-                html = self._fetch_url(page, page).replace("\\/", "\\/·/")
+                html = self._fetch_url(page, page).replace("\\/", "/")
                 m = re.findall(r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*', html)
                 if m:
                     return {"parse": 0, "jx": 0, "playUrl": "", "url": m[0], "header": headers}
             if "pornhub.com" in page:
-                html = self._fetch_ph(page).replace("\\/", "\\/·/").replace("&amp;", "&amp;·&")
+                html = self._fetch_ph(page).replace("\\/", "/").replace("&amp;", "&")
                 urls = sorted(set(re.findall(r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*', html)))
-                pick = [u for u in urls if "1080P" in u] or [u for u in urls if "720P" in u] or urls[:1]
+                pick = [u for u in urls if quality + "P" in u] or [u for u in urls if "720P" in u] or urls[:1]
                 if pick:
                     return {"parse": 0, "jx": 0, "playUrl": "", "url": pick[0], "header": headers}
             if "porntrex.com" in page:
-                u = self._porntrex_direct(page)
+                u = self._porntrex_direct(page, quality)
                 if u:
                     return {"parse": 0, "jx": 0, "playUrl": "", "url": u, "header": headers}
         except Exception:
             pass
         try:
-            m3u8 = self._resolve_m3u8(page)
+            m3u8 = self._resolve_m3u8(page, quality)
         except Exception:
             m3u8 = ""
         if m3u8 and m3u8.startswith("http"):
@@ -471,7 +474,7 @@ class Spider(BaseSpider):
             title_m = re.search(r'class="title">\s*<a[^>]*title="([^"]+)"', block, re.S)
             if not title_m:
                 title_m = re.search(r'title="([^"]+)"', block)
-            title = self._clean(title_m.group(1)) if title_m else path.split("/")[-1].replace("_", "_· ")
+            title = self._clean(title_m.group(1)) if title_m else path.split("/")[-1].replace("_", " ")
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
             pic_m = re.search(r'data-src="(https?://[^"]+)"', block)
@@ -495,7 +498,7 @@ class Spider(BaseSpider):
                 continue
             url = m.group(1)
             alt_m = re.search(r'alt="([^"]+)"', block)
-            title = self._clean(alt_m.group(1)) if alt_m else url.rstrip("/").split("/")[-1].replace("-", "-· ")
+            title = self._clean(alt_m.group(1)) if alt_m else url.rstrip("/").split("/")[-1].replace("-", " ")
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
             pic_m = re.search(r'data-src="((?://|https?://)[^"]+\.(?:jpg|webp)[^"]*)"', block)
@@ -514,20 +517,20 @@ class Spider(BaseSpider):
                 break
         return items
 
-    def _porntrex_direct(self, page):
+    def _porntrex_direct(self, page, quality="1080"):
         import requests
         headers = dict(self.HEADERS)
         headers["Accept-Language"] = "en-US,en;q=0.9"
         sess = requests.Session()
         r = sess.get(page, headers=headers, timeout=3)
-        mp4 = [u for u in re.findall(r'https?://[^\s"\'<>]+\.mp4[^\s"\'<>]*', (r.text or "").replace("\\/", "\\/·/"))
+        mp4 = [u for u in re.findall(r'https?://[^\s"\'<>]+\.mp4[^\s"\'<>]*', (r.text or "").replace("\\/", "/"))
                if "preview" not in u.lower() and "get_file" in u]
         if not mp4:
             return ""
         # 优先 720p（1080 太吃流量），没有就最高的
         pick = None
         for u in mp4:
-            if "_1080p" in u:
+            if "_" + quality + "p" in u:
                 pick = u
         if not pick:
             pick = mp4[-1]
@@ -558,11 +561,11 @@ class Spider(BaseSpider):
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
             pic_m = re.search(r'<img[^>]+src="(https?://[^"]+)"', block)
-            pic = pic_m.group(1).replace("&amp;", "&amp;·&") if pic_m else ""
+            pic = pic_m.group(1).replace("&amp;", "&") if pic_m else ""
             dur_m = re.search(r'class="duration">\s*([^<]+)<', block)
             seen.add(path)
             items.append({
-                "vod_id": "https://www.pornhub.com" + path.replace("&amp;", "&amp;·&"),
+                "vod_id": "https://www.pornhub.com" + path.replace("&amp;", "&"),
                 "vod_name": title,
                 "vod_pic": pic,
                 "vod_remarks": ("Pornhub " + (self._clean(dur_m.group(1)) if dur_m else "")).strip(),
