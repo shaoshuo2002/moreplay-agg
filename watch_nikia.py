@@ -34,6 +34,7 @@ class Spider(BaseSpider):
         "Referer": "https://teenxy.com/",
     }
     CATS = [
+        ("xv|chinese subtitles", "XVideos·中文字幕"),
         ("xv|intersex", "XVideos·双性有鸡吧有逼"),
         ("teenxy|search/Nikia", "TEENXY·Nikia"),
         ("teenxy|asian-porn", "TEENXY·亚洲"),
