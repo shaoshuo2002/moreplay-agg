@@ -208,6 +208,11 @@ class Spider(BaseSpider):
         ("teenxy|search/brunette", "TEENXY·黑发"),
         ("teenxy|search/lesbian", "TEENXY·女女"),
         ("teenxy|search/masturbation", "TEENXY·自慰"),
+        ("xv|asian", "XVideos·亚洲"),
+        ("xv|european", "XVideos·欧美"),
+        ("xnxx|asian", "XNXX·亚洲"),
+        ("porntrex|categories/asian", "Porntrex·亚洲"),
+        ("ph|asian", "Pornhub·亚洲"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
