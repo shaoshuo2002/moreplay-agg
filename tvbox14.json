@@ -1,0 +1,14 @@
+{
+  "spider": "",
+  "sites": [
+    {
+      "key": "quanwang",
+      "name": "全网优化版·极速直连12",
+      "type": 3,
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/19b9cac4b28085fc8c19c8183333cc16076da4d0/watch_nikia.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    }
+  ]
+}
