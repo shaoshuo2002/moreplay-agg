@@ -196,6 +196,8 @@ class Spider(BaseSpider):
         ("xv|spankbang pink", "SpankBang"),
         ("xv|european model", "XVideos·欧美"),
         ("xv|american model", "XVideos·美国"),
+        ("xv|lesbian two girls", "XVideos·双女"),
+        ("teenxy|lesbians", "TEENXY·双女"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
