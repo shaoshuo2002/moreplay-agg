@@ -189,6 +189,16 @@ class Spider(BaseSpider):
         ("xv|stripchat russian", "XVideos·Stripchat俄罗斯粉嫩"),
         ("xv|stripchat ukrainian", "XVideos·Stripchat乌克兰粉嫩"),
         ("xv|stripchat american", "XVideos·Stripchat美国粉嫩"),
+        ("xv|stripchat thai", "XVideos·Stripchat泰国粉嫩"),
+        ("xv|stripchat vietnamese", "XVideos·Stripchat越南粉嫩"),
+        ("xv|stripchat taiwanese", "XVideos·Stripchat台湾粉嫩"),
+        ("xv|stripchat filipina", "XVideos·Stripchat菲律宾粉嫩"),
+        ("xv|stripchat french", "XVideos·Stripchat法国粉嫩"),
+        ("xv|stripchat german", "XVideos·Stripchat德国粉嫩"),
+        ("xv|stripchat italian", "XVideos·Stripchat意大利粉嫩"),
+        ("xv|stripchat spanish", "XVideos·Stripchat西班牙粉嫩"),
+        ("xv|stripchat brazilian", "XVideos·Stripchat巴西粉嫩"),
+        ("xv|stripchat colombian", "XVideos·Stripchat哥伦比亚粉嫩"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
