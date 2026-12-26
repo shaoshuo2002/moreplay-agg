@@ -172,6 +172,10 @@ class Spider(BaseSpider):
         ("xv|european pink pussy", "XVideos·欧洲粉逼"),
         ("teenxy|search/pink pussy", "TEENXY·粉逼高清"),
         ("xv|shaved pink pussy", "XVideos·白虎粉逼"),
+        ("teenxy|search/Evil Angel", "TEENXY·EvilAngel粉嫩模特"),
+        ("teenxy|search/Digital Playground", "TEENXY·DigitalPlayground粉嫩"),
+        ("teenxy|search/Wicked Pictures", "TEENXY·Wicked粉嫩模特"),
+        ("teenxy|search/Mile High", "TEENXY·MileHigh粉嫩模特"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
