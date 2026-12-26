@@ -202,6 +202,12 @@ class Spider(BaseSpider):
         ("xv|redtube", "RedTube"),
         ("xv|tube8", "Tube8"),
         ("xv|xhamster", "xHamster"),
+        ("teenxy|search/asian", "TEENXY·亚洲"),
+        ("teenxy|search/russian", "TEENXY·俄罗斯"),
+        ("teenxy|search/blonde", "TEENXY·金发"),
+        ("teenxy|search/brunette", "TEENXY·黑发"),
+        ("teenxy|search/lesbian", "TEENXY·女女"),
+        ("teenxy|search/masturbation", "TEENXY·自慰"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
