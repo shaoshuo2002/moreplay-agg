@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：全网优化版·极速直连22 TEENXY+XVideos+XNXX+Porntrex+Pornhub
+# TVBox / 影视壳子 Python 源：全网优化版·极速直连23 TEENXY+XVideos+XNXX+Porntrex+Pornhub
 # 优化版：搜索五站并行、失败自动重试、首页换Pornhub热门漂亮、搜索去重
 import html as html_lib
 import re
@@ -42,7 +42,6 @@ class Spider(BaseSpider):
         ("teenxy|beautiful", "TEENXY·颜值高"),
         ("teenxy|search/blonde%20beautiful", "TEENXY·金发美女"),
         ("teenxy|search/brunette%20beautiful", "TEENXY·黑发美女"),
-        ("xv|beautiful", "XVideos·颜值高"),
         ("teenxy|search/WOWGIRLS", "TEENXY·WOWGIRLS高画质"),
         ("teenxy|search/MetArt", "TEENXY·MetArt高画质"),
         ("teenxy|search/SexArt", "TEENXY·SexArt高画质"),
@@ -50,17 +49,17 @@ class Spider(BaseSpider):
         ("teenxy|search/Femjoy", "TEENXY·Femjoy粉逼高清"),
         ("teenxy|search/Playboy", "TEENXY·Playboy高清"),
         ("teenxy|search/Vixen", "TEENXY·Vixen高清"),
-        ("xv|shemale", "XVideos·人妖"),
-        ("xv|transgender", "XVideos·变性"),
-        ("porntrex|categories/shemale", "Porntrex·人妖"),
-        ("xv|ftm", "XVideos·男生带逼"),
-        ("xv|trans man", "XVideos·变性男生"),
         ("teenxy|search/X-Art", "TEENXY·X-Art颜值高粉逼"),
         ("teenxy|search/Joymii", "TEENXY·Joymii颜值高粉逼"),
         ("teenxy|search/Eternal Desire", "TEENXY·Eternal颜值高粉逼"),
         ("teenxy|search/21Naturals", "TEENXY·21Naturals粉逼"),
         ("teenxy|search/Bellesa", "TEENXY·Bellesa颜值高"),
         ("teenxy|search/masturbation", "TEENXY·自慰"),
+        ("xv|beautiful", "XVideos·颜值高"),
+        ("xv|shemale", "XVideos·人妖"),
+        ("xv|transgender", "XVideos·变性"),
+        ("xv|ftm", "XVideos·男生带逼"),
+        ("xv|trans man", "XVideos·变性男生"),
         ("xv|masturbation", "XVideos·自慰"),
         ("xv|korean", "XVideos·韩国"),
         ("xv|japanese", "XVideos·日本"),
@@ -107,22 +106,23 @@ class Spider(BaseSpider):
         ("xv|futanari", "XVideos·双性人"),
         ("xv|asian long legs", "XVideos·亚洲大长腿"),
         ("xv|asian model", "XVideos·亚洲模特"),
-        ("ph|mv", "Pornhub·热门漂亮"),
-        ("ph|asian", "Pornhub·亚洲"),
-        ("porntrex|categories/beautiful", "Porntrex·颜值高"),
         ("xv|home", "XVideos·最新"),
         ("xv|asian", "XVideos·亚洲"),
         ("xv|russian", "XVideos·俄罗斯"),
         ("xnxx|home", "XNXX·热门"),
         ("xnxx|asian", "XNXX·亚洲"),
+        ("porntrex|categories/shemale", "Porntrex·人妖"),
+        ("porntrex|categories/beautiful", "Porntrex·颜值高"),
         ("porntrex|latest-updates", "Porntrex·最新"),
         ("porntrex|categories/asian", "Porntrex·亚洲"),
         ("porntrex|search/Nikia", "Porntrex·Nikia"),
+        ("ph|mv", "Pornhub·热门漂亮"),
+        ("ph|asian", "Pornhub·亚洲"),
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
     def getName(self):
-        return "全网优化版·极速直连22"
+        return "全网优化版·极速直连23"
 
     def init(self, extend=""):
         pass
