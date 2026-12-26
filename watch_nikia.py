@@ -190,6 +190,8 @@ class Spider(BaseSpider):
         ("xv|pink pussy hd model", "XVideos·粉逼身材好画质高"),
         ("xv|puffy pink pussy hd", "XVideos·馒头粉逼画质高"),
         ("teenxy|search/WOWGIRLS pink", "TEENXY·WOWGIRLS粉嫩高清"),
+        ("xv|eporner pink", "Eporner粉嫩"),
+        ("xv|spankbang pink", "SpankBang粉嫩"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
