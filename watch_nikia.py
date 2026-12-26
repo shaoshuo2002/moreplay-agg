@@ -198,6 +198,10 @@ class Spider(BaseSpider):
         ("xv|american model", "XVideos·美国"),
         ("xv|lesbian two girls", "XVideos·女女"),
         ("teenxy|lesbians", "TEENXY·女女"),
+        ("xv|youporn", "YouPorn"),
+        ("xv|redtube", "RedTube"),
+        ("xv|tube8", "Tube8"),
+        ("xv|xhamster", "xHamster"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
