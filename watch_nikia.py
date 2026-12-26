@@ -183,6 +183,12 @@ class Spider(BaseSpider):
         ("xv|mutual masturbation", "XVideos·互相自慰"),
         ("xv|chaturbate", "XVideos·Chaturbate直播回放"),
         ("xv|stripchat pink pussy", "XVideos·Stripchat粉嫩直播回放"),
+        ("xv|stripchat korean", "XVideos·Stripchat韩国粉嫩"),
+        ("xv|stripchat japanese", "XVideos·Stripchat日本粉嫩"),
+        ("xv|stripchat chinese", "XVideos·Stripchat中国粉嫩"),
+        ("xv|stripchat russian", "XVideos·Stripchat俄罗斯粉嫩"),
+        ("xv|stripchat ukrainian", "XVideos·Stripchat乌克兰粉嫩"),
+        ("xv|stripchat american", "XVideos·Stripchat美国粉嫩"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
