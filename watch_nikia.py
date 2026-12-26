@@ -223,6 +223,7 @@ class Spider(BaseSpider):
         ("xv|stripchat argentinian", "XVideos·Stripchat阿根廷粉嫩"),
         ("xv|stripchat chilean", "XVideos·Stripchat智利粉嫩"),
         ("xv|stripchat peruvian", "XVideos·Stripchat秘鲁粉嫩"),
+        ("xv|camgirl pink pussy", "XVideos·主播粉嫩"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
