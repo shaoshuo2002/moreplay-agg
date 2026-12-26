@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：全网优化版·极速直连18 TEENXY+XVideos+XNXX+Porntrex+Pornhub
+# TVBox / 影视壳子 Python 源：全网优化版·极速直连19 TEENXY+XVideos+XNXX+Porntrex+Pornhub
 # 优化版：搜索五站并行、失败自动重试、首页换Pornhub热门漂亮、搜索去重
 import html as html_lib
 import re
@@ -79,6 +79,30 @@ class Spider(BaseSpider):
         ("xv|latina", "XVideos·拉丁"),
         ("xv|arab", "XVideos·阿拉伯"),
         ("xv|turkish", "XVideos·土耳其"),
+        ("xv|canadian", "XVideos·加拿大"),
+        ("xv|australian", "XVideos·澳大利亚"),
+        ("xv|polish", "XVideos·波兰"),
+        ("xv|czech", "XVideos·捷克"),
+        ("xv|hungarian", "XVideos·匈牙利"),
+        ("xv|romanian", "XVideos·罗马尼亚"),
+        ("xv|bulgarian", "XVideos·保加利亚"),
+        ("xv|greek", "XVideos·希腊"),
+        ("xv|portuguese", "XVideos·葡萄牙"),
+        ("xv|dutch", "XVideos·荷兰"),
+        ("xv|swedish", "XVideos·瑞典"),
+        ("xv|norwegian", "XVideos·挪威"),
+        ("xv|danish", "XVideos·丹麦"),
+        ("xv|finnish", "XVideos·芬兰"),
+        ("xv|mexican", "XVideos·墨西哥"),
+        ("xv|colombian", "XVideos·哥伦比亚"),
+        ("xv|argentinian", "XVideos·阿根廷"),
+        ("xv|chilean", "XVideos·智利"),
+        ("xv|peruvian", "XVideos·秘鲁"),
+        ("xv|filipina", "XVideos·菲律宾"),
+        ("xv|indonesian", "XVideos·印尼"),
+        ("xv|malaysian", "XVideos·马来西亚"),
+        ("xv|taiwanese", "XVideos·台湾"),
+        ("xv|hong kong", "XVideos·香港"),
         ("ph|mv", "Pornhub·热门漂亮"),
         ("ph|asian", "Pornhub·亚洲"),
         ("porntrex|categories/beautiful", "Porntrex·颜值高"),
@@ -94,7 +118,7 @@ class Spider(BaseSpider):
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
     def getName(self):
-        return "全网优化版·极速直连18"
+        return "全网优化版·极速直连19"
 
     def init(self, extend=""):
         pass
