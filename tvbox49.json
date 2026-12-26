@@ -1,0 +1,14 @@
+{
+  "spider": "",
+  "sites": [
+    {
+      "key": "quanwang",
+      "name": "全网影视最终版1080固定版",
+      "type": 3,
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/37a0d8315d98c53a57cb7f7861dcdeb80ae135da/watch_nikia.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    }
+  ]
+}
