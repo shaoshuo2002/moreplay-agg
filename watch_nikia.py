@@ -181,6 +181,8 @@ class Spider(BaseSpider):
         ("teenxy|search/Naked News", "TEENXY·裸体新闻颜值高"),
         ("xv|strip game show", "XVideos·脱衣综艺颜值高"),
         ("xv|mutual masturbation", "XVideos·互相自慰"),
+        ("xv|chaturbate", "XVideos·Chaturbate直播回放"),
+        ("xv|stripchat", "XVideos·Stripchat直播回放"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
