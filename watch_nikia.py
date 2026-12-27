@@ -196,6 +196,10 @@ class Spider(BaseSpider):
         ("porntrex|categories/shemale", "Porntrex·人妖"),
         ("ph|mv", "Pornhub·热门漂亮"),
         ("ph|asian", "Pornhub·亚洲"),
+        ("xv|hqporner", "HQPorner"),
+        ("xv|txxx", "TXXX"),
+        ("xv|pornone", "PornOne"),
+        ("xv|beeg", "Beeg"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
