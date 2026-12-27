@@ -292,6 +292,58 @@ class Spider(BaseSpider):
         ("upornia|asian", "Upornia·亚洲"),
         ("hdzog|new", "HDZog·全部最新"),
         ("hdzog|asian", "HDZog·亚洲"),
+        ("youporn|japanese", "YouPorn·日本"),
+        ("youporn|korean", "YouPorn·韩国"),
+        ("youporn|russian", "YouPorn·俄罗斯"),
+        ("youporn|lesbian", "YouPorn·女同"),
+        ("redtube|japanese", "RedTube·日本"),
+        ("redtube|korean", "RedTube·韩国"),
+        ("redtube|russian", "RedTube·俄罗斯"),
+        ("redtube|lesbian", "RedTube·女同"),
+        ("tube8|japanese", "Tube8·日本"),
+        ("tube8|korean", "Tube8·韩国"),
+        ("tube8|russian", "Tube8·俄罗斯"),
+        ("tube8|lesbian", "Tube8·女同"),
+        ("eporner|japanese", "Eporner·日本"),
+        ("eporner|korean", "Eporner·韩国"),
+        ("eporner|russian", "Eporner·俄罗斯"),
+        ("eporner|lesbian", "Eporner·女同"),
+        ("pornone|japanese", "PornOne·日本"),
+        ("pornone|korean", "PornOne·韩国"),
+        ("pornone|russian", "PornOne·俄罗斯"),
+        ("pornone|lesbian", "PornOne·女同"),
+        ("xhamster|japanese", "xHamster·日本"),
+        ("xhamster|korean", "xHamster·韩国"),
+        ("xhamster|russian", "xHamster·俄罗斯"),
+        ("xhamster|lesbian", "xHamster·女同"),
+        ("txxx|japanese", "TXXX·日本"),
+        ("txxx|korean", "TXXX·韩国"),
+        ("txxx|russian", "TXXX·俄罗斯"),
+        ("txxx|lesbian", "TXXX·女同"),
+        ("pornzog|japanese", "PornZog·日本"),
+        ("pornzog|korean", "PornZog·韩国"),
+        ("pornzog|russian", "PornZog·俄罗斯"),
+        ("pornzog|lesbian", "PornZog·女同"),
+        ("rule34|japanese", "Rule34Video·日本"),
+        ("rule34|korean", "Rule34Video·韩国"),
+        ("rule34|russian", "Rule34Video·俄罗斯"),
+        ("rule34|lesbian", "Rule34Video·女同"),
+        ("netflav|japanese", "Netflav·日本"),
+        ("netflav|korean", "Netflav·韩国"),
+        ("netflav|russian", "Netflav·俄罗斯"),
+        ("netflav|lesbian", "Netflav·女同"),
+        ("hclips|japanese", "HClips·日本"),
+        ("hclips|korean", "HClips·韩国"),
+        ("hclips|russian", "HClips·俄罗斯"),
+        ("hclips|lesbian", "HClips·女同"),
+        ("upornia|japanese", "Upornia·日本"),
+        ("upornia|korean", "Upornia·韩国"),
+        ("upornia|russian", "Upornia·俄罗斯"),
+        ("upornia|lesbian", "Upornia·女同"),
+        ("hdzog|japanese", "HDZog·日本"),
+        ("hdzog|korean", "HDZog·韩国"),
+        ("hdzog|russian", "HDZog·俄罗斯"),
+        ("hdzog|lesbian", "HDZog·女同"),
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
@@ -434,13 +486,18 @@ class Spider(BaseSpider):
                 _hosts = {"txxx": ("txxx.com", "TXXX"), "hclips": ("hclips.com", "HClips"),
                           "upornia": ("upornia.com", "Upornia"), "hdzog": ("hdzog.com", "HDZog")}
                 _h, _l = _hosts[site]
-                vids = self._txxx_list(page, asian=(path == "asian"), host=_h, label=_l)
+                if path == "new":
+                    vids = self._txxx_list(page, host=_h, label=_l)
+                elif path == "asian":
+                    vids = self._txxx_list(page, asian=True, host=_h, label=_l)
+                else:
+                    vids = self._txxx_list(page, key=path, host=_h, label=_l)
                 pagecount = 999
             elif site in self.TUBE:
-                if path == "asian":
-                    vids = self._tube_list(site, page, key="asian")
-                else:
+                if path == "new":
                     vids = self._tube_list(site, page)
+                else:
+                    vids = self._tube_list(site, page, key=path)
                 pagecount = 999
             else:
                 path = (path or "search/Nikia").strip("/")
