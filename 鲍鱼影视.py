@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv4.0（tvbox141）
+# TVBox / 影视壳子 Python 源：鲍鱼tv4.0（tvbox142）
+# tv142: 老板真机海报模糊-141降的海报全调回高清档:Elite400->600/EmpFlix480->560;滑动靠每页8/首页10/搜索10/后台节食/翻页池缓存保留不卡。分类688/排序/左边小窗不动。
 # tv141: 真机滑动仍卡深查-每页10->8/首页12->10/搜索12->10减小海报解码突发;Elite海报600->400(实测48->25KB)/EmpFlix560->480(24->17KB);后台节食:预解析6秒后只第1条/下页预取最多1路4秒后/首页预取25秒后3类,滚动时不抢CPU带宽;分类池缓存翻页不重扫。分类688/排序/左边小窗不动。
 # tv140: 新增Eva Elfie分类5个(TEENXY/YouPorn/RedTube/PornZog模特页+Eporner搜索,实测出片);滑动/播放卡顿再优化-首页预取28类->6类不抢滚动带宽;分类下页预取提前;缓存淘汰去排序;列表前2条1.5秒预解析起播;竞速复用连接。分类/排序/画质海报不动。
 # tv139: 改名鲍鱼tv4.0;搜索25站轻量单抓+8秒等齐+轮询混排+中文词映射(爱交麻豆走传媒分类);Rule34换节点探速重试;KVS封面加Referer;EliteBabes Lissa图集换MetArt视频;EmpFlix最高画质线如实。
@@ -960,7 +961,7 @@ class Spider(BaseSpider):
         if "externulls.com" in u:  # Beeg海报480x270实测16KB，400档放大一档不糊
             return re.sub(r"size=\d+x\d+", "size=480x270", u)
         if "empflix" in u:
-            return re.sub(r"q\d+w\d+r", "q75w480r", u)  # tv141:EmpFlix480宽实测17KB(560档24KB),滑动解码轻不糊
+            return re.sub(r"q\d+w\d+r", "q80w560r", u)  # tv142:EmpFlix调回560宽高清档
         if "eporner.com" in u and re.search(r"_\d+\.(jpg|webp)$", u):
             return re.sub(r"_\d+\.(jpg|webp)$", "_240.jpg", u)  # 427x240 jpg实测200；_240.webp多站404黑屏已修
         if "thumb.live.mmcdn.com/ri/" in u:
@@ -970,7 +971,7 @@ class Spider(BaseSpider):
         if "teenxy.com" in u and u.endswith("_1.webp"):
             return u[:-5] + ".jpg"  # TEENXY 300x170源图上限，jpg版10KB比webp5KB锐利不糊(老板截图反馈)
         if "elitebabes.com" in u and "_masonry_" in u:
-            return re.sub(r"_masonry_\d+", "_masonry_400", u)  # tv141:Elite400档实测25KB(600档48KB滑动卡因),够卡片不糊
+            return re.sub(r"_masonry_\d+", "_masonry_600", u)  # tv142:Elite调回600x338高清档
         # KVS详情og大图preview.jpg->各站列表尺寸(旧320x180多站404已修)
         m = re.match(r"(https?://([^/]+)/contents/videos_screenshots/\d+/\d+)/preview\.jpg", u)
         if m:
