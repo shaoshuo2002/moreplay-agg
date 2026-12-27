@@ -1,4 +1,4 @@
-# 鲍鱼tv4.0 tvbox145
+# 鲍鱼tv4.0 tvbox146
 import base64
 import hashlib
 import html as html_lib
@@ -1323,12 +1323,12 @@ class Spider(BaseSpider):
             r = self._category_once(tid, upstream)
         finally:
             Spider._inflight.pop(key, None); _ev.set()
-        if not r.get("list") and not live and time.time() - t0 < 2.5:
+        if not r.get("list") and not live and upstream <= 2:
             r = self._category_once(tid, upstream)
         if r.get("list"):
             self._cache_put(key, r)
         else:
-            Spider._cache[key] = (now - ttl + 45, r)
+            Spider._cache.pop(key, None)
         return r
     def categoryContent(self, tid, pg, filter, extend):
         if (tid or "").startswith("group|"):
@@ -1369,7 +1369,7 @@ class Spider(BaseSpider):
         if _pc is None:
             _pc = Spider._pool_cache = {}
         _st = None if _live else _pc.get(tid)
-        if _st and time.time() - _st[0] < 600:
+        if _st and _st[1] and time.time() - _st[0] < 600:
             pool, seen, upstream, exhausted = _st[1], _st[2], _st[3], _st[4]
         else:
             pool, seen, upstream, exhausted = [], set(), 1, False
@@ -1395,7 +1395,7 @@ class Spider(BaseSpider):
                 break
             if len(pool) > start + PAGE:
                 break
-        if not _live:
+        if not _live and pool:
             if len(_pc) > 60:
                 for _k in list(_pc)[:20]:
                     _pc.pop(_k, None)
@@ -1844,14 +1844,26 @@ class Spider(BaseSpider):
                 path = (path or "search/Nikia").strip("/")
                 url = "%s/%s/" % (self.HOST, path) if page <= 1 else\
                     "%s/%s/%d/" % (self.HOST, path, page)
-                text, final, status = self._fetch_full(url, self.HOST + "/")
-                if status == 404 or final.rstrip("/").endswith("/404")\
-                        or "404 Not Found" in text or "Best teens of the week" in text:
-                    vids = []
-                elif page > 1 and not final.rstrip("/").endswith("/%s/%d" % (path, page)):
-                    vids = []
-                else:
+                vids = []
+                for _try in range(2):
+                    text, final, status = self._fetch_full(
+                        url, self.HOST + "/", timeout=6, new_session=_try > 0)
+                    if status == 404 or final.rstrip("/").endswith("/404")\
+                            or "404 Not Found" in text or "Best teens of the week" in text:
+                        break
+                    if page > 1 and not final.rstrip("/").endswith("/%s/%d" % (path, page)):
+                        break
                     vids = self._parse_teenxy(text)
+                    if vids:
+                        break
+                if not vids and page <= 1 and not path.startswith("search/"):
+                    _kw = re.sub(r"-(porno|porn)$", "", path)
+                    if _kw and "/" not in _kw:
+                        text, final, status = self._fetch_full(
+                            "%s/search/%s/" % (self.HOST, quote(_kw)),
+                            self.HOST + "/", timeout=6, new_session=True)
+                        if status != 404 and "404 Not Found" not in text:
+                            vids = self._parse_teenxy(text)
         except Exception:
             vids = []
         seen, seen_pic, uniq = set(), set(), []
