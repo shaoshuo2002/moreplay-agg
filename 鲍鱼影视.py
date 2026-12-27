@@ -1,7 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼影视tv（tvbox126超级优化版）
-# 海报清晰调回放大一档、直播列表不缓存防6秒卡死、默认流畅档、14秒短片剔除、画质不动1080/720对版。
+# TVBox / 影视壳子 Python 源：鲍鱼影视tv127
+# 海报加载提速：MG系海报加@Referer破403黑屏、小而清尺寸、海报优先排序；画质不动1080/720对版。
 # 真站直抓：分类名=站名·类型，搜索类标搜索，直播类标直播；播放取完整正片直链，画质线路按实测档命名。
 import base64
 import hashlib
@@ -706,7 +706,7 @@ class Spider(BaseSpider):
 
     # ---------- 基础 ----------
     def getName(self):
-        return "鲍鱼影视tv"
+        return "鲍鱼影视tv127"
 
     def init(self, extend=""):
         pass
@@ -763,14 +763,22 @@ class Spider(BaseSpider):
             u = "https:" + u
         if "pornone.com" in u:
             return re.sub(r"/b(\d+\.jpg)(\?|$)", r"/d\1\2", u)
-        if "externulls.com" in u:  # Beeg海报480x270清晰档实测12.5KB
-            return re.sub(r"size=\d+x\d+", "size=480x270", u)
+        if "pix-cdn77." in u:
+            # MG系(Pornhub/YouPorn/RedTube/Tube8/Thumbzilla)签名海报无Referer必403黑屏重试，
+            # TVBox标准@Referer后缀让壳子带头加载，403->200实测5-16KB
+            _ref = ("https://www.pornhub.com/" if "phncdn" in u else
+                    "https://www.redtube.com/" if "rdtcdn" in u else
+                    "https://www.tube8.com/" if "t8cdn" in u else
+                    "https://www.youporn.com/")
+            return u if "@Referer=" in u else u + "@Referer=" + _ref
+        if "externulls.com" in u:  # Beeg海报400x225实测12.7KB(480档15.9KB)，400宽仍清楚
+            return re.sub(r"size=\d+x\d+", "size=400x225", u)
         if "empflix" in u:
-            return re.sub(r"q\d+w\d+r", "q80w480r", u)  # 480宽17KB清晰
-        if "eporner.com" in u and u.endswith("_240.jpg"):
-            return u.replace("_240.jpg", "_360.webp")  # 640x360实测19KB
-        if "thumb.live.mmcdn.com/ri/" in u:
-            return u.replace("/ri/", "/riw/")  # CB直播480x270
+            return re.sub(r"q\d+w\d+r", "q75w420r", u)  # 420宽9.1KB(480档11.9KB)
+        if "eporner.com" in u and (u.endswith("_240.jpg") or u.endswith("_360.webp")):
+            return re.sub(r"_\d+\.(jpg|webp)$", "_240.webp", u)  # 427x240实测8.2KB(640档18KB)
+        if "thumb.live.mmcdn.com/riw/" in u:
+            return u.replace("/riw/", "/ri/")  # CB直播360x270实测6.6KB(480档9KB)
         if "-thumb-small" in u:
             return u.replace("-thumb-small", "-thumb-big")  # SC直播400x300
         # KVS详情og大图preview.jpg->各站列表尺寸(旧320x180多站404已修)
@@ -1010,7 +1018,12 @@ class Spider(BaseSpider):
                             if len(out) >= 20:
                                 break
                 idx += 1
-            return out[:20]
+            def _pw(v):
+                pic = v.get("vod_pic") or ""
+                return (3 if "preview_360p" in pic else
+                        2 if "xvideos-cdn" in pic or "xnxx-cdn" in pic else
+                        1 if "pix-cdn77" in pic else 0)
+            return out[:4] + sorted(out[4:20], key=_pw)  # 首页海报优先：小图快图靠前首屏秒出
         return self._shrink_list(self._cached("home", 600, build))
 
     # ---------- 分类 ----------
@@ -1147,7 +1160,7 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(4)  # 与海报加载/点播错峰，不抢带宽
+                _t.Event().wait(1.5)  # 下一页列表预取提前，滑到底海报秒出(仍错峰不抢首屏)
                 r = self._category_once(tid, upstream)
                 if r.get("list"):
                     self._cache_put(key, r)
@@ -1457,10 +1470,11 @@ class Spider(BaseSpider):
             try:
                 import threading
                 _part = _res["list"][0]["vod_play_url"].split("$$$")[0]
-                def _preparse(part=_part):
+                _flag = _res["list"][0]["vod_play_from"].split("$$$")[0]
+                def _preparse(part=_part, flag=_flag):
                     try:
                         _f, _r = part.split("$", 1)
-                        self.playerContent(_f, _r, [])
+                        self.playerContent(flag, _r, [])  # 真flag对齐缓存key，点播命中预解析秒出
                     except Exception:
                         pass
                 threading.Thread(target=_preparse, daemon=True).start()
