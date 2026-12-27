@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv2.0（tvbox133）
+# TVBox / 影视壳子 Python 源：鲍鱼tv2.0（tvbox134）
+# tv134: 亚洲筛选按老板图里顺序排(121类逐个核对都在，爱交传媒等25类排后面)，TEENXY国家不动。
 # tv133: 顶层改ReelFlow式少标签(Nikia·推荐/亚洲·分类/颜值高+25站名)，点筛选出全名分类小标签；TEENXY国家带国旗在TEENXY筛选最前面顺序不动。
 # tv132: 全站海报逐站实测放大高清档(TEENXY jpg更锐/Eporner404修/EmpFlix560/Beeg480/Elite600/CB480)，
 # 爱交海报换webp小图+localProxy兜底siteKey+解密缓存，播放页并行竞速破年龄墙随机版，home/filters瘦身。
@@ -1073,7 +1074,13 @@ class Spider(BaseSpider):
                       "pornzog": 13, "redtube": 14, "tube8": 15, "thumbzilla": 16,
                       "eporner": 17, "pornone": 18, "empflix": 19, "sunporno": 20,
                       "rule34": 21, "cb": 22, "sc": 23}
-        asian.sort(key=lambda c: (_site_rank.get(c[0].split("|")[0], 99), c[1]))
+        _asian_order = ['XVideos·亚洲大长腿', 'XVideos·亚洲特写搜索', 'XVideos·亚洲主播女神搜索', 'TEENXY·亚洲', 'TEENXY·日本', 'TEENXY·中国搜索', 'TEENXY·泰国搜索', 'TEENXY·韩国搜索', 'EliteBabes·亚洲搜索', 'EliteBabes·韩国搜索', 'EliteBabes·中国搜索', 'Beeg·亚洲', 'Beeg·日本', 'Beeg·韩国', 'Beeg·中国', 'Beeg·泰国', 'Porntrex·亚洲', 'Porntrex·日本', 'XVideos·中国网红搜索', 'XVideos·探花搜索', 'XVideos·糖心搜索', 'XVideos·天美免费搜索', 'XVideos·蜜桃搜索', 'XVideos·91制片厂搜索', 'XVideos·韩国', 'XVideos·日本', 'XVideos·泰国', 'XVideos·越南', 'XVideos·菲律宾', 'XVideos·印尼', 'XVideos·马来西亚', 'XVideos·台湾', 'XVideos·香港', 'XVideos·亚洲', 'Pornhub·亚洲', 'Pornhub·日本', 'Pornhub·韩国', 'Pornhub·中国', 'Pornhub·泰国', 'XNXX·亚洲', 'XNXX·日本', 'XNXX·韩国', 'XNXX·中国', 'XNXX·泰国', 'YouPorn·亚洲', 'RedTube·亚洲', 'Tube8·亚洲', 'Eporner·亚洲', 'PornOne·亚洲', 'xHamster·亚洲', 'TXXX·亚洲', 'SunPorno·亚洲', 'PornZog·亚洲', 'Rule34Video·亚洲', 'HClips·亚洲', 'Upornia·亚洲', 'HDZog·亚洲', 'YouPorn·日本', 'YouPorn·韩国', 'RedTube·日本', 'RedTube·韩国', 'Tube8·日本', 'Tube8·韩国', 'Eporner·日本', 'Eporner·韩国', 'PornOne·日本', 'PornOne·韩国', 'xHamster·日本', 'xHamster·韩国', 'TXXX·日本', 'TXXX·韩国', 'PornZog·日本', 'PornZog·韩国', 'Rule34Video·日本', 'Rule34Video·韩国', 'HClips·日本', 'HClips·韩国', 'Upornia·日本', 'Upornia·韩国', 'HDZog·日本', 'HDZog·韩国', 'Thumbzilla·亚洲', 'Thumbzilla·日本', 'Thumbzilla·韩国', 'SunPorno·日本', 'SunPorno·韩国', 'EmpFlix·亚洲', 'EmpFlix·日本', 'EmpFlix·韩国', 'Chaturbate·直播·亚洲', 'Chaturbate·直播·亚洲女', 'Chaturbate·直播·中国', 'Stripchat·直播·中国', 'Stripchat·直播·亚洲', 'YouPorn·泰国', 'RedTube·中国', 'RedTube·泰国', 'Tube8·中国', 'Tube8·泰国', 'Thumbzilla·中国', 'Thumbzilla·泰国', 'Eporner·中国', 'Eporner·泰国', 'Eporner·菲律宾', 'PornOne·中国', 'PornOne·泰国', 'xHamster·中国', 'SunPorno·中国', 'SunPorno·泰国', 'EmpFlix·中国', 'EmpFlix·泰国', 'PornZog·中国', 'PornZog·泰国', 'TXXX·中国', 'TXXX·泰国', 'HClips·中国', 'HClips·泰国', 'Upornia·中国', 'Upornia·泰国', 'HDZog·中国', 'HDZog·泰国']
+        def _norm_name(n):
+            return re.sub(r'[\U0001F1E6-\U0001F1FF]{2}|🌏|🌎|🌍|🌙', '', n)
+        _ao = {_n: _i for _i, _n in enumerate(_asian_order)}
+        # 亚洲筛选按老板图里顺序：图里121类排前面一眼看见，爱交传媒/麻豆搜索等其余25类排后面一条不少
+        asian.sort(key=lambda c: (_ao.get(_norm_name(c[1]), 1000),
+                                  _site_rank.get(c[0].split("|")[0], 99), c[1]))
         beauty.sort(key=lambda c: (_site_rank.get(c[0].split("|")[0], 99), c[1]))
         def _type_rank(c):
             _t, n = c
@@ -1115,9 +1122,7 @@ class Spider(BaseSpider):
                       "eporner", "pornone", "empflix", "sunporno", "rule34",
                       "cb", "sc"]
         order.sort(key=lambda pre: site_order.index(pre) if pre in site_order else 99)
-        # 亚洲默认出快站亚洲片（TEENXY官网分类），不拿XV搜索当默认（壳子易超时空）
-        for pref in ("xnxx|asian", "xv|asian model", "teenxy|asian-porn"):
-            asian.sort(key=lambda c, pref=pref: 0 if c[0] == pref else 1)
+        # 亚洲筛选顺序=老板图里顺序，不再把TEENXY/XV/XNXX亚洲顶前面
         # ReelFlow式顶层少标签：Nikia·推荐/亚洲·分类/颜值高 + 25个站名；
         # 具体分类全在筛选小标签里，顶层不再塞95个长列表，滑动不卡。
         # 亚洲筛选分类都加上：各站亚洲/日本/韩国/中国/泰国等146类全进筛选小标签
@@ -1323,7 +1328,10 @@ class Spider(BaseSpider):
                         cats = gcats or []
                         break
                 r = {"list": []}
-                for ct, _cn in cats[:4]:
+                _try = cats[:4]
+                if tid == "group|asian":  # 默认出快站TEENXY亚洲，筛选顺序照图不动
+                    _try = [c for c in cats if c[0] == "teenxy|asian-porn"] + _try
+                for ct, _cn in _try:
                     r = self._category_page(ct, pg, filter, {})
                     if r.get("list"):
                         return r
