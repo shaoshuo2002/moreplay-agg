@@ -830,7 +830,7 @@ class Spider(BaseSpider):
 
     # ---------- 基础 ----------
     def getName(self):
-        return "鲍鱼tv2.0"
+        return "鲍鱼tv3.0"
 
     def init(self, extend=""):
         pass
@@ -1140,15 +1140,20 @@ class Spider(BaseSpider):
         for gid, gname, cats in self._groups():
             classes.append({"type_id": gid, "type_name": gname})
             if cats:
-                # 筛选小标签用全名(站名·分类/TEENXY·国旗国家)，照右边图一眼看清
+                # 分类明确：站内筛选去掉重复站名前缀(TEENXY里只显🇷🇺俄罗斯)，
+                # 小窗不截断；亚洲/颜值混合组保留站名·分类全名一眼分清来源
+                def _label(n, gid=gid, gname=gname):
+                    if gid.startswith("group|site:") and n.startswith(gname + "·"):
+                        return n[len(gname) + 1:]
+                    return n
                 filters[gid] = [{"key": "cat", "name": "分类",
-                                 "value": [{"n": n, "v": str(i)} for i, (t, n) in enumerate(cats)]}]
+                                 "value": [{"n": _label(n), "v": str(i)} for i, (t, n) in enumerate(cats)]}]
         lst = self._home_list()
         self._prefetch_top()
         return {"class": classes, "filters": filters, "list": lst}
 
     def _prefetch_top(self):
-        # 首页出完错峰预取最常点分类(Nikia/亚洲)，点进去秒开；不抢首屏海报带宽
+        # 首页出完错峰预取全部顶层默认分类，点哪个站都秒开；顺序单路不抢海报带宽
         now = time.time()
         if now - Spider._prefetch_at < 900:
             return
@@ -1156,11 +1161,17 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(6)  # 预取错峰6秒，不抢首屏海报带宽
-                for tid in ("nikia|recommend", "teenxy|asian-porn", "aijiao|madouchuanmei"):
+                _t.Event().wait(5)  # 先让首屏海报出完，5秒后才预取
+                tids = ["nikia|recommend", "teenxy|asian-porn"]
+                for gid, _gname, cats in self._groups():
+                    if cats and cats[0][0] not in tids:
+                        tids.append(cats[0][0])
+                for tid in tids:
                     try:
-                        if not Spider._cache.get("cat|%s|1" % tid):
+                        hit = Spider._cache.get("cat|%s|1" % tid)
+                        if not hit or time.time() - hit[0] >= 1000:
                             self._cat_upstream(tid, 1)
+                            _t.Event().wait(0.6)  # 单路错峰，不和海报抢带宽
                     except Exception:
                         pass
             except Exception:
@@ -1186,20 +1197,17 @@ class Spider(BaseSpider):
                     if "nikia" in (v.get("vod_name") or "").lower()],
                 lambda: self._parse_teenxy(self._fetch_text(self.HOST + "/new/")),
                 lambda: self._parse_teenxy(self._fetch_text(self.HOST + "/asian-porn/")),
-                lambda: self._parse_xv(self._fetch(
-                    "https://www.xvideos.com/?k=asian+model&p=0", "https://www.xvideos.com/"),
-                    "https://www.xvideos.com", "XVideos"),
-                lambda: self._tube_list("elitebabes", 1, key="asian"),  # 换掉慢站pornzog(1.17s)，elitebabes快
+                lambda: self._tube_list("elitebabes", 1, key="asian"),  # 亚洲位走快站，不等XV慢路
                 lambda: self._beeg_list(1, "asian"),
             ]
             out, seen, seen_pic = [], set(), set()
             try:
                 from concurrent.futures import ThreadPoolExecutor, as_completed
-                ex = ThreadPoolExecutor(max_workers=7)
+                ex = ThreadPoolExecutor(max_workers=6)
                 futs = [ex.submit(j) for j in jobs]
                 parts = [[] for _ in jobs]
                 try:
-                    for f in as_completed(futs, timeout=1.8):  # 首页不等最慢一站，1.8秒封顶
+                    for f in as_completed(futs, timeout=1.35):  # 首页不等最慢一站，1.35秒封顶海报先出
                         try:
                             parts[futs.index(f)] = f.result() or []
                         except Exception:
@@ -1215,26 +1223,29 @@ class Spider(BaseSpider):
                     1 if "preview_360p" in (v.get("vod_pic") or "") else 0,
                     0 if "wowgirls" in (v.get("vod_name") or "").lower() else 1))
                 for v in nikia:
-                    if len(out) >= 4 or ("preview_360p" in (v.get("vod_pic") or "")
-                            and any("preview_360p" in (x.get("vod_pic") or "") for x in out)):
-                        break
+                    if len(out) >= 4 or "preview_360p" in (v.get("vod_pic") or ""):
+                        continue  # 首页避89KB大海报先黑后出，分类里资源一条不少
                     if v.get("vod_id") not in seen and v.get("vod_pic") \
                             and v["vod_pic"] not in seen_pic:
                         seen.add(v["vod_id"]); seen_pic.add(v["vod_pic"]); out.append(v)
                 parts = parts[2:]
-            idx = 0
-            while len(out) < 12 and any(idx < len(p) for p in parts):  # 首页12张海报首屏秒出，滑动不卡
-                for part in parts:
-                    if idx < len(part):
-                        v = part[idx]
-                        if (v.get("vod_id") not in seen and v.get("vod_pic")
-                                and v["vod_pic"] not in seen_pic):
-                            seen.add(v["vod_id"])
-                            seen_pic.add(v["vod_pic"])
-                            out.append(v)
-                            if len(out) >= 12:
-                                break
-                idx += 1
+            for _allow_big in (False, True):
+                idx = 0
+                while len(out) < 12 and any(idx < len(p) for p in parts):
+                    for part in parts:
+                        if idx < len(part):
+                            v = part[idx]
+                            if (v.get("vod_id") not in seen and v.get("vod_pic")
+                                    and v["vod_pic"] not in seen_pic
+                                    and (_allow_big or "preview_360p" not in v["vod_pic"])):
+                                seen.add(v["vod_id"])
+                                seen_pic.add(v["vod_pic"])
+                                out.append(v)
+                                if len(out) >= 12:
+                                    break
+                    idx += 1
+                if len(out) >= 12:
+                    break
             def _pw(v):
                 pic = v.get("vod_pic") or ""
                 return (3 if "preview_360p" in pic else
@@ -1375,7 +1386,7 @@ class Spider(BaseSpider):
             kept, deferred, big = [], [], 0
             for v in pool:
                 if "preview_360p" in (v.get("vod_pic") or ""):
-                    if big >= 2 and len(kept) % PAGE < PAGE - 1:
+                    if big >= 1 and len(kept) % PAGE < PAGE - 1:  # 每页最多1张89KB大海报，其余后置不丢
                         deferred.append(v)
                         continue
                     big += 1
@@ -1388,8 +1399,35 @@ class Spider(BaseSpider):
             # 只在池子快用完时预取下一上游页，不每开分类就抢海报带宽
             self._bg_refresh("cat|%s|%s" % (tid, upstream + 1), tid, upstream + 1)
         pagecount = max(page, (len(pool) + PAGE - 1) // PAGE) if exhausted else 999
+        if page == 1:
+            self._preparse_first(sub)
         return {"list": sub, "page": page, "pagecount": pagecount,
                 "limit": PAGE, "total": 999999 if pool else 0}
+
+    _preparsed = set()
+
+    def _preparse_first(self, vids):
+        # 列表出完3.5秒后预解析第一条播放地址(不抢海报带宽)，点开起播秒出
+        if not vids:
+            return
+        vid = vids[0].get("vod_id") or ""
+        if not vid or vid in Spider._preparsed or vid.startswith(("cb|", "sc|")):
+            return
+        Spider._preparsed.add(vid)
+        if len(Spider._preparsed) > 300:
+            Spider._preparsed = set(list(Spider._preparsed)[-100:])
+        def run():
+            try:
+                import threading as _t
+                _t.Event().wait(3.5)
+                self.detailContent([vid])
+            except Exception:
+                pass
+        try:
+            import threading
+            threading.Thread(target=run, daemon=True).start()
+        except Exception:
+            pass
 
     def _bg_refresh(self, key, tid, upstream):
         if getattr(Spider, "_refreshing", None) is None:
@@ -1478,7 +1516,7 @@ class Spider(BaseSpider):
         else:
             base = "https://aijiaox.com/category/%s/" % quote(path or "madouchuanmei")
         url = base if page <= 1 else base + "%d/" % page
-        text = self._fetch(url, "https://aijiaox.com/", timeout=8, minlen=5000)
+        text = self._fetch_race(url, "https://aijiaox.com/", marker="VideoObject", minlen=5000, n=2, timeout=5)
         # 卡片海报(pic.* AES加密图)与JSON-LD同序；thumbnailUrl域名直连空不用
         # webp小图(new2域名320x180约16KB)优先于jpeg大图(pic域名约25KB)，同尺寸更小更快
         pics = re.findall(r'[xz]-image-loader-url="(https://[^"]+)"', text or "") or \
@@ -3362,7 +3400,7 @@ class Spider(BaseSpider):
         else:
             url = ("https://%s/api/json/videos2/86400/str/latest-updates/60/..%d.all...jsond"
                    % (host, page))
-        raw = self._fetch(url, "https://%s/" % host, tries=2)
+        raw = self._fetch_race(url, "https://%s/" % host, marker="videos", n=2, timeout=3)  # 并行竞速，串行重试最慢8秒
         try:
             data = json.loads(raw)
         except Exception:
