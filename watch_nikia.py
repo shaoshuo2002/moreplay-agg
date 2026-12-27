@@ -34,6 +34,8 @@ class Spider(BaseSpider):
         "Referer": "https://teenxy.com/",
     }
     CATS = [
+        ("xv|chinese influencer", "中国网红"),
+        ("xv|tanhua chinese", "探花"),
         ("xv|chinese camgirl", "糖心"),
         ("xv|chinese model", "天美"),
         ("xv|chinese model pink", "蜜桃"),
