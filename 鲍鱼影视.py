@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv4.0（tvbox143）
+# TVBox / 影视壳子 Python 源：鲍鱼tv4.0（tvbox144）
+# tv144: Nikia推荐补量-全网多站搜Nikia/WOWGIRLS(TEENXY/Porntrex/XV/XNXX/PH/12Tube/TXXX系4站/Beeg)合并,标题对版严过滤防关键词spam,同名去重,WOWGIRLS优先;播放卡顿优化-默认线路改流畅720P(1080/480可选保留不降),MG三session并行竞速,Porntrex/Beeg/直链兜底竞速,列表前2条2.5秒预解析。分类688/排序/左边/海报不动。
 # tv143: 画质可选1080/720/480逐站实测-MG/Beeg/Eporner三档、Porntrex/PornOne1080/720、xHamster/Elite/TEENXY720/360或480、XV/XNXX免费最高480/360不虚标1080、KVS/爱交/SunPorno单档如实标、fallback取不高于所选档、Rule34 flag档位解析修。分类688/排序/左边/滑动优化不动。
 # tv142: 老板真机海报模糊-141降的海报全调回高清档:Elite400->600/EmpFlix480->560;滑动靠每页8/首页10/搜索10/后台节食/翻页池缓存保留不卡。分类688/排序/左边小窗不动。
 # tv141: 真机滑动仍卡深查-每页10->8/首页12->10/搜索12->10减小海报解码突发;Elite海报600->400(实测48->25KB)/EmpFlix560->480(24->17KB);后台节食:预解析6秒后只第1条/下页预取最多1路4秒后/首页预取25秒后3类,滚动时不抢CPU带宽;分类池缓存翻页不重扫。分类688/排序/左边小窗不动。
@@ -1494,7 +1495,7 @@ class Spider(BaseSpider):
     def _preparse_first(self, vids):
         # tv140:列表出完1.5秒后单路顺序预解析前2条(原3.5秒只第1条,点第2条仍等2秒)
         targets = []
-        for v in (vids or [])[:1]:  # tv141:只预解析第1条,滚动期不抢CPU
+        for v in (vids or [])[:2]:  # tv144:预解析前2条,点哪条都快起播
             vid = v.get("vod_id") or ""
             if vid and vid not in Spider._preparsed and not vid.startswith(("cb|", "sc|")):
                 Spider._preparsed.add(vid)
@@ -1506,9 +1507,10 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(6)  # tv141:6秒后才预解析,先让滑动/海报出完
+                _t.Event().wait(2.5)  # tv144:2.5秒后预解析,海报先出完又不让老板等
                 for vid in targets:
                     self.detailContent([vid])
+                    _t.Event().wait(0.8)  # 单路顺序预解析,不抢播放带宽
             except Exception:
                 pass
         try:
@@ -1756,52 +1758,104 @@ class Spider(BaseSpider):
         vids = []
         try:
             if site == "nikia":
-                # Nikia·推荐：只放Nikia对版高颜值高清，WOWGIRLS优先，多源并行不卡
+                # tv144 Nikia·推荐补量:全网多站搜Nikia/WOWGIRLS合并去重,标题对版严过滤
+                # (防EmpFlix/Eporner关键词spam长标题),WOWGIRLS优先,同名跨站只留一条
+                def _light_tube(st, pg, key):
+                    _name, _host = self.TUBE[st]
+                    if st == "eporner":
+                        _txt = self._fetch("https://www.eporner.com/search/%s/%d/" % (quote(key), pg),
+                                           _host + "/", timeout=4)
+                    else:
+                        _txt = self._fetch(self._tube_url(st, pg, key), _host + "/", timeout=4,
+                                           ua=self.DUA if st == "xhamster" else self.UA)
+                    return self._parse_tube(_txt, st)
                 jobs = [
                     lambda: self._parse_teenxy(self._fetch(
-                        self.HOST + "/search/Nikia/", self.HOST + "/")),
+                        self.HOST + "/search/Nikia/", self.HOST + "/", timeout=4)),
+                    lambda: self._parse_teenxy(self._fetch(
+                        self.HOST + "/search/Nikia%20WOWGIRLS/", self.HOST + "/", timeout=4)),
+                    lambda: self._parse_teenxy(self._fetch(
+                        self.HOST + "/search/Nikia/new/", self.HOST + "/", timeout=4)),
                     lambda: self._parse_porntrex(self._fetch(
                         "https://www.porntrex.com/search/Nikia/",
-                        "https://www.porntrex.com/")),
+                        "https://www.porntrex.com/", timeout=4)),
                     lambda: self._parse_xv(self._fetch(
                         "https://www.xvideos.com/?k=Nikia+WOWGIRLS&p=0",
-                        "https://www.xvideos.com/"),
+                        "https://www.xvideos.com/", timeout=4),
                         "https://www.xvideos.com", "XVideos"),
                     lambda: self._parse_xv(self._fetch(
                         "https://www.xvideos.com/?k=Nikia&p=0",
-                        "https://www.xvideos.com/"),
+                        "https://www.xvideos.com/", timeout=4),
                         "https://www.xvideos.com", "XVideos"),
-                    lambda: self._parse_teenxy(self._fetch(
-                        self.HOST + "/search/Nikia/new/", self.HOST + "/")),
+                    lambda: self._parse_xv(self._fetch(
+                        "https://www.xvideos.com/?k=Nikia&p=1",
+                        "https://www.xvideos.com/", timeout=4),
+                        "https://www.xvideos.com", "XVideos"),
                     lambda: self._parse_xv(self._fetch(
                         "https://www.xnxx.com/search/Nikia/0",
-                        "https://www.xnxx.com/"),
+                        "https://www.xnxx.com/", timeout=4),
                         "https://www.xnxx.com", "XNXX"),
-                    lambda: self._tube_list("elitebabes", 1, key="Nikia"),
+                    lambda: self._parse_xv(self._fetch(
+                        "https://www.xnxx.com/search/Nikia+WOWGIRLS/0",
+                        "https://www.xnxx.com/", timeout=4),
+                        "https://www.xnxx.com", "XNXX"),
+                    lambda: self._parse_ph(self._fetch(
+                        "https://www.pornhub.com/video/search?search=Nikia&page=1",
+                        "https://www.pornhub.com/", ua=self.DUA, timeout=4)),
+                    lambda: self._beeg_list(1, "nikia"),
+                ] + [(lambda st=st: _light_tube(st, 1, "Nikia")) for st in self.TUBE] + [
+                    lambda: _light_tube("xhamster", 2, "Nikia"),
+                    lambda: _light_tube("youporn", 1, "Nikia Moore"),
+                    lambda: _light_tube("eporner", 2, "Nikia"),
+                ] + [(lambda h=h, l=l: self._txxx_list(1, key="Nikia", host=h, label=l))
+                     for h, l in (("txxx.com", "TXXX"), ("hclips.com", "HClips"),
+                                  ("upornia.com", "Upornia"), ("hdzog.com", "HDZog"))] + [
+                    lambda: self._txxx_list(2, key="Nikia", host="upornia.com", label="Upornia"),
                 ]
                 pool = []
                 try:
                     from concurrent.futures import ThreadPoolExecutor, as_completed
-                    ex = ThreadPoolExecutor(max_workers=7)
+                    ex = ThreadPoolExecutor(max_workers=28)
                     futs = [ex.submit(j) for j in jobs]
+                    _t0 = time.time()
                     try:
-                        for f in as_completed(futs, timeout=4):
+                        for f in as_completed(futs, timeout=4.5):
                             try:
                                 pool += f.result() or []
                             except Exception:
                                 pass
+                            if time.time() - _t0 > 4.0 and len(pool) > 200:
+                                break  # tv144:货够了早出,不等最慢站拖首开
                     except Exception:
                         pass
                     ex.shutdown(wait=False, cancel_futures=True)
                 except Exception:
                     pass
-                pool = [v for v in pool if "nikia" in (v.get("vod_name") or "").lower()
-                        and v.get("vod_pic")]
-                pool.sort(key=lambda v: (1 if "preview_360p" in (v.get("vod_pic") or "") else 0,
-                                         0 if "wowgirls" in v["vod_name"].lower() else
-                                         1 if any(w in v["vod_name"].lower() for w in
-                                                  ("metart", "sexart", "hegre", "femjoy")) else 2))
-                vids = pool
+                def _nikia_ok(v):
+                    name = v.get("vod_name") or ""
+                    low = name.lower()
+                    m = re.search(r"\bnikia\b", low)
+                    # 标题对版:Nikia是词且靠前、标题不长,剔关键词堆砌spam
+                    return bool(m and v.get("vod_pic") and len(name) <= 95 and m.start() <= 70)
+                pool = [v for v in pool if _nikia_ok(v)]
+                def _norm(name):
+                    s = re.sub(r"[^a-z0-9 ]", " ", (name or "").lower())
+                    s = re.sub(r"\b(wowgirls|promo|hottest|goldie|baby|full|hd|18|the|a|an)\b", " ", s)
+                    return re.sub(r"\s+", " ", s).strip()
+                def _rank(v):
+                    low = v["vod_name"].lower()
+                    return (0 if "wowgirls" in low else
+                            1 if any(w in low for w in ("metart", "sexart", "hegre", "femjoy", "rylsky")) else 2)
+                pool.sort(key=_rank)  # WOWGIRLS优先;大海报后置由分页层处理不埋没TEENXY
+                _seen_name, _dedup = set(), []
+                for v in pool:
+                    _k = _norm(v["vod_name"])
+                    if _k and _k in _seen_name:
+                        continue  # 同一片跨站重复只留首条(优先序靠前者)
+                    _seen_name.add(_k)
+                    _dedup.append(v)
+                vids = _dedup
+
             elif site == "xv":
                 if path == "home":
                     url = "https://www.xvideos.com/" if page <= 1 else \
@@ -1954,11 +2008,11 @@ class Spider(BaseSpider):
         if "xhamster.com" in p:
             return [("720P", "720"), ("480P", "480")]
         if any(h in p for h in ("porntrex.com", "pornone.com")):
-            return [("1080P", "1080"), ("720P", "720")]
+            return [("流畅720P", "720"), ("高清1080P", "1080")]  # tv144:默认流畅档防卡,1080可选保留
         if any(h in p for h in ("pornhub.com", "youporn.com", "redtube.com", "tube8.com",
                                 "thumbzilla.com", "eporner.com", "empflix.com",
                                 "rule34video.com")) or p.startswith("beeg|"):
-            return [("1080P", "1080"), ("720P", "720"), ("480P", "480")]
+            return [("流畅720P", "720"), ("高清1080P", "1080"), ("480P", "480")]  # tv144:默认720流畅,1080/480可选
         return [("720P", "720")]
 
     def _detail_pic(self, page, pic):
@@ -2194,7 +2248,7 @@ class Spider(BaseSpider):
     def _direct_url(self, page_url, quality="720"):
         if self.isVideoFormat(page_url):
             return page_url
-        text = self._fetch(page_url, page_url, tries=2, minlen=2000)
+        text = self._fetch_race(page_url, page_url, minlen=2000, n=2)  # tv144直链兜底竞速
         text = (text or "").replace("\\/", "/").replace("&amp;", "&")
         found = []
         for pat in [r'''(?:file|src|url|video_url|source)\s*[:=]\s*["']([^"']+\.(?:mp4|m3u8)[^"']*)["']''',
@@ -2438,45 +2492,45 @@ class Spider(BaseSpider):
 
     def _mg_play(self, page, quality):
         """RedTube/YouPorn/Tube8/Thumbzilla：mediaDefinitions 差一跳取真HLS。
-        tv140:RedTube的/media/hls令牌绑页面session cookie,换session必年龄墙parse=1;
-        同session抓页+跳链,年龄墙随机版换session重试3次。"""
-        for _try in range(3):
+        tv140:令牌绑页面session cookie,同session抓页+跳链;
+        tv144:3个新session并行竞速破年龄墙随机版(串行重试最慢12秒),先通先播。"""
+        def _one():
             try:
                 sess = self._session(new=True)
                 r = sess.get(page, headers={"User-Agent": self.UA, "Referer": page}, timeout=(2, 4))
                 text = (r.text or "").replace("\\/", "/").replace("&amp;", "&")
                 m = re.search(r'mediaDefinitions?"?\s*:\s*(\[.*?\])\s*[,}]', text, re.S)
                 if not m:
-                    continue
+                    return ""
                 defs = json.loads(m.group(1))
                 hop = ""
                 for d in defs:
                     if d.get("format") == "hls" and d.get("videoUrl"):
-                        hop = d["videoUrl"]; break
+                        hop = d["videoUrl"]
+                        break
                 if not hop:
                     for d in defs:
                         if d.get("videoUrl"):
-                            hop = d["videoUrl"]; break
+                            hop = d["videoUrl"]
+                            break
                 if not hop:
-                    continue
+                    return ""
                 hop = urljoin(page, hop)
                 rr = sess.get(hop, headers={"User-Agent": self.UA, "Referer": page}, timeout=(2, 4))
                 raw = (rr.text or "").replace("\\/", "/")
-                try:
-                    arr = json.loads(raw)
-                except Exception:
-                    continue
+                arr = json.loads(raw)
                 if isinstance(arr, dict):
                     arr = [arr]
                 cands = [(str(d.get("quality") or d.get("height") or ""), d.get("videoUrl") or "")
                          for d in arr if isinstance(d, dict) and d.get("videoUrl")]
                 if not cands:
-                    continue
+                    return ""
                 master = ""
                 for want in self._want_order(quality):
                     for q, u in cands:
                         if q == want:
-                            master = urljoin(page, u); break
+                            master = urljoin(page, u)
+                            break
                     if master:
                         break
                 master = master or urljoin(page, cands[0][1])
@@ -2486,7 +2540,27 @@ class Spider(BaseSpider):
                         return self._pick_variant(master, mtext, quality)
                 return master
             except Exception:
-                continue
+                return ""
+        try:
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+            ex = ThreadPoolExecutor(max_workers=3)
+            futs = [ex.submit(_one) for _ in range(3)]
+            try:
+                for f in as_completed(futs, timeout=9):
+                    try:
+                        u = f.result()
+                    except Exception:
+                        u = ""
+                    if u:
+                        ex.shutdown(wait=False, cancel_futures=True)
+                        return u
+            except Exception:
+                pass
+            ex.shutdown(wait=False, cancel_futures=True)
+        except Exception:
+            u = _one()
+            if u:
+                return u
         text = self._fetch_race(page, page, marker="mediaDefinition")
         text = (text or "").replace("\\/", "/").replace("&amp;", "&")
         m = re.search(r'mediaDefinitions?"?\s*:\s*(\[.*?\])\s*[,}]', text, re.S)
@@ -2534,6 +2608,7 @@ class Spider(BaseSpider):
             if "#EXT-X-STREAM-INF" in (mtext or ""):
                 return self._pick_variant(master, mtext, quality)
         return master
+
 
     def _xhamster_play(self, page, quality):
         text = self._fetch_race(page, page, marker=".m3u8", ua=self.DUA)
@@ -2798,7 +2873,7 @@ class Spider(BaseSpider):
             sess = self._session()
             try:
                 if _try == 0:
-                    text = self._fetch(page, "https://www.porntrex.com/", tries=1, minlen=2000)
+                    text = self._fetch_race(page, "https://www.porntrex.com/", marker="get_file", minlen=2000, n=2)  # tv144竞速,失败有第二轮同session兜底
                 else:
                     r = sess.get(page, headers={"User-Agent": self.UA,
                                                 "Referer": "https://www.porntrex.com/"}, timeout=4)
@@ -2897,9 +2972,8 @@ class Spider(BaseSpider):
         return items
 
     def _beeg_play(self, fid, quality):
-        raw = self._fetch("https://store.externulls.com/video/play_url/%s" % fid,
-                          "https://beeg.com/", tries=2,
-                          headers={"Origin": "https://beeg.com"})
+        raw = self._fetch_race("https://store.externulls.com/video/play_url/%s" % fid,
+                               "https://beeg.com/", marker=".m3u8", n=2)  # tv144竞速取播放地址
         path = (raw or "").strip().strip("\"'")
         if not path or ".m3u8" not in path:
             return ""
