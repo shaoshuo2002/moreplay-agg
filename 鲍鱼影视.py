@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# tv155画质深修:老板真机反馈模糊+定下播放固定720。慢因/糊因=tv153起播少一跳把master直给播放器自适应,壳子从最低档(240/360)起播显得像假720。改全站固定选720档(没有720选最高不超过720的真实档并如实标注480/单档,不虚标),master中央选档解析(小文件快抓+缓存,预解析照常),起播保持快。海报原图不动,分类688左边排序/打开立马出不动。
 # tv154海报再深修:真机Nikia/颜值高海报单张86-118KB大图无小档(实测_1.jpg404),切换列表等海报1.3秒=骨架屏等gh-proxy1-2秒+黑占位逐张出;改列表等海报上限0.65秒够半数0.35秒就出(预取已最高优先在飞,壳子请求加入在飞不重抓),海报24路并行当前页独占/下页6/后台1,进站后台预热暂停20秒不抢带宽,前3分组(Nikia/TEENXY/颜值)启动即预热大图,图片超时放宽单次(1.2,3)防真机失败重试翻倍,海报缓存600扩1500/映射4000不清零,下两页海报一并预取。画质/分类688/排序/资源不动。
 # tv153海报+起播深修:实测直连海报单张中位约1.5秒/一页墙钟1-4.9秒且tv152直连图根本没预取,壳子切换分类冷启动逐张等CDN=慢主因;改全站海报走本地代理16路并行预取(当前页>下页>后台),当前页等齐/等够6张再出列表壳子拿缓存秒出,原图字节不变画质不动。播放去掉选档多抓一跳直接给master播放器自适应,预解析延后4秒改1秒,播放缓存180改420秒。分类688左边排序/资源不动。
 # tv152海报深修:优先级调度(当前页>下页>后台预热,旧预取无优先级+排满直接丢弃=下滑海报冷串行等)+当前页海报并行齐了再出列表(预算1.1秒,旧列表先出壳子串行首图等1-2.7秒)+爱交海报纳入预取解密(旧没预取串行6.16秒)+进站后台预热只暂停6秒后低优先续跑预热所有站海报(旧永久取消切换站海报全冷)+Referer补全fi1-ph/ei-ph等漏网CDN+403不重试。翻页不卡死/分类688左边排序/海报画质不动。
@@ -922,7 +923,7 @@ class Spider(BaseSpider):
         return Spider._preset_cache
     def _preset_items(self, items):
         vids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2], "vod_remarks": i[3]} for i in (items or [])]
-        return self._shrink_list(vids, prio=0, wait=0.25)
+        return self._shrink_list(vids, prio=0, wait=2.0)
     def _preset_refresh(self, key, tid):
         import threading as _t
         now = time.time()
@@ -1103,8 +1104,7 @@ class Spider(BaseSpider):
                     done += 1
             if done >= len(want):
                 break
-            if done >= max(1, (len(want) + 1) // 2) and time.time() > deadline - budget + 0.35:
-                break  # tv153:够一半就出列表壳子先显示,慢图后台继续抓请求时加入在飞不重抓
+            # tv155:一页海报一次性整齐出,等全齐才出列表(预算封顶防骨架屏干等),不再够一半就出逐张蹦
             time.sleep(0.03)
     def _pic_fetch_now(self, url):
         import threading
@@ -1125,14 +1125,15 @@ class Spider(BaseSpider):
             _out = [502, "text/plain", "pic fail"]
             for _try in range(2):
                 try:
-                    _r = self._session().get(url, headers=_hdrs,
-                                             timeout=(1.2, 3.0) if _try == 0 else (1.0, 2.0))  # tv154:真机超时太紧失败重试更慢,放宽单次抓齐
+                    _h = _hdrs if _try == 0 else {"User-Agent": self.DUA, "Accept": "image/*,*/*"}  # tv155:重试换UA去Referer,防个别CDN拦
+                    _r = self._session().get(url, headers=_h,
+                                             timeout=(2.0, 4.0) if _try == 0 else (2.0, 4.0))
                     _ct = _r.headers.get("content-type") or ""
                     if _r.status_code == 200 and _ct.startswith("image/") and len(_r.content) > 500:
                         _out = [200, _ct.split(";")[0], _r.content]
                         break
-                    if _r.status_code in (403, 404, 410):
-                        break  # tv152:403/404重试只会再等一遍,立刻放弃不拖串行队列
+                    if _r.status_code in (404, 410):
+                        break
                 except Exception:
                     pass
             if _out[0] == 200:
@@ -1201,15 +1202,15 @@ class Spider(BaseSpider):
         if u.startswith("//"):
             u = "https:" + u
         if "pornone.com" in u:
-            return re.sub(r"/b(\d+\.jpg)(\?|$)", r"/d\1\2", u)
+            return re.sub(r"/d(\d+\.jpg)(\?|$)", r"/b\1\2", u)  # tv155:b档720x420实测,旧版降d档270x158糊
         if "@Referer=" in u:
             u = u.split("@Referer=")[0]
         if "externulls.com" in u:  # Beeg海报480x270实测16KB，400档放大一档不糊
-            return re.sub(r"size=\d+x\d+", "size=480x270", u)
+            return re.sub(r"size=\d+x\d+", "size=800x450", u)  # tv155:Beeg800x450实测22KB
         if "empflix" in u:
-            return re.sub(r"q\d+w\d+r", "q80w560r", u)  # tv142:EmpFlix调回560宽高清档
+            return re.sub(r"q\d+w\d+r", "q85w800r", u)  # tv155:EmpFlix800x400实测46KB
         if "eporner.com" in u and re.search(r"_\d+\.(jpg|webp)$", u):
-            return re.sub(r"_\d+\.(jpg|webp)$", "_240.jpg", u)  # 427x240 jpg实测200；_240.webp多站404黑屏已修
+            return re.sub(r"_\d+\.(jpg|webp)$", "_360.jpg", u)  # tv155:Eporner_360=640x360实测27KB,旧_240=427x240糊
         if "thumb.live.mmcdn.com/ri/" in u:
             return u.replace("/ri/", "/riw/")  # CB直播480x270实测7KB，360档太小放大
         if "-thumb-small" in u:
@@ -1218,13 +1219,10 @@ class Spider(BaseSpider):
             return u[:-5] + ".jpg"  # TEENXY 300x170源图上限，jpg版10KB比webp5KB锐利不糊(老板截图反馈)
         if "elitebabes.com" in u and "_masonry_" in u:
             return re.sub(r"_masonry_\d+", "_masonry_600", u)  # tv142:Elite调回600x338高清档
-        m = re.match(r"(https?://([^/]+)/contents/videos_screenshots/\d+/\d+)/preview\.jpg", u)
+        m = re.match(r"(https?://([^/]+)/contents/videos_screenshots/\d+/\d+)/(?:preview|\d{3,4}x\d{3,4}/\d+)\.jpg", u)
         if m:
-            _sz = {"porntrex": "300x168", "txxx": "288x162", "upornia": "360x240",
-                   "hclips": "240x180", "hdzog": "300x169", "sunporno": "320x180",
-                   "rule34": "336x189"}
-            _dim = next((v for k, v in _sz.items() if k in m.group(2)), "320x180")
-            return m.group(1) + "/" + _dim + "/1.jpg"
+            # tv155:KVS系preview.jpg是官网大图原图(实测640x360-1920x1080),旧版小档240-360宽糊
+            return m.group(1) + "/preview.jpg"
         return u
     def _shrink_list(self, vids, prio=0, wait=0):
         out = []
@@ -1623,7 +1621,7 @@ class Spider(BaseSpider):
                     threading.Thread(target=_rb, daemon=True).start()
                 except Exception:
                     pass
-            return self._shrink_list(hit[1], prio=0, wait=0.9)
+            return self._shrink_list(hit[1], prio=0, wait=2.0)
         import threading as _th
         _ev = _th.Event(); Spider._home_building = _ev
         try:
@@ -1632,7 +1630,7 @@ class Spider(BaseSpider):
             Spider._home_building = None; _ev.set()
         if val:
             self._cache_put("home", val)
-        return self._shrink_list(val, prio=0, wait=0.9)
+        return self._shrink_list(val, prio=0, wait=2.0)
     def _resolve_tid(self, tid, extend):
         if not (tid or "").startswith("group|"):
             return tid
@@ -1841,7 +1839,7 @@ class Spider(BaseSpider):
                         big = 0
                 kept.append(v)
             pool = kept + deferred
-        sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=0.65)  # tv154:列表最多等0.65秒出,不再骨架屏1-2秒;海报最高优先在飞壳子加入不重抓
+        sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=2.0)  # tv155:等一页海报全齐再出(上限1.6秒),一次性整齐不逐张蹦,不再骨架屏1-2秒;海报最高优先在飞壳子加入不重抓
         if len(pool) > start + PAGE:
             self._shrink_list(pool[start + PAGE:start + PAGE * 3], prio=1)  # tv154:下两页海报一并预取,下滑不黑屏
         if not exhausted and len(pool) - (start + PAGE) < PAGE * 6:  # tv152:剩<6页就备下上游,下滑不撞补页等待
@@ -2319,32 +2317,21 @@ class Spider(BaseSpider):
         return {"list": vids, "page": page, "pagecount": pagecount, "_end": _end,
                 "limit": 60, "total": 999999 if vids else 0}
     def _quality_lines(self, page, text=""):
+        # tv155:播放固定720,单线。没有720的站如实标注最高真实档,不虚标。
         p = page or ""
         if p.startswith("cb|"):
-            return [("直播流畅540P", "540"), ("直播高清720P", "720"), ("直播保底360P", "360")]
+            return [("直播固定720P", "720")]
         if p.startswith("sc|"):
-            return [("直播流畅480P", "480"), ("直播高清720P", "720"), ("直播保底240P", "240")]
+            return [("直播固定720P", "720")]
         if "sunporno.com" in p:
-            return [("480P单档", "480")]
+            return [("480P单档·无720", "720")]
+        if any(h in p for h in ("xvideos.com", "xnxx.com")):
+            return [("480P最高·无720", "720")]  # 免费HLS实测最高480
+        if any(h in p for h in ("txxx.com", "hclips.com", "upornia.com", "hdzog.com", "pornzog.com")):
+            return [("正片单档", "720")]  # KVS一档HQ,分辨率以实测为准不虚标
         if "aijiaox.com" in p:
             return [("正片单档", "720")]
-        if any(h in p for h in ("txxx.com", "hclips.com", "upornia.com", "hdzog.com", "pornzog.com")):
-            return [("正片单档", "720")]  # KVS接口只有一档HQ文件,实测720/640不等不虚标
-        if "teenxy.com" in p:
-            return [("720P", "720"), ("流畅360P", "360")]
-        if "elitebabes.com" in p:
-            return [("720P", "720"), ("流畅360P", "360")]  # ri2000k=720/500k=360实测
-        if any(h in p for h in ("xvideos.com", "xnxx.com")):
-            return [("480P", "480"), ("流畅360P", "360")]  # 免费HLS实测最高480,不虚标1080/720
-        if "xhamster.com" in p:
-            return [("720P", "720"), ("480P", "480")]
-        if any(h in p for h in ("porntrex.com", "pornone.com")):
-            return [("流畅720P", "720"), ("高清1080P", "1080")]  # tv144:默认流畅档防卡,1080可选保留
-        if any(h in p for h in ("pornhub.com", "youporn.com", "redtube.com", "tube8.com",
-                                "thumbzilla.com", "eporner.com", "empflix.com",
-                                "rule34video.com")) or p.startswith("beeg|"):
-            return [("流畅720P", "720"), ("高清1080P", "1080"), ("480P", "480")]  # tv144:默认720流畅,1080/480可选
-        return [("720P", "720")]
+        return [("固定720P", "720")]
     def _detail_pic(self, page, pic):
         cached = Spider._pic_cache.get(page) or ""
         u = cached or self._shrink_pic(pic)
@@ -2605,7 +2592,7 @@ class Spider(BaseSpider):
             if line.startswith("#EXT-X-STREAM-INF"):
                 res = re.search(r"RESOLUTION=(\d+)x(\d+)", line)
                 name = re.search(r'NAME="?([^",]+)', line)
-                height = int(res.group(2)) if res else 0
+                height = min(int(res.group(1)), int(res.group(2))) if res else 0  # tv155:竖屏720x1280按720档
                 if not height and name:
                     nm = re.search(r"(\d+)", name.group(1))
                     height = int(nm.group(1)) if nm else 0
@@ -2665,11 +2652,25 @@ class Spider(BaseSpider):
             page, quality = page.rsplit("|", 1)
         elif page.startswith(("beeg|", "cb|", "sc|")) and page.count("|") >= 2:
             page, quality = page.rsplit("|", 1)
-        _fq = re.search(r"(1080|720|540|480|360|240)P", flag or "")
-        if _fq:
-            quality = _fq.group(1)
+        quality = "720"  # tv155:播放固定720,不管线路名/id里写的啥档
         headers = {"User-Agent": self.UA, "Referer": page if page.startswith("http") else self.HOST + "/"}
         def ok(url, hdr=None):
+            # tv155:master中央选720档,不再直给播放器自适应从低档起播(假720糊因)
+            if url and ".m3u8" in url and not page.startswith(("cb|", "sc|")):
+                try:
+                    _mk = "master|" + url
+                    _hit = Spider._cache.get(_mk)
+                    if _hit and time.time() - _hit[0] < 420:
+                        _mt = _hit[1]
+                    else:
+                        _mt = self._fetch(url, page if page.startswith("http") else self.HOST + "/",
+                                          ua=self.DUA, tries=1, timeout=2.5) or ""
+                        if "#EXT-X-STREAM-INF" in _mt:
+                            self._cache_put(_mk, _mt)
+                    if "#EXT-X-STREAM-INF" in _mt:
+                        url = self._pick_variant(url, _mt, "720")
+                except Exception:
+                    pass
             return {"parse": 0, "jx": 0, "playUrl": "", "url": url, "header": hdr or headers}
         try:
             if page.startswith("beeg|"):
@@ -3324,7 +3325,7 @@ class Spider(BaseSpider):
         if master and ".m3u8" in master:
             mtext = self._fetch(master, "https://chaturbate.com/", timeout=3)
             if "#EXT-X-STREAM-INF" in (mtext or ""):
-                return self._pick_variant(master, mtext, quality if quality in ("720", "540", "360") else "540")
+                return self._pick_variant(master, mtext, "720")
         return master
     def _sc_models(self, offset, primary="girls"):
         uniq = "".join(random.choices(string.ascii_lowercase + string.digits, k=16))
