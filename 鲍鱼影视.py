@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# tv158假片换正片:老板反馈部分视频就4分钟+截图EliteBabes总时长4:00带SEXART水印。全站逐个抽样3条ffprobe实测:EliteBabes全237-241秒=官网4分钟预览(正片MetArt/SexArt付费,改档403攻不破)如实标预览4分钟不冒充;HClips/Upornia/HDZog最新池95%恰7:59-8:00封顶短片(官网API实测)换most-commented正片池+剔封顶条,亚洲/搜索剔封顶留正片;EmpFlix/PornZog个别8:00封顶剔除;2分钟内短上传剔除(Rule34/直播保留);时长备注截断12字改24字。其他站实测正片:TEENXY9:59-17:35/爱交25-46分/Porntrex24-46分/XV10-16分/XNXX13-23分/PH9-25分/YP12-15分/RedTube13-17分/Beeg25-34分/Eporner8-45分/SunPorno23-28分/PornOne8-30分/TXXX5-19分真时长/xHamster6-8分官网短上传。分类688左边排序/三档线/海报整页齐/首页秒进不动。
 # tv157画质线路显示+Nikia海报单攻:老板真机156没看见画质选择(截图Nikia TEENXY只有720P一条,官网最高720单线本对)+Nikia海报慢。实测详情多线站格式在(Pornhub/Beeg/EmpFlix三线$$$),修:线路名简化纯720P/1080P/480P(去站名前缀·,防壳子不认),TEENXY加360P省流线(master360/720真档)、XVideos/XNXX加360P省流(最高480),详情remarks/content标明可选线路;单线站如实:KVS正片单档720/SunPorno480单档/爱交正片单档。Nikia慢因实锤:_preset_refresh后台28路抓合并池抢带宽/连接,海报预取饿死(冷测3.44秒0/8缓存,关刷新1.29秒8/8);修刷新延后4秒+降后台优先级,init同时预取首页+Nikia预置海报,海报首抓超时放宽(2,3)。分类688左边排序/资源/海报画质不动。
 # tv156三档画质+海报大图+首页整齐:老板定下1080/720/480可选(默认720)。逐站官网实测档位:真1080有Pornhub/YouPorn/RedTube/Tube8/Thumbzilla/xHamster/Beeg/EmpFlix/Porntrex/Rule34/PornOne(1920x1080实测);Eporner最高720有480;TEENXY最高720(360/720 master);EliteBabes720/360;KVS系(TXXX/HClips/Upornia/HDZog/PornZog)正片单档真720;XVideos/XNXX最高480;SunPorno480单档;爱交正片单档;直播CB/SC按房间档选720/1080/480。没有的档不给线不虚标,选档中央解析+预解析720后顺带预解析1080。海报:xHamster改官网imageURL1280x720(旧thumbURL526x298签名改尺寸403)、EliteBabes masonry_800x450(旧600);PH320/MG384-416签名小图改尺寸403、TEENXY300/XV368源图上限如实。首页/预置等海报全齐再出(预算加长+缺图重排),整页齐不逐张蹦。分类688左边排序/资源不动。
 # tv155画质深修:老板真机反馈模糊+定下播放固定720。慢因/糊因=tv153起播少一跳把master直给播放器自适应,壳子从最低档(240/360)起播显得像假720。改全站固定选720档(没有720选最高不超过720的真实档并如实标注480/单档,不虚标),master中央选档解析(小文件快抓+缓存,预解析照常),起播保持快。海报原图不动,分类688左边排序/打开立马出不动。
@@ -933,7 +934,8 @@ class Spider(BaseSpider):
                 Spider._preset_cache = {}
         return Spider._preset_cache
     def _preset_items(self, items):
-        vids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2], "vod_remarks": i[3]} for i in (items or [])]
+        vids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2],
+                 "vod_remarks": "EliteBabes 预览4分钟" if "elitebabes.com" in str(i[0]) else i[3]} for i in (items or [])]  # tv158:预置Elite标预览
         return self._shrink_list(vids, prio=0, wait=2.2)  # tv156:首页/切换海报全齐再出,整页齐不逐张蹦
     def _preset_refresh(self, key, tid):
         import threading as _t
@@ -1249,7 +1251,7 @@ class Spider(BaseSpider):
                 "vod_id": v.get("vod_id", ""),
                 "vod_name": (v.get("vod_name") or "")[:30],  # tv141:标题短一点布局轻
                 "vod_pic": pic,
-                "vod_remarks": (v.get("vod_remarks") or "")[:12],
+                "vod_remarks": (v.get("vod_remarks") or "")[:24],  # tv158:时长备注不截断
             })
         if len(Spider._pic_cache) > 600:
             for k in list(Spider._pic_cache)[:200]:
@@ -1801,14 +1803,16 @@ class Spider(BaseSpider):
             pool, seen, upstream, exhausted = _st[1], _st[2], _st[3], _st[4]
         else:
             pool, seen, upstream, exhausted = [], set(), 1, False
-        def _short(v):  # 14秒预览/短上传剔除(Rule34真短片站/直播保留)
+        def _short(v):  # tv158:2分钟内短上传+8分钟封顶假片剔除(Rule34/直播保留)
             if tid.startswith(("rule34|", "cb|", "sc|")):
                 return False
             mm = re.search(r"(\d+):(\d{2})(?::(\d{2}))?\s*$", v.get("vod_remarks") or "")
             if not mm:
                 return False
             sec = int(mm.group(1)) * 3600 + int(mm.group(2)) * 60 + int(mm.group(3)) if mm.group(3) else int(mm.group(1)) * 60 + int(mm.group(2))
-            return sec <= 35
+            if sec <= 120:
+                return True
+            return tid.startswith(("hclips|", "upornia|", "hdzog|", "empflix|", "pornzog|")) and 478 <= sec <= 482
         _t_start = time.time()
         _empty_streak = 0
         _did_force = False
@@ -2357,7 +2361,7 @@ class Spider(BaseSpider):
         if "teenxy.com" in p:
             return [("720P", "720"), ("360P省流", "360")]  # TEENXY官网master实测360/720,最高720无1080/480
         if "elitebabes.com" in p:
-            return [("720P", "720"), ("360P省流", "360")]  # ri2000=1280x720,ri500=640x360,无1080/480
+            return [("720P预览4分钟", "720"), ("360P预览", "360")]  # tv158:官网全4分钟预览(正片付费)如实标
         if "eporner.com" in p:
             return [("720P", "720"), ("480P", "480")]  # 官网labels最高720p
         if "porntrex.com" in p:
@@ -2511,6 +2515,8 @@ class Spider(BaseSpider):
             items = []
             for v in data.get("videos") or []:
                 title = self._clean(v.get("title") or "")
+                if host in ("hclips.com", "upornia.com", "hdzog.com") and (v.get("duration") or "") in ("07:59", "08:00"):
+                    continue  # tv158:搜索也剔8分钟封顶假片
                 if title and not any(w in title.lower() for w in self.BLOCK_WORDS):
                     items.append({"vod_id": "https://%s/videos/%s/%s/" % (host, v.get("video_id"), v.get("dir") or ""),
                                   "vod_name": title, "vod_pic": v.get("scr") or "",
@@ -3752,7 +3758,7 @@ class Spider(BaseSpider):
                     r'src="(https://cdn\.elitebabes\.com/content/[^"]+_masonry_400\.jpg)"[^>]*>'
                     r'.*?<div class="img-overlay">\s*<p><a href="(https://www\.elitebabes\.com/[^"]+/)">([^<]+)</a>',
                     text, re.S):
-                add(m.group(2), m.group(3), m.group(1))
+                add(m.group(2), m.group(3), m.group(1), "EliteBabes 预览4分钟")  # tv158:官网4分钟预览如实标
                 if len(items) >= 60:
                     break
             return items
@@ -4000,11 +4006,15 @@ class Spider(BaseSpider):
                 break
         return items
     def _txxx_list(self, page, key=None, asian=False, host="txxx.com", label="TXXX"):
+        _capped = host in ("hclips.com", "upornia.com", "hdzog.com")  # tv158:三站最新池95%恰8:00封顶
         if key:
             url = ("https://%s/api/videos2.php?params=86400/str/relevance/60/search..%d.all..&s=%s"
                    % (host, page, quote(key)))
         elif asian:
             url = ("https://%s/api/json/videos2/86400/str/latest-updates/60/categories.asian.%d.all...jsond"
+                   % (host, page))
+        elif _capped:  # tv158:默认池换most-commented正片(实测12-44分钟)
+            url = ("https://%s/api/json/videos2/86400/str/most-commented/60/..%d.all...jsond"
                    % (host, page))
         else:
             url = ("https://%s/api/json/videos2/86400/str/latest-updates/60/..%d.all...jsond"
@@ -4019,6 +4029,8 @@ class Spider(BaseSpider):
             title = self._clean(v.get("title") or "")
             if not title or any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
+            if _capped and (v.get("duration") or "") in ("07:59", "08:00"):
+                continue  # tv158:8分钟封顶短片剔除只留正片
             pic = v.get("scr") or ""
             if pic and pic in seen_pic:
                 pic = ""
