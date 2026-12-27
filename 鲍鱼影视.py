@@ -706,7 +706,7 @@ class Spider(BaseSpider):
 
     # ---------- 基础 ----------
     def getName(self):
-        return "鲍鱼影视tv127"
+        return "鲍鱼影视tv128"
 
     def init(self, extend=""):
         pass
@@ -729,8 +729,8 @@ class Spider(BaseSpider):
             sess = requests.Session()
             try:
                 from requests.adapters import HTTPAdapter
-                sess.mount("https://", HTTPAdapter(pool_connections=16, pool_maxsize=16, max_retries=0))
-                sess.mount("http://", HTTPAdapter(pool_connections=16, pool_maxsize=16, max_retries=0))
+                sess.mount("https://", HTTPAdapter(pool_connections=24, pool_maxsize=24, max_retries=0))
+                sess.mount("http://", HTTPAdapter(pool_connections=24, pool_maxsize=24, max_retries=0))
             except Exception:
                 pass
             return sess
@@ -754,6 +754,9 @@ class Spider(BaseSpider):
         return val
 
     _pic_cache = {}
+    _title_cache = {}
+    _groups_cache = None
+    _prefetch_at = 0
 
     @staticmethod
     def _shrink_pic(url):
@@ -774,7 +777,7 @@ class Spider(BaseSpider):
         if "externulls.com" in u:  # Beeg海报400x225实测12.7KB(480档15.9KB)，400宽仍清楚
             return re.sub(r"size=\d+x\d+", "size=400x225", u)
         if "empflix" in u:
-            return re.sub(r"q\d+w\d+r", "q75w420r", u)  # 420宽9.1KB(480档11.9KB)
+            return re.sub(r"q\d+w\d+r", "q75w420r", u)  # 420宽9.1KB，海报画质不动
         if "eporner.com" in u and (u.endswith("_240.jpg") or u.endswith("_360.webp")):
             return re.sub(r"_\d+\.(jpg|webp)$", "_240.webp", u)  # 427x240实测8.2KB(640档18KB)
         if "thumb.live.mmcdn.com/riw/" in u:
@@ -798,6 +801,8 @@ class Spider(BaseSpider):
             pic = self._shrink_pic(v.get("vod_pic") or "")
             if v.get("vod_id") and pic:
                 Spider._pic_cache[v["vod_id"]] = pic  # 详情页复用已加载小图，点开秒出
+            if v.get("vod_id") and v.get("vod_name"):
+                Spider._title_cache[v["vod_id"]] = v["vod_name"][:80]  # 详情秒开不用抓页取标题
             out.append({
                 "vod_id": v.get("vod_id", ""),
                 "vod_name": (v.get("vod_name") or "")[:44],
@@ -807,6 +812,9 @@ class Spider(BaseSpider):
         if len(Spider._pic_cache) > 600:
             for k in list(Spider._pic_cache)[:200]:
                 Spider._pic_cache.pop(k, None)
+        if len(Spider._title_cache) > 600:
+            for k in list(Spider._title_cache)[:200]:
+                Spider._title_cache.pop(k, None)
         return out
 
     def _clean(self, s):
@@ -839,7 +847,7 @@ class Spider(BaseSpider):
         _nocache = data is not None or ".m3u8" in url or "roomlist" in url or "get_edge" in url or "doppiocdn" in url
         _fk = "fetch|" + url
         _hit = None if _nocache else Spider._cache.get(_fk)
-        if _hit and time.time() - _hit[0] < 300 and _hit[1] \
+        if _hit and time.time() - _hit[0] < 600 and _hit[1] \
                 and (not marker or marker in _hit[1]) and len(_hit[1]) >= minlen:
             return _hit[1]
         text = ""
@@ -866,6 +874,8 @@ class Spider(BaseSpider):
                  "大长腿", "身材", "白虎", "特写")
 
     def _groups(self):
+        if Spider._groups_cache is not None:
+            return Spider._groups_cache
         asian = [(t, n) for t, n in self.CATS if t != "nikia|recommend"
                  and any(k in n for k in self._ASIAN_K)]
         beauty = [(t, n) for t, n in self.CATS if (t, n) not in asian
@@ -938,6 +948,7 @@ class Spider(BaseSpider):
             if pre in ("cb", "sc"):
                 label += "·直播"
             groups.append(("group|site:" + pre, label, sites[pre]))
+        Spider._groups_cache = groups
         return groups
 
     def homeContent(self, filter):
@@ -952,7 +963,34 @@ class Spider(BaseSpider):
                     return n
                 filters[gid] = [{"key": "cat", "name": "分类",
                                  "value": [{"n": fname(n), "v": str(i)} for i, (t, n) in enumerate(cats)]}]
-        return {"class": classes, "filters": filters, "list": self._home_list()}
+        lst = self._home_list()
+        self._prefetch_top()
+        return {"class": classes, "filters": filters, "list": lst}
+
+    def _prefetch_top(self):
+        # 首页出完错峰预取最常点分类(Nikia/亚洲)，点进去秒开；不抢首屏海报带宽
+        now = time.time()
+        if now - Spider._prefetch_at < 900:
+            return
+        Spider._prefetch_at = now
+        def run():
+            try:
+                import threading as _t
+                _t.Event().wait(3)
+                for tid in ("nikia|recommend", "teenxy|asian-porn", "xv|asian model",
+                            "xnxx|asian", "beeg|asian", "elitebabes|asian"):
+                    try:
+                        if not Spider._cache.get("cat|%s|1" % tid):
+                            self._cat_upstream(tid, 1)
+                    except Exception:
+                        pass
+            except Exception:
+                pass
+        try:
+            import threading
+            threading.Thread(target=run, daemon=True).start()
+        except Exception:
+            pass
 
     def homeVideoContent(self):
         return {"list": self._home_list()}
@@ -972,7 +1010,7 @@ class Spider(BaseSpider):
                 lambda: self._parse_xv(self._fetch(
                     "https://www.xvideos.com/?k=asian+model&p=0", "https://www.xvideos.com/"),
                     "https://www.xvideos.com", "XVideos"),
-                lambda: self._tube_list("pornzog", 1, key="asian"),
+                lambda: self._tube_list("elitebabes", 1, key="asian"),  # 换掉慢站pornzog(1.17s)，elitebabes快
                 lambda: self._beeg_list(1, "asian"),
             ]
             out, seen, seen_pic = [], set(), set()
@@ -982,7 +1020,7 @@ class Spider(BaseSpider):
                 futs = [ex.submit(j) for j in jobs]
                 parts = [[] for _ in jobs]
                 try:
-                    for f in as_completed(futs, timeout=4):
+                    for f in as_completed(futs, timeout=2.2):  # 首页不等最慢一站，2.2秒封顶
                         try:
                             parts[futs.index(f)] = f.result() or []
                         except Exception:
@@ -1006,7 +1044,7 @@ class Spider(BaseSpider):
                         seen.add(v["vod_id"]); seen_pic.add(v["vod_pic"]); out.append(v)
                 parts = parts[2:]
             idx = 0
-            while len(out) < 20 and any(idx < len(p) for p in parts):
+            while len(out) < 16 and any(idx < len(p) for p in parts):  # 首页16张海报首屏秒出
                 for part in parts:
                     if idx < len(part):
                         v = part[idx]
@@ -1015,7 +1053,7 @@ class Spider(BaseSpider):
                             seen.add(v["vod_id"])
                             seen_pic.add(v["vod_pic"])
                             out.append(v)
-                            if len(out) >= 20:
+                            if len(out) >= 16:
                                 break
                 idx += 1
             def _pw(v):
@@ -1023,8 +1061,28 @@ class Spider(BaseSpider):
                 return (3 if "preview_360p" in pic else
                         2 if "xvideos-cdn" in pic or "xnxx-cdn" in pic else
                         1 if "pix-cdn77" in pic else 0)
-            return out[:4] + sorted(out[4:20], key=_pw)  # 首页海报优先：小图快图靠前首屏秒出
-        return self._shrink_list(self._cached("home", 600, build))
+            return out[:4] + sorted(out[4:16], key=_pw)  # 首页海报优先：小图快图靠前首屏秒出
+        hit = Spider._cache.get("home")
+        if hit and hit[1]:
+            if time.time() - hit[0] >= 600:
+                # 过期先返旧首页秒开，后台刷新，不让老板等冷启动
+                try:
+                    import threading
+                    def _rb():
+                        try:
+                            v = build()
+                            if v:
+                                self._cache_put("home", v)
+                        except Exception:
+                            pass
+                    threading.Thread(target=_rb, daemon=True).start()
+                except Exception:
+                    pass
+            return self._shrink_list(hit[1])
+        val = build()
+        if val:
+            self._cache_put("home", val)
+        return self._shrink_list(val)
 
     # ---------- 分类 ----------
     def _resolve_tid(self, tid, extend):
@@ -1064,8 +1122,8 @@ class Spider(BaseSpider):
             return hit[1]
         t0 = time.time()
         r = self._category_once(tid, upstream)
-        if not r.get("list"):
-            r = self._category_once(tid, upstream)  # 空了重试一次，防偶发限流/超时显示没片
+        if not r.get("list") and time.time() - t0 < 2.5:
+            r = self._category_once(tid, upstream)  # 快空才重试(限流假空)；慢空不叠加等待
         if r.get("list"):
             self._cache_put(key, r)
         else:
@@ -1105,7 +1163,7 @@ class Spider(BaseSpider):
             page = max(1, int(pg))
         except Exception:
             page = 1
-        PAGE = 16
+        PAGE = 12  # 每页12张海报，出图快一轮，资源翻页不少
         start = (page - 1) * PAGE
         pool, seen, upstream, exhausted = [], set(), 1, False
         def _short(v):  # 14秒预览/短上传剔除(Rule34真短片站/直播保留)
@@ -1363,14 +1421,7 @@ class Spider(BaseSpider):
             lines = [("%dP" % h, str(h)) for h in hs if h in (1080, 720)]
             return lines or [("480P", "480")]
         if text and any(h in p for h in ("xvideos.com", "xnxx.com")):
-            m = re.search(r"setVideoHLS\('([^']+)'\)", text.replace("\\/", "/"))
-            if m:
-                mtext = self._fetch(m.group(1), p)
-                hs = sorted({int(x) for x in re.findall(r"RESOLUTION=\d+x(\d+)", mtext or "")},
-                            reverse=True)
-                lines = [("%dP" % h, str(h)) for h in hs if h in (1080, 720, 480, 360)]
-                if lines:
-                    return lines
+            # 不再为定档多抓一跳master(详情骨架屏)，播放时按档选variant
             if "mp4_sd" in text or "mp4_low" in text:
                 return [("标清", "480")]
         if text and "xhamster.com" in p:
@@ -1419,6 +1470,14 @@ class Spider(BaseSpider):
             title = page[3:] + " 直播间"
         elif page.startswith("sc|"):
             title = page[3:] + " 直播间"
+        elif page in Spider._pic_cache and not any(
+                h in page for h in ("empflix.com", "pornone.com", "rule34video.com",
+                                    "porntrex.com", "xhamster.com")):
+            # 列表点进来：标题/海报已缓存，详情秒开不抓页(旧版抓页+抓master两跳骨架屏)，
+            # 播放地址后台预解析；实际档站(empflix等)仍抓页防画质虚标
+            title = Spider._title_cache.get(page) or \
+                page.rstrip("/").split("/")[-1].replace("-", " ").replace("_", " ").strip() or "视频"
+            pic = Spider._pic_cache.get(page) or ""
         else:
             title = page.rstrip("/").split("/")[-1].replace("-", " ").replace("_", " ").strip() or "视频"
             try:
@@ -1495,9 +1554,9 @@ class Spider(BaseSpider):
             _hit = Spider._cache.get("search|%s" % key.lower())
             if _hit and time.time() - _hit[0] < 300:
                 _all = _hit[1]
-                return {"list": _all[(spage - 1) * 24:spage * 24], "page": spage,
-                        "pagecount": max(spage, (len(_all) + 23) // 24),
-                        "limit": 24, "total": len(_all)}
+                return {"list": _all[(spage - 1) * 16:spage * 16], "page": spage,
+                        "pagecount": max(spage, (len(_all) + 15) // 16),
+                        "limit": 16, "total": len(_all)}
             spage = 1
 
         def job_teenxy():
@@ -1538,9 +1597,9 @@ class Spider(BaseSpider):
             ex = ThreadPoolExecutor(max_workers=12)
             fut_map = {ex.submit(j): i for i, j in enumerate(jobs)}
             try:
-                for f in as_completed(fut_map, timeout=6):
+                for f in as_completed(fut_map, timeout=3.5):  # 搜索不等最慢站
                     try:
-                        results[fut_map[f]] = (f.result() or [])[:24]
+                        results[fut_map[f]] = (f.result() or [])[:16]
                     except Exception:
                         results[fut_map[f]] = []
             except Exception:
@@ -1566,9 +1625,9 @@ class Spider(BaseSpider):
                 vids.append(v)
         vids = self._shrink_list(vids)
         self._cache_put("search|%s" % key.lower(), vids)
-        return {"list": vids[:24], "page": 1,
-                "pagecount": max(1, (len(vids) + 23) // 24),
-                "limit": 24, "total": len(vids)}
+        return {"list": vids[:16], "page": 1,
+                "pagecount": max(1, (len(vids) + 15) // 16),
+                "limit": 16, "total": len(vids)}
 
     # ---------- 通用直链兜底 ----------
     def _direct_url(self, page_url, quality="720"):
@@ -1794,6 +1853,8 @@ class Spider(BaseSpider):
                 master = pick[0]
                 break
         master = master or urls[0]
+        if "P_" in master or "/index" in master:
+            return master  # 已是指定档分片列表，少抓一跳起播快
         mtext = self._fetch(master, page, ua=self.DUA, timeout=3)
         if "#EXT-X-STREAM-INF" in (mtext or ""):
             return self._pick_variant(master, mtext, quality)
@@ -1843,7 +1904,7 @@ class Spider(BaseSpider):
             if master:
                 break
         master = master or urljoin(page, cands[0][1])
-        if ".m3u8" in master:
+        if ".m3u8" in master and "P_" not in master and "/index" not in master:
             mtext = self._fetch(master, page, timeout=3)
             if "#EXT-X-STREAM-INF" in (mtext or ""):
                 return self._pick_variant(master, mtext, quality)
@@ -2280,10 +2341,27 @@ class Spider(BaseSpider):
         keyword = kind[7:].lower() if kind.startswith("search:") else ""
         out, seen = [], set()
         start_offset = (page - 1) * 240
-        for step in range(6):
-            models = self._sc_models(start_offset + step * 60, "girls")
+        # 中国/亚洲筛选：3个offset并行抓(旧串行6轮最慢7.66秒)，凑够18就停
+        batches = []
+        try:
+            from concurrent.futures import ThreadPoolExecutor
+            ex = ThreadPoolExecutor(max_workers=3)
+            futs = [ex.submit(self._sc_models, start_offset + i * 60, "girls")
+                    for i in range(6)]
+            for f in futs:
+                try:
+                    batches.append(f.result(timeout=5) or [])
+                except Exception:
+                    batches.append([])
+                if sum(1 for b in batches for m in b
+                       if not want_countries or (m.get("country") or "").lower() in want_countries) >= 18:
+                    break
+            ex.shutdown(wait=False, cancel_futures=True)
+        except Exception:
+            batches = [self._sc_models(start_offset, "girls")]
+        for models in batches:
             if not models:
-                break
+                continue
             for m in models:
                 item = self._sc_item(m)
                 if not item or item["vod_id"] in seen:
@@ -2297,9 +2375,9 @@ class Spider(BaseSpider):
                         continue
                 seen.add(item["vod_id"])
                 out.append(item)
-                if len(out) >= 30:
+                if len(out) >= 18:
                     break
-            if len(out) >= 30:
+            if len(out) >= 18:
                 break
         return out[:60]
 
@@ -2521,18 +2599,12 @@ class Spider(BaseSpider):
         url = self._tube_url(site, page, key)
         ua = self.DUA if site == "xhamster" else self.UA
         if site == "eporner":
-            sess = self._session()
-            try:
-                sess.get("https://www.eporner.com/",
-                         headers={"User-Agent": self.UA, "Referer": "https://www.eporner.com/"},
-                         timeout=4)
-            except Exception:
-                pass
-            text = self._fetch(url, host + "/", ua=self.UA, tries=3, minlen=20000)
+            # 不再先热身抓首页(白等一跳)，小页也解析
+            text = self._fetch(url, host + "/", ua=self.UA, tries=2, minlen=3000)
             items = self._parse_tube(text, site)
             if not items and key and not key.startswith(("tag:", "cat:")):
                 text = self._fetch("https://www.eporner.com/search/%s/%d/" % (quote(key), page),
-                                   host + "/", ua=self.UA, tries=2, minlen=20000)
+                                   host + "/", ua=self.UA, tries=2, minlen=3000)
                 items = self._parse_tube(text, site)
             return items
         marker = "pageURL" if site == "xhamster" else None
@@ -2548,14 +2620,14 @@ class Spider(BaseSpider):
     def _card_pic(self, card):
         """卡内封面：thumb图优先，拒绝svg/logo/广告/占位。"""
         cands = []
-        for attr in ("data-original", "data-src", "data-poster", "data-lazy-src", "src"):
-            for u in re.findall(attr + r'=["\'](https?://[^"\']+)', card):
-                cands.append(u)
         for ss in re.findall(r'(?:data-srcset|srcset)=["\']([^"\']+)', card):
             _parts = re.findall(r"(https?://[^\s,]+)\s*(\d+(?:\.\d+)?[xw])?", ss)
             if _parts:
-                # srcset取最大档(RedTube 2x=384清晰，旧取1x=192最糊)
+                # srcset最大档优先(RedTube 2x=384清晰，旧先取data-src=192最糊)
                 cands.append(max(_parts, key=lambda x: float(re.sub(r"[^0-9.]", "", x[1] or "1") or 1))[0])
+        for attr in ("data-original", "data-src", "data-poster", "data-lazy-src", "src"):
+            for u in re.findall(attr + r'=["\'](https?://[^"\']+)', card):
+                cands.append(u)
         bad = (".svg", "logo", "avatar", "placeholder", "smartpop", "addto", "hd.svg",
                "/ads/", "banner")
         good = [u.replace("&amp;", "&") for u in cands
@@ -2641,8 +2713,8 @@ class Spider(BaseSpider):
                     break
             return items
         markers = {
-            "youporn": 'data-testid="video-box"', "tube8": 'data-testid="video-box"',
-            "thumbzilla": 'data-testid="video-box"', "redtube": 'data-testid="video-box"',
+            "youporn": 'data-testid="video-box', "tube8": 'data-testid="video-box',
+            "thumbzilla": 'data-testid="video-box', "redtube": 'data-testid="video-box',  # 模特页属性后带换行
             "eporner": '<div class="mb" data-id=', "pornone": "videocard",
             "sunporno": 'class="item', "empflix": "data-vid=",
             "pornzog": "thumb-video lol2", "rule34": "item thumb video_",
