@@ -36,7 +36,7 @@ class Spider(BaseSpider):
     CATS = [
         ("xv|chinese influencer", "中国网红"),
         ("xv|tanhua chinese", "探花"),
-        ("xv|chinese camgirl", "糖心"),
+        ("xv|chinese camgirl", "糖心Vlog"),
         ("xv|chinese model", "天美"),
         ("xv|chinese model pink", "蜜桃"),
         ("xv|chinese camgirl", "星空"),
