@@ -878,15 +878,47 @@ class Spider(BaseSpider):
             return (kw, site_q)
         asian.sort(key=prio)
         beauty.sort(key=prio)
+        # 筛选排整齐：亚洲/颜值组按站序+名字；站内按最新→亚洲国家→类型→模特频道→搜索
+        _site_rank = {"teenxy": 0, "elitebabes": 1, "beeg": 2, "porntrex": 3,
+                      "xv": 4, "ph": 5, "xnxx": 6, "youporn": 7, "xhamster": 8,
+                      "txxx": 9, "hclips": 10, "upornia": 11, "hdzog": 12,
+                      "pornzog": 13, "redtube": 14, "tube8": 15, "thumbzilla": 16,
+                      "eporner": 17, "pornone": 18, "empflix": 19, "sunporno": 20,
+                      "rule34": 21, "cb": 22, "sc": 23}
+        asian.sort(key=lambda c: (_site_rank.get(c[0].split("|")[0], 99), c[1]))
+        beauty.sort(key=lambda c: (_site_rank.get(c[0].split("|")[0], 99), c[1]))
+        def _type_rank(c):
+            _t, n = c
+            if any(k in n for k in ("最新", "热门", "全部", "精选", "推荐")):
+                return 0
+            if any(k in n for k in self._ASIAN_K):
+                return 1
+            if "模特" in n or "频道" in n or "直播" in n:
+                return 3
+            if n.endswith("搜索"):
+                return 4
+            return 2
+        for _pre in sites:
+            sites[_pre].sort(key=lambda c: (_type_rank(c), c[1]))
         site_order = ["teenxy", "elitebabes", "beeg", "porntrex", "xv", "ph",
                       "xnxx", "youporn", "xhamster", "txxx", "hclips", "upornia",
                       "hdzog", "pornzog", "redtube", "tube8", "thumbzilla",
                       "eporner", "pornone", "empflix", "sunporno", "rule34",
                       "cb", "sc"]
         order.sort(key=lambda pre: site_order.index(pre) if pre in site_order else 99)
-        groups = [("nikia|recommend", "Nikia·推荐", None),
-                  ("group|asian", "亚洲·分类", asian),
-                  ("group|beauty", "颜值高·粉嫩身材好", beauty)]
+        # 亚洲默认出快站亚洲片（TEENXY官网分类），不拿XV搜索当默认（壳子易超时空）
+        for pref in ("xnxx|asian", "xv|asian model", "teenxy|asian-porn"):
+            asian.sort(key=lambda c, pref=pref: 0 if c[0] == pref else 1)
+        # Nikia后亚洲分类顶层直达（不用点筛选），顶层总数控制在40内防滑动卡
+        catmap = dict(self.CATS)
+        direct_asian = ["teenxy|asian-porn", "xv|asian model", "xnxx|asian",
+                        "ph|asian", "porntrex|categories/asian", "beeg|asian",
+                        "xv|chinese webcam", "xv|korean girl", "xv|japanese",
+                        "xv|thai", "teenxy|japanese-porn", "elitebabes|asian"]
+        groups = [("nikia|recommend", "Nikia·推荐", None)]
+        groups += [(t, catmap[t], None) for t in direct_asian if t in catmap]
+        groups += [("group|asian", "亚洲·分类", asian),
+                   ("group|beauty", "颜值高·粉嫩身材好", beauty)]
         for pre in order:
             label = sites[pre][0][1].split("·")[0]
             if pre in ("cb", "sc"):
@@ -1013,8 +1045,8 @@ class Spider(BaseSpider):
             return hit[1]
         t0 = time.time()
         r = self._category_once(tid, upstream)
-        if not r.get("list") and time.time() - t0 < 2.5:
-            r = self._category_once(tid, upstream)
+        if not r.get("list"):
+            r = self._category_once(tid, upstream)  # 空了重试一次，防偶发限流/超时显示没片
         if r.get("list"):
             self._cache_put(key, r)
         else:
@@ -1022,6 +1054,32 @@ class Spider(BaseSpider):
         return r
 
     def categoryContent(self, tid, pg, filter, extend):
+        # 顶层分组点开直接出片：默认分类空/超时自动换组内下一个分类兜底，
+        # 筛选只是换具体分类，不点筛选也不能显示「没有影片」
+        if (tid or "").startswith("group|"):
+            want = ""
+            if isinstance(extend, dict):
+                want = str(extend.get("cat") or "")
+            elif isinstance(extend, str) and extend:
+                try:
+                    want = str(json.loads(extend).get("cat") or "")
+                except Exception:
+                    want = extend
+            if want in ("", "0"):
+                cats = []
+                for gid, _n, gcats in self._groups():
+                    if gid == tid:
+                        cats = gcats or []
+                        break
+                r = {"list": []}
+                for ct, _cn in cats[:4]:
+                    r = self._category_page(ct, pg, filter, {})
+                    if r.get("list"):
+                        return r
+                return r
+        return self._category_page(tid, pg, filter, extend)
+
+    def _category_page(self, tid, pg, filter, extend):
         # 每页20条：封面突发再减，滑动跟手；上游多页拼流切片，资源一条不少
         tid = self._resolve_tid(tid, extend)
         try:
