@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼影视tv129
+# TVBox / 影视壳子 Python 源：鲍鱼影视tv130
 # 麻豆/天美/糖心等传媒免费：官网直连被断/无网页片单不冒充，爱交真接传媒分类+6站麻豆免费搜索+
 # 天美/糖心Vlog/玩偶姐姐搜索(标题过滤保对版、剔预告短片)，饼干姐姐/探花/按摩店/日本综艺放后面；
 # 海报加载提速：MG系海报加@Referer破403黑屏、小而清尺寸、海报优先排序；画质不动1080/720对版。
@@ -480,13 +480,13 @@ class Spider(BaseSpider):
         ('eporner|tag:indian', 'Eporner·印度'),
         ('eporner|tag:latina', 'Eporner·拉丁'),
         ('eporner|tag:pinay', 'Eporner·菲律宾'),
-        ('eporner|cat:ebony', 'Eporner·黑人'),
-        ('eporner|cat:shemale', 'Eporner·人妖'),
-        ('eporner|cat:pregnant', 'Eporner·孕妇'),
-        ('eporner|cat:cosplay', 'Eporner·Cosplay'),
-        ('eporner|cat:webcam', 'Eporner·主播'),
-        ('eporner|cat:blonde', 'Eporner·金发'),
-        ('eporner|cat:uniform', 'Eporner·制服'),
+        ('eporner|ebony', 'Eporner·黑人'),
+        ('eporner|shemale', 'Eporner·人妖'),
+        ('eporner|pregnant', 'Eporner·孕妇'),
+        ('eporner|cosplay', 'Eporner·Cosplay'),
+        ('eporner|webcam', 'Eporner·主播'),
+        ('eporner|blonde', 'Eporner·金发'),
+        ('eporner|uniform', 'Eporner·制服'),
         ('pornone|chinese', 'PornOne·中国'),
         ('pornone|thai', 'PornOne·泰国'),
         ('pornone|indian', 'PornOne·印度'),
@@ -657,6 +657,50 @@ class Spider(BaseSpider):
         ('porntrex|categories/masturbation', 'Porntrex·自慰'),
         ('porntrex|categories/creampie', 'Porntrex·中出'),
         ('porntrex|categories/czech', 'Porntrex·捷克'),
+        ('teenxy|latinas', 'TEENXY·拉丁'),
+        ('teenxy|czech-porn', 'TEENXY·捷克'),
+        ('teenxy|search/vietnamese', 'TEENXY·越南搜索'),
+        ('teenxy|search/filipina', 'TEENXY·菲律宾搜索'),
+        ('teenxy|search/sri%20lankan', 'TEENXY·斯里兰卡搜索'),
+        ('teenxy|search/kazakh', 'TEENXY·哈萨克斯坦搜索'),
+        ('teenxy|search/ukrainian', 'TEENXY·乌克兰搜索'),
+        ('teenxy|search/belarusian', 'TEENXY·白俄罗斯搜索'),
+        ('teenxy|search/slovak', 'TEENXY·斯洛伐克搜索'),
+        ('teenxy|search/hungarian', 'TEENXY·匈牙利搜索'),
+        ('teenxy|search/romanian', 'TEENXY·罗马尼亚搜索'),
+        ('teenxy|search/turkish', 'TEENXY·土耳其搜索'),
+        ('teenxy|search/french', 'TEENXY·法国搜索'),
+        ('teenxy|search/german', 'TEENXY·德国搜索'),
+        ('teenxy|search/italian', 'TEENXY·意大利搜索'),
+        ('teenxy|search/spanish', 'TEENXY·西班牙搜索'),
+        ('teenxy|search/dutch', 'TEENXY·荷兰搜索'),
+        ('teenxy|search/swedish', 'TEENXY·瑞典搜索'),
+        ('teenxy|search/danish', 'TEENXY·丹麦搜索'),
+        ('teenxy|search/irish', 'TEENXY·爱尔兰搜索'),
+        ('teenxy|search/canadian', 'TEENXY·加拿大搜索'),
+        ('teenxy|search/mexican', 'TEENXY·墨西哥搜索'),
+        ('teenxy|search/argentina', 'TEENXY·阿根廷搜索'),
+        ('teenxy|search/colombian', 'TEENXY·哥伦比亚搜索'),
+        ('teenxy|search/venezuelan', 'TEENXY·委内瑞拉搜索'),
+        ('teenxy|search/cuban', 'TEENXY·古巴搜索'),
+        ('teenxy|search/puerto%20rican', 'TEENXY·波多黎各搜索'),
+        ('teenxy|search/australian', 'TEENXY·澳大利亚搜索'),
+        ('teenxy|search/south%20african', 'TEENXY·南非搜索'),
+        ('teenxy|search/afghan', 'TEENXY·阿富汗搜索'),
+        ('teenxy|search/arab', 'TEENXY·阿拉伯搜索'),
+        ('teenxy|search/african', 'TEENXY·非洲搜索'),
+        ('teenxy|search/european', 'TEENXY·欧洲搜索'),
+        ('teenxy|search/chinese%20beautiful', 'TEENXY·中国精选搜索'),
+        ('teenxy|search/japanese%20beautiful', 'TEENXY·日本精选搜索'),
+        ('teenxy|search/thai%20beautiful', 'TEENXY·泰国精选搜索'),
+        ('teenxy|search/russian%20beautiful', 'TEENXY·俄罗斯精选搜索'),
+        ('teenxy|search/ukrainian%20beautiful', 'TEENXY·乌克兰精选搜索'),
+        ('teenxy|search/czech%20beautiful', 'TEENXY·捷克精选搜索'),
+        ('teenxy|search/british%20beautiful', 'TEENXY·英国精选搜索'),
+        ('teenxy|search/french%20beautiful', 'TEENXY·法国精选搜索'),
+        ('teenxy|search/italian%20beautiful', 'TEENXY·意大利精选搜索'),
+        ('teenxy|search/latina%20beautiful', 'TEENXY·拉丁精选搜索'),
+        ('teenxy|search/european%20beautiful', 'TEENXY·欧洲精选搜索'),
         ('teenxy|search/chinese', 'TEENXY·中国搜索'),
         ('teenxy|search/thai', 'TEENXY·泰国搜索'),
         ('teenxy|search/korean', 'TEENXY·韩国搜索'),
@@ -718,6 +762,54 @@ class Spider(BaseSpider):
         "taiwanese girl": r"taiwan|台湾|台灣",
         "hong kong girl": r"hong\s?kong|香港",
     }
+    # TEENXY国家搜索标题过滤：资源必须对应国家，名实对应（官网分类不滤）
+    TEENXY_COUNTRY_FILTER = {
+        "teenxy|search/chinese%20beautiful": r"chinese|china",
+        "teenxy|search/japanese%20beautiful": r"japanese|japan",
+        "teenxy|search/thai%20beautiful": r"thai|thailand",
+        "teenxy|search/russian%20beautiful": r"russian|russia",
+        "teenxy|search/ukrainian%20beautiful": r"ukrainian|ukraine",
+        "teenxy|search/czech%20beautiful": r"czech",
+        "teenxy|search/british%20beautiful": r"british|britain",
+        "teenxy|search/french%20beautiful": r"french|france",
+        "teenxy|search/italian%20beautiful": r"italian|italy",
+        "teenxy|search/latina%20beautiful": r"latina|latino",
+        "teenxy|search/european%20beautiful": r"european|europe",
+        "teenxy|search/chinese": r"chinese|china",
+        "teenxy|search/thai": r"thai|thailand",
+        "teenxy|search/korean": r"korean|korea",
+        "teenxy|search/vietnamese": r"vietnamese|vietnam",
+        "teenxy|search/filipina": r"filipina|filipino|philippines",
+        "teenxy|search/sri%20lankan": r"sri\s?lankan|sri\s?lanka",
+        "teenxy|search/kazakh": r"kazakh",
+        "teenxy|search/ukrainian": r"ukrainian|ukraine",
+        "teenxy|search/belarusian": r"belarusian|belarus",
+        "teenxy|search/slovak": r"slovak",
+        "teenxy|search/hungarian": r"hungarian|hungary",
+        "teenxy|search/romanian": r"romanian|romania",
+        "teenxy|search/turkish": r"turkish|turkey",
+        "teenxy|search/french": r"french|france",
+        "teenxy|search/german": r"german|germany",
+        "teenxy|search/italian": r"italian|italy",
+        "teenxy|search/spanish": r"spanish|spain",
+        "teenxy|search/dutch": r"dutch|netherlands|holland",
+        "teenxy|search/swedish": r"swedish|sweden",
+        "teenxy|search/danish": r"danish|denmark",
+        "teenxy|search/irish": r"irish|ireland",
+        "teenxy|search/canadian": r"canadian|canada",
+        "teenxy|search/mexican": r"mexican|mexico",
+        "teenxy|search/argentina": r"argentina|argentinian",
+        "teenxy|search/colombian": r"colombian|colombia",
+        "teenxy|search/venezuelan": r"venezuelan|venezuela",
+        "teenxy|search/cuban": r"cuban|cuba",
+        "teenxy|search/puerto%20rican": r"puerto\s?rican|puerto\s?rico",
+        "teenxy|search/australian": r"australian|australia",
+        "teenxy|search/south%20african": r"south[\s-]african|south\s?africa",
+        "teenxy|search/afghan": r"afghan",
+        "teenxy|search/arab": r"arab|muslim",
+        "teenxy|search/african": r"african|africa",
+        "teenxy|search/european": r"european|europe",
+    }
     SC_MIRRORS = ["https://xlivesex.com", "https://zh.xlivesex.com", "https://zh.stripchats.io",
                   "https://stripchats.io", "https://zh.stripol.com", "https://stripchat.global",
                   "https://stripchat.cam", "https://stripchat.com"]
@@ -734,7 +826,7 @@ class Spider(BaseSpider):
 
     # ---------- 基础 ----------
     def getName(self):
-        return "鲍鱼影视tv129"
+        return "鲍鱼影视tv130"
 
     def init(self, extend=""):
         pass
@@ -974,9 +1066,9 @@ class Spider(BaseSpider):
         groups += [("group|asian", "亚洲·分类", asian),
                    ("group|beauty", "颜值高·粉嫩身材好", beauty)]
         for pre in order:
-            label = sites[pre][0][1].split("·")[0]
+            label = sites[pre][0][1].split("·")[0] + "·分类"
             if pre in ("cb", "sc"):
-                label += "·直播"
+                label = sites[pre][0][1].split("·")[0] + "·直播分类"
             groups.append(("group|site:" + pre, label, sites[pre]))
         Spider._groups_cache = groups
         return groups
@@ -1298,6 +1390,9 @@ class Spider(BaseSpider):
             kept = [v for v in vids if self.KEEP_CN.search(v["vod_name"])
                     and not self.DROP_NONCN.search(v["vod_name"])]
             return kept if len(kept) >= 5 else vids
+        if tid in self.TEENXY_COUNTRY_FILTER:
+            pat = re.compile(self.TEENXY_COUNTRY_FILTER[tid], re.I)
+            return [v for v in vids if pat.search(v["vod_name"])]
         if site == "xv" and path in self.XV_COUNTRY_FILTER:
             pat = re.compile(self.XV_COUNTRY_FILTER[path], re.I)
             kept = [v for v in vids if pat.search(v["vod_name"])]
@@ -1641,6 +1736,9 @@ class Spider(BaseSpider):
             return [("720P", "720"), ("流畅360P", "360")]
         if "aijiaox.com" in p:
             return [("正片", "720")]  # 爱交单档正片，不虚标分辨率
+        if not text and any(h in p for h in ("porntrex.com", "pornone.com", "empflix.com",
+                                             "rule34video.com", "xhamster.com")):
+            return [("正片", "1080"), ("流畅线", "720")]  # 详情秒开不抓页定档，不虚标
         if any(h in p for h in ("pornhub.com", "porntrex.com", "youporn.com", "tube8.com",
                                 "pornone.com", "empflix.com", "rule34video.com",
                                 "xvideos.com", "xnxx.com", "xhamster.com")) \
@@ -1671,11 +1769,9 @@ class Spider(BaseSpider):
             title = page[3:] + " 直播间"
         elif page.startswith("sc|"):
             title = page[3:] + " 直播间"
-        elif page in Spider._pic_cache and not any(
-                h in page for h in ("empflix.com", "pornone.com", "rule34video.com",
-                                    "porntrex.com", "xhamster.com")):
-            # 列表点进来：标题/海报已缓存，详情秒开不抓页(旧版抓页+抓master两跳骨架屏)，
-            # 播放地址后台预解析；实际档站(empflix等)仍抓页防画质虚标
+        elif page in Spider._pic_cache:
+            # 列表点进来：标题/海报已缓存，详情全站秒开不抓页(播放界面不卡骨架屏)，
+            # 播放地址后台预解析；实际档站线路标正片/流畅线不虚标分辨率，播放时取最高档
             title = Spider._title_cache.get(page) or \
                 page.rstrip("/").split("/")[-1].replace("-", " ").replace("_", " ").strip() or "视频"
             pic = Spider._pic_cache.get(page) or ""
