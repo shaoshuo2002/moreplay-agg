@@ -189,7 +189,6 @@ class Spider(BaseSpider):
         ("ph|mv", "Pornhub·热门漂亮"),
         ("ph|asian", "Pornhub·亚洲"),
         ("xv|hqporner", "HQPorner"),
-        ("xv|txxx", "TXXX"),
         ("xv|beeg", "Beeg"),
         ("teenxy|search/Elite Babes", "EliteBabes"),
         ("teenxy|search/Ultra Films", "UltraFilms"),
@@ -274,6 +273,8 @@ class Spider(BaseSpider):
         ("pornone|asian", "PornOne·亚洲"),
         ("xhamster|new", "xHamster·全部最新"),
         ("xhamster|asian", "xHamster·亚洲"),
+        ("txxx|new", "TXXX·全部最新"),
+        ("txxx|asian", "TXXX·亚洲"),
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
@@ -412,6 +413,9 @@ class Spider(BaseSpider):
                     url = "https://www.pornhub.com/video?o=mv&page=%d" % page
                 vids = self._parse_ph(self._fetch_ph(url))
                 pagecount = 999
+            elif site == "txxx":
+                vids = self._txxx_list(page, asian=(path == "asian"))
+                pagecount = 999
             elif site in self.TUBE:
                 if path == "asian":
                     vids = self._tube_list(site, page, key="asian")
@@ -482,11 +486,11 @@ class Spider(BaseSpider):
                                    "https://www.xnxx.com", "XNXX"),
             lambda: self._parse_porntrex(self._fetch_url("https://www.porntrex.com/search/%s/%s" % (quote(key), ("%d/" % spage) if spage > 1 else ""), "https://www.porntrex.com/")),
             lambda: self._parse_ph(self._fetch_ph("https://www.pornhub.com/video/search?search=%s&page=%d" % (quote(key), spage))),
-        ] + [(lambda s=site: self._tube_list(s, spage, key=key)) for site in self.TUBE]
+        ] + [(lambda s=site: self._tube_list(s, spage, key=key)) for site in self.TUBE] + [lambda: self._txxx_list(spage, key=key)]
         results = [[] for _ in jobs]
         try:
             from concurrent.futures import ThreadPoolExecutor
-            with ThreadPoolExecutor(max_workers=11) as ex:
+            with ThreadPoolExecutor(max_workers=12) as ex:
                 futs = [ex.submit(j) for j in jobs]
                 for i, f in enumerate(futs):
                     try:
@@ -585,6 +589,10 @@ class Spider(BaseSpider):
                 pick = [u for u in urls if quality + "P" in u] or [u for u in urls if "720P" in u] or urls[:1]
                 if pick:
                     return {"parse": 0, "jx": 0, "playUrl": "", "url": pick[0], "header": headers}
+            if "txxx.com" in page:
+                u = self._txxx_direct(page)
+                if u:
+                    return {"parse": 0, "jx": 0, "playUrl": "", "url": u, "header": headers}
             if "porntrex.com" in page:
                 u = self._porntrex_direct(page, quality)
                 if u:
@@ -691,6 +699,61 @@ class Spider(BaseSpider):
         else:
             url = list_t.format(page=page)
         return self._parse_tube(self._fetch_url(url, host + "/"), site)
+
+
+    def _txxx_list(self, page, key=None, asian=False):
+        import json as _json
+        if key:
+            url = ("https://txxx.com/api/videos2.php?params=86400/str/relevance/60/search..%d.all..&s=%s"
+                   % (page, quote(key)))
+        elif asian:
+            url = ("https://txxx.com/api/json/videos2/86400/str/latest-updates/60/categories.asian.%d.all...jsond" % page)
+        else:
+            url = ("https://txxx.com/api/json/videos2/86400/str/latest-updates/60/..%d.all...jsond" % page)
+        try:
+            data = _json.loads(self._fetch_url(url, "https://txxx.com/"))
+        except Exception:
+            return []
+        items = []
+        for v in data.get("videos") or []:
+            title = self._clean(v.get("title") or "")
+            if not title or any(w in title.lower() for w in self.BLOCK_WORDS):
+                continue
+            items.append({
+                "vod_id": "https://txxx.com/videos/%s/%s/" % (v.get("video_id"), v.get("dir") or ""),
+                "vod_name": title,
+                "vod_pic": v.get("scr") or "",
+                "vod_remarks": ("TXXX " + (v.get("duration") or "")).strip(),
+            })
+        return items
+
+    def _txxx_direct(self, page):
+        import json as _json, base64 as _b64
+        m = re.search(r"/videos/(\d+)/", page)
+        if not m:
+            return ""
+        try:
+            data = _json.loads(self._fetch_url(
+                "https://txxx.com/api/videofile.php?video_id=%s&lifetime=8640000" % m.group(1),
+                "https://txxx.com/"))
+        except Exception:
+            return ""
+        look = {"\u0405": "S", "\u0406": "I", "\u0408": "J", "\u0410": "A", "\u0412": "B",
+                "\u0415": "E", "\u041a": "K", "\u041c": "M", "\u041d": "H", "\u041e": "O",
+                "\u0420": "P", "\u0421": "C", "\u0422": "T", "\u0425": "X",
+                "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c",
+                "\u0443": "y", "\u0445": "x", "~": "="}
+        for f in data or []:
+            enc = f.get("video_url") or ""
+            if not enc:
+                continue
+            try:
+                dec = _b64.b64decode("".join(look.get(ch, ch) for ch in enc)).decode("utf-8", "ignore")
+            except Exception:
+                continue
+            if dec.startswith("/get_file/"):
+                return "https://txxx.com" + dec
+        return ""
 
     def _parse_xv(self, page_html, host, site_name):
         items, seen = [], set()
