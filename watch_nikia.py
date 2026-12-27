@@ -190,6 +190,10 @@ class Spider(BaseSpider):
         ("porntrex|categories/shemale", "Porntrex·人妖"),
         ("ph|mv", "Pornhub·热门漂亮"),
         ("ph|asian", "Pornhub·亚洲"),
+        ("xv|chinese model", "天美"),
+        ("xv|chinese model pink", "蜜桃"),
+        ("xv|chinese camgirl", "星空"),
+        ("xv|chinese", "91制片厂"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
