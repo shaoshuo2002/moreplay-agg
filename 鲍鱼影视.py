@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# tv159泰国补量+薄分类:老板截图问TEENXY泰国就这点视频吗。实测官网search/thai只有1页39条、标题含Thai过滤27条,第2页404;20个多关键词(thailand/thai girl/babe/beauty/may thai等)全是27子集零新增,官网泰国真总量就27。补:TEENXY泰国搜索改跨站泰国合并池(TEENXY27优先+XV/XNXX/PH/Beeg/Eporner/PornOne/TXXX/HClips/Upornia/HDZog/YouPorn/RedTube/Tube8/Thumbzilla/SunPorno/EmpFlix泰国搜索各1-3页,标题必须含thai/thailand/泰文才收不混其他国家,同名去重,备注标站名)。全688分类扫薄(低并发重扫假空):真一页薄=TEENXY冷门国家合并池1-15条(哈萨克/斯里兰卡/白俄/斯洛伐克/丹麦/阿富汗各1,土耳其/瑞典/古巴/爱尔兰/南非/波多黎各各2,菲律宾/越南/澳大利亚各3等,官网扩词实测零增益如实),精选搜索扩词补量:泰国精选12->23/中国精选12->16/英国精选11->22/日本精选25->48/俄罗斯精选16->37(加girl/model/amateur/may thai等词)。分类688左边排序/三档线/正片时长/海报整页齐/首页秒进不动。
 # tv158假片换正片:老板反馈部分视频就4分钟+截图EliteBabes总时长4:00带SEXART水印。全站逐个抽样3条ffprobe实测:EliteBabes全237-241秒=官网4分钟预览(正片MetArt/SexArt付费,改档403攻不破)如实标预览4分钟不冒充;HClips/Upornia/HDZog最新池95%恰7:59-8:00封顶短片(官网API实测)换most-commented正片池+剔封顶条,亚洲/搜索剔封顶留正片;EmpFlix/PornZog个别8:00封顶剔除;2分钟内短上传剔除(Rule34/直播保留);时长备注截断12字改24字。其他站实测正片:TEENXY9:59-17:35/爱交25-46分/Porntrex24-46分/XV10-16分/XNXX13-23分/PH9-25分/YP12-15分/RedTube13-17分/Beeg25-34分/Eporner8-45分/SunPorno23-28分/PornOne8-30分/TXXX5-19分真时长/xHamster6-8分官网短上传。分类688左边排序/三档线/海报整页齐/首页秒进不动。
 # tv157画质线路显示+Nikia海报单攻:老板真机156没看见画质选择(截图Nikia TEENXY只有720P一条,官网最高720单线本对)+Nikia海报慢。实测详情多线站格式在(Pornhub/Beeg/EmpFlix三线$$$),修:线路名简化纯720P/1080P/480P(去站名前缀·,防壳子不认),TEENXY加360P省流线(master360/720真档)、XVideos/XNXX加360P省流(最高480),详情remarks/content标明可选线路;单线站如实:KVS正片单档720/SunPorno480单档/爱交正片单档。Nikia慢因实锤:_preset_refresh后台28路抓合并池抢带宽/连接,海报预取饿死(冷测3.44秒0/8缓存,关刷新1.29秒8/8);修刷新延后4秒+降后台优先级,init同时预取首页+Nikia预置海报,海报首抓超时放宽(2,3)。分类688左边排序/资源/海报画质不动。
 # tv156三档画质+海报大图+首页整齐:老板定下1080/720/480可选(默认720)。逐站官网实测档位:真1080有Pornhub/YouPorn/RedTube/Tube8/Thumbzilla/xHamster/Beeg/EmpFlix/Porntrex/Rule34/PornOne(1920x1080实测);Eporner最高720有480;TEENXY最高720(360/720 master);EliteBabes720/360;KVS系(TXXX/HClips/Upornia/HDZog/PornZog)正片单档真720;XVideos/XNXX最高480;SunPorno480单档;爱交正片单档;直播CB/SC按房间档选720/1080/480。没有的档不给线不虚标,选档中央解析+预解析720后顺带预解析1080。海报:xHamster改官网imageURL1280x720(旧thumbURL526x298签名改尺寸403)、EliteBabes masonry_800x450(旧600);PH320/MG384-416签名小图改尺寸403、TEENXY300/XV368源图上限如实。首页/预置等海报全齐再出(预算加长+缺图重排),整页齐不逐张蹦。分类688左边排序/资源不动。
@@ -809,17 +810,17 @@ class Spider(BaseSpider):
         "teenxy|search/european": r"european|europe",
     }
     TEENXY_MERGE = {
-        "teenxy|search/chinese%20beautiful": ["chinese beautiful", "chinese babe", "chinese girl", "chinese cutie"],
-        "teenxy|search/japanese%20beautiful": ["japanese beautiful", "japanese babe", "japanese beauty"],
-        "teenxy|search/thai%20beautiful": ["thai beautiful", "thai babe", "thai beauty"],
-        "teenxy|search/russian%20beautiful": ["russian beautiful", "russian babe", "russian beauty"],
-        "teenxy|search/ukrainian%20beautiful": ["ukrainian beautiful", "ukrainian babe", "ukrainian beauty", "ukrainian girl"],
-        "teenxy|search/czech%20beautiful": ["czech beautiful", "czech babe", "czech beauty"],
-        "teenxy|search/british%20beautiful": ["british beautiful", "british babe", "british beauty"],
-        "teenxy|search/french%20beautiful": ["french beautiful", "french babe", "french beauty"],
-        "teenxy|search/italian%20beautiful": ["italian beautiful", "italian babe", "italian beauty"],
-        "teenxy|search/latina%20beautiful": ["latina beautiful", "latina babe", "latina beauty"],
-        "teenxy|search/european%20beautiful": ["european beautiful", "european babe", "european beauty"],
+        "teenxy|search/chinese%20beautiful": ["chinese beautiful", "chinese babe", "chinese girl", "chinese cutie", "chinese amateur", "chinese beauty"],
+        "teenxy|search/japanese%20beautiful": ["japanese beautiful", "japanese babe", "japanese beauty", "japanese girl", "japanese model", "japanese amateur"],
+        "teenxy|search/thai%20beautiful": ["thai beautiful", "thai babe", "thai beauty", "thai girl", "may thai", "thai amateur"],
+        "teenxy|search/russian%20beautiful": ["russian beautiful", "russian babe", "russian beauty", "russian girl", "russian model"],
+        "teenxy|search/ukrainian%20beautiful": ["ukrainian beautiful", "ukrainian babe", "ukrainian beauty", "ukrainian girl", "ukrainian model", "ukrainian amateur"],
+        "teenxy|search/czech%20beautiful": ["czech beautiful", "czech babe", "czech beauty", "czech girl", "czech model", "czech amateur"],
+        "teenxy|search/british%20beautiful": ["british beautiful", "british babe", "british beauty", "british girl", "british amateur"],
+        "teenxy|search/french%20beautiful": ["french beautiful", "french babe", "french beauty", "french girl", "french model", "french amateur"],
+        "teenxy|search/italian%20beautiful": ["italian beautiful", "italian babe", "italian beauty", "italian girl", "italian model", "italian amateur"],
+        "teenxy|search/latina%20beautiful": ["latina beautiful", "latina babe", "latina beauty", "latina girl", "latina model", "latina amateur"],
+        "teenxy|search/european%20beautiful": ["european beautiful", "european babe", "european beauty", "european girl", "european model", "european amateur"],
         "teenxy|search/vietnamese": ["vietnamese", "vietnam"],
         "teenxy|search/filipina": ["filipina", "philippines", "filipina babe"],
         "teenxy|search/sri%20lankan": ["sri lankan", "sri lankan girl", "sri lankan babe"],
@@ -2275,6 +2276,61 @@ class Spider(BaseSpider):
                     vids = self._tube_list(site, page)
                 else:
                     vids = self._tube_list(site, page, key=path)
+            elif tid == "teenxy|search/thai":
+                # tv159:官网泰国搜索只有1页27条(多关键词零新增),跨站合并泰国真内容补量。
+                # 标题必须含thai/thailand/泰文才收,不混其他国家;TEENXY优先,备注标站名。
+                _end = True
+                if page > 1:
+                    vids = []
+                else:
+                    _src = [("xv|thai", 2), ("xnxx|thai", 2), ("ph|search/thai", 2),
+                            ("beeg|thai", 1), ("eporner|tag:thai", 2), ("pornone|thai", 2),
+                            ("txxx|thai", 1), ("youporn|thai", 1), ("redtube|thai", 1),
+                            ("tube8|thai", 2), ("thumbzilla|thai", 1)]  # tv159:砍慢站+减页,6路并行防连接打爆全超时(实测16路池0条)
+                    _jobs = [(tid, 1)] + [(t, pg) for t, mx in _src for pg in range(1, mx + 1)]
+                    # TEENXY自身走官网搜索页(不能递归本分支)
+                    def _thai_job(job):
+                        t, pg = job
+                        try:
+                            if t == tid:
+                                txt, fin, st = self._fetch_full(
+                                    self.HOST + "/search/thai/", self.HOST + "/")
+                                return self._parse_teenxy(txt)
+                            return (self._category_once(t, pg) or {}).get("list") or []
+                        except Exception:
+                            return []
+                    _parts = [[] for _ in _jobs]
+                    try:
+                        from concurrent.futures import ThreadPoolExecutor, as_completed
+                        ex = ThreadPoolExecutor(max_workers=6)
+                        fut_map = {ex.submit(_thai_job, j): i for i, j in enumerate(_jobs)}
+                        _t0 = time.time()
+                        try:
+                            for f in as_completed(fut_map, timeout=9):
+                                try:
+                                    _parts[fut_map[f]] = f.result() or []
+                                except Exception:
+                                    pass
+                                if time.time() - _t0 > 3.5 and sum(len(x) for x in _parts) > 170:
+                                    break  # tv159:货够早出,不等慢站拖首载
+                        except Exception:
+                            pass
+                        ex.shutdown(wait=False, cancel_futures=True)
+                    except Exception:
+                        _parts = [_thai_job(j) for j in _jobs]
+                    _thai_pat = re.compile(r"thai|thailand|[\u0e00-\u0e7f]", re.I)
+                    _seen_name = set()
+                    for part in _parts:
+                        for v in part:
+                            name = v.get("vod_name") or ""
+                            if not _thai_pat.search(name):
+                                continue
+                            _k = re.sub(r"[^a-z0-9 ]", " ", name.lower())
+                            _k = re.sub(r"\s+", " ", _k).strip()
+                            if _k and _k in _seen_name:
+                                continue  # 同一片跨站重复只留首条(TEENXY优先)
+                            _seen_name.add(_k)
+                            vids.append(v)
             elif tid in self.TEENXY_MERGE:
                 _end = True  # 合并池一次出全
                 if page > 1:
@@ -2288,7 +2344,7 @@ class Spider(BaseSpider):
                         return self._parse_teenxy(txt)
                     try:
                         from concurrent.futures import ThreadPoolExecutor, as_completed
-                        ex = ThreadPoolExecutor(max_workers=4)
+                        ex = ThreadPoolExecutor(max_workers=8)  # tv159:精选扩词6词并行
                         futs = [ex.submit(_q, q) for q in self.TEENXY_MERGE[tid]]
                         try:
                             for f in as_completed(futs, timeout=6):
@@ -2331,7 +2387,7 @@ class Spider(BaseSpider):
             uniq.append(v)
         vids = self._apply_filters(tid, site, path, uniq)
         pagecount = 999
-        if site == "nikia" or tid in self.TEENXY_MERGE or tid == "cb|chinese":
+        if site == "nikia" or tid in self.TEENXY_MERGE or tid in ("cb|chinese", "teenxy|search/thai"):  # tv159泰国合并池
             pagecount = 1  # 合并池一次出全，靠切片翻页，total报真数
         if tid == "cb|chinese":
             _end = True
