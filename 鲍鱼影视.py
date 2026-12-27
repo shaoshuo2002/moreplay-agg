@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# tv152海报深修:实测27个海报CDN只有MG pix-cdn77无Referer403,其余直连200;海报改直连壳子原生并行加载+磁盘缓存(旧全走本地代理,壳子串行请求Python逐张等=海报慢主因),只有pix-cdn77和爱交加密图走代理预取。
+# tv152海报深修:优先级调度(当前页>下页>后台预热,旧预取无优先级+排满直接丢弃=下滑海报冷串行等)+当前页海报并行齐了再出列表(预算1.1秒,旧列表先出壳子串行首图等1-2.7秒)+爱交海报纳入预取解密(旧没预取串行6.16秒)+进站后台预热只暂停6秒后低优先续跑预热所有站海报(旧永久取消切换站海报全冷)+Referer补全fi1-ph/ei-ph等漏网CDN+403不重试。翻页不卡死/分类688左边排序/海报画质不动。
 # tv151翻页海报大修:分组默认定死首选分类翻页(旧3分类竞速3.5秒封顶返回空页=下滑卡死,中间后面MG站全中招)+上游空页不标结束自动重试/跳页补货+池子剩<4页提前预取下上游页+同分类翻页加锁防并发串池;海报全走本地代理16路并行预取本页+下页(壳子串行拿缓存秒出,画质同源图不动)。分类688左边排序不动。
 import base64
 import hashlib
@@ -919,15 +921,24 @@ class Spider(BaseSpider):
         _out = _raw
         # tv151:海报全走本地代理+并行预取。150分流直连后中间后面站海报慢:壳子串行加载
         # 直连CDN一张张等;代理这边16路并行先抓进缓存,壳子串行拿本地秒出。原图字节不变画质不动。
-        if _raw.startswith(("http://", "https://")) and "127.0.0.1" not in _raw \
-                and "type=img" not in _raw and "type=pic" not in _raw:
+        if "type=img" in _raw:  # tv152:爱交加密海报登记原图,纳入并行预取解密
+            try:
+                from urllib.parse import parse_qs as _pq, urlparse as _up
+                _u = base64.b64decode(_pq(_up(_raw).query).get("url", [""])[0]).decode()
+                if len(Spider._pic_raw) > 1200:
+                    Spider._pic_raw.clear()
+                Spider._pic_raw[_raw] = "img:" + _u
+            except Exception:
+                pass
+        if "pix-cdn77." in _raw and "127.0.0.1" not in _raw \
+                and "type=img" not in _raw and "type=pic" not in _raw:  # tv152:只有MG需Referer走代理,其余直连壳子并行加载
             _proxy = self._proxy_base()
             _sep = "&" if "?" in _proxy else "?"
             _out = "%s%surl=%s&type=pic" % (_proxy, _sep, quote(base64.b64encode(_raw.encode()).decode()))
-            if len(Spider._pic_raw) > 800:
+            if len(Spider._pic_raw) > 1200:
                 Spider._pic_raw.clear()
             Spider._pic_raw[_out] = _raw
-        if len(Spider._shrink_cache) > 800:
+        if len(Spider._shrink_cache) > 1200:
             Spider._shrink_cache.clear()
         Spider._shrink_cache[url or ""] = _out
         return _out
@@ -946,7 +957,17 @@ class Spider(BaseSpider):
                 ("porntrex", "https://www.porntrex.com/"), ("eporner", "https://www.eporner.com/"),
                 ("pornone", "https://pornone.com/"), ("empflix", "https://www.empflix.com/"),
                 ("sunporno", "https://www.sunporno.com/"), ("rule34", "https://rule34video.com/"),
-                ("mmcdn", "https://chaturbate.com/"), ("doppiocdn", "https://stripchat.com/"))
+                ("mmcdn", "https://chaturbate.com/"), ("doppiocdn", "https://stripchat.com/"),
+                ("ypncdn", "https://www.youporn.com/"), ("rdtcdn", "https://www.redtube.com/"),
+                ("t8cdn", "https://www.tube8.com/"), ("phncdn", "https://www.pornhub.com/"),
+                ("cdntrex", "https://www.porntrex.com/"), ("nv7s.com", "https://hclips.com/"),
+                ("pornzog", "https://pornzog.com/"), ("eporner", "https://www.eporner.com/"),
+                ("pornone", "https://pornone.com/"), ("empflix", "https://www.empflix.com/"),
+                ("sunporno", "https://www.sunporno.com/"), ("teenxy", "https://teenxy.com/"),
+                ("elitebabes", "https://www.elitebabes.com/"), ("externulls", "https://beeg.com/"),
+                ("xhcdn", "https://xhamster.com/"), ("xvideos-cdn", "https://www.xvideos.com/"),
+                ("xnxx-cdn", "https://www.xnxx.com/"), ("strpst", "https://stripchat.com/"),
+                ("rule34video", "https://rule34video.com/"))
         for _h, _r in _map:
             if _h in url:
                 if _r:
@@ -956,19 +977,110 @@ class Spider(BaseSpider):
                         "https://www.tube8.com/" if "t8cdn" in url else
                         "https://www.youporn.com/")
         return None
-    def _pic_fetch(self, url):
+    _pic_queue = None
+    _pic_queued = {}
+    _pic_seq = 0
+    _pic_workers_on = False
+    _bg_pause_until = 0
+    def _pic_dispatcher(self):
+        # tv152:单调度器8路,优先级 当前页0>下页1>后台预热2;同图去重,已排队可升优先级,
+        # 新当前页进来时未开跑的旧下页/后台任务让路(旧版各预取各开线程池+信号量无序抢,
+        # 当前页海报排在下页/后台后面,排满>28直接丢弃预取,下滑就冷串行等)。
+        import threading, heapq
+        if Spider._pic_queue is None:
+            Spider._pic_queue = []
+            Spider._pic_cond = threading.Condition()
+        if not Spider._pic_workers_on:
+            Spider._pic_workers_on = True
+            for _i in range(16):  # tv152:16路,后台限流预留当前页通道
+                threading.Thread(target=self._pic_worker, daemon=True).start()
+        return Spider._pic_cond
+    _pic_running = {0: 0, 1: 0, 2: 0}
+    def _pic_worker(self):
+        # tv152:后台预热最多2路、下页最多6路同时跑,当前页永远有空通道插队;
+        # 不限流时后台224张预热占满8路,当前页反而排队更慢(实测Elite/Stripchat中招)。
+        cond = Spider._pic_cond
+        caps = {0: 16, 1: 6, 2: 2}
+        while True:
+            with cond:
+                job = None; prio = 0
+                while job is None:
+                    if not Spider._pic_queue:
+                        cond.wait(); continue
+                    for idx, q in enumerate(Spider._pic_queue):
+                        if Spider._pic_running[q[0]] < caps[q[0]]:
+                            prio, _seq, job = Spider._pic_queue.pop(idx)
+                            break
+                    if job is None:
+                        cond.wait(0.2)
+                Spider._pic_queued.pop(job, None)
+                Spider._pic_running[prio] += 1
+            try:
+                if job.startswith("img:"):
+                    self._img_fetch(job[4:])
+                else:
+                    self._pic_fetch_now(job)
+            except Exception:
+                pass
+            finally:
+                with cond:
+                    Spider._pic_running[prio] -= 1
+                    cond.notify_all()
+    def _pic_enqueue(self, jobs, prio=0):
+        import heapq
+        cond = self._pic_dispatcher()
+        with cond:
+            if prio == 0:  # 当前页优先:未开跑的低优先任务先撤,带宽全给当前页
+                Spider._pic_queue = [q for q in Spider._pic_queue if q[0] == 0]
+                Spider._pic_queued = {q[2]: q[0] for q in Spider._pic_queue}
+                heapq.heapify(Spider._pic_queue)
+            for job in dict.fromkeys(jobs):
+                if not job:
+                    continue
+                if job.startswith("img:"):
+                    if job[4:] in getattr(Spider, "_img_cache", {}):
+                        continue
+                elif job in Spider._pic_bytes:
+                    continue
+                old = Spider._pic_queued.get(job)
+                if old is not None and old <= prio:
+                    continue
+                if old is not None:  # 升优先级:旧条目作废重排
+                    Spider._pic_queue = [q for q in Spider._pic_queue if q[2] != job]
+                    heapq.heapify(Spider._pic_queue)
+                Spider._pic_seq += 1
+                heapq.heappush(Spider._pic_queue, (prio, Spider._pic_seq, job))
+                Spider._pic_queued[job] = prio
+            cond.notify_all()
+    def _pic_wait(self, jobs, budget):
+        # tv152:当前页海报并行抓,齐了(或预算到)再出列表,壳子拿到全是缓存秒出;
+        # 旧版列表先出,壳子串行请求首图要等预取1-2.7秒,后面才陆续出。
+        deadline = time.time() + budget
+        want = [j for j in dict.fromkeys(jobs) if j]
+        while time.time() < deadline:
+            done = 0
+            for j in want:
+                if j.startswith("img:"):
+                    if j[4:] in getattr(Spider, "_img_cache", {}):
+                        done += 1
+                elif j in Spider._pic_bytes:
+                    done += 1
+            if done >= len(want):
+                break
+            time.sleep(0.03)
+    def _pic_fetch_now(self, url):
         import threading
         _hit = Spider._pic_bytes.get(url)
         if _hit:
             return _hit
         _ev = Spider._pic_inflight.get(url)
         if _ev is not None:
-            _ev.wait(3.5)
+            _ev.wait(2.5)
             return Spider._pic_bytes.get(url) or [502, "text/plain", "pic timeout"]
         _ev = threading.Event()
         Spider._pic_inflight[url] = _ev
         try:
-            _hdrs = {"User-Agent": self.UA}
+            _hdrs = {"User-Agent": self.UA, "Accept": "image/webp,image/jpeg,image/*,*/*"}
             _ref = self._pic_referer(url)
             if _ref:
                 _hdrs["Referer"] = _ref
@@ -976,44 +1088,75 @@ class Spider(BaseSpider):
             for _try in range(2):
                 try:
                     _r = self._session().get(url, headers=_hdrs,
-                                             timeout=(1.5, 3) if _try == 0 else (1, 2))
+                                             timeout=(1.0, 2.0) if _try == 0 else (0.7, 1.5))  # tv152:慢图不拖队列,超时快放弃
                     _ct = _r.headers.get("content-type") or ""
                     if _r.status_code == 200 and _ct.startswith("image/") and len(_r.content) > 500:
                         _out = [200, _ct.split(";")[0], _r.content]
                         break
+                    if _r.status_code in (403, 404, 410):
+                        break  # tv152:403/404重试只会再等一遍,立刻放弃不拖串行队列
                 except Exception:
                     pass
             if _out[0] == 200:
-                if len(Spider._pic_bytes) > 400:
-                    for _k in list(Spider._pic_bytes)[:120]:
+                if len(Spider._pic_bytes) > 600:
+                    for _k in list(Spider._pic_bytes)[:200]:
                         Spider._pic_bytes.pop(_k, None)
                 Spider._pic_bytes[url] = _out
             return _out
         finally:
             Spider._pic_inflight.pop(url, None)
             _ev.set()
-    def _pic_prefetch(self, raws):
-        _todo = [u for u in dict.fromkeys(raws) if u and u not in Spider._pic_bytes]
-        if not _todo or len(Spider._pic_inflight) > 28:
-            return  # tv151:预取已排满就别再堆,当前页海报优先
-        def _run():
-            try:
-                import threading as _th
-                if Spider._pic_sem is None:
-                    Spider._pic_sem = _th.BoundedSemaphore(12)  # tv151:海报预取全局限20路防挤爆带宽
-                def _one(u):
-                    with Spider._pic_sem:
-                        return self._pic_fetch(u)
-                from concurrent.futures import ThreadPoolExecutor
-                with ThreadPoolExecutor(max_workers=16) as _ex:
-                    list(_ex.map(_one, _todo[:24]))  # tv151:本页+下页海报一起预取
-            except Exception:
-                pass
+    def _img_fetch(self, url):
+        # tv152:爱交加密海报统一抓取+解密+在飞合并,预取和壳子请求共用一份
+        import threading
+        cache = getattr(Spider, "_img_cache", None)
+        if cache is None:
+            cache = Spider._img_cache = {}
+        if url in cache:
+            return cache[url]
+        _ev = Spider._pic_inflight.get("img:" + url)
+        if _ev is not None:
+            _ev.wait(4)
+            return cache.get(url) or [502, "text/plain", "img timeout"]
+        _ev = threading.Event()
+        Spider._pic_inflight["img:" + url] = _ev
         try:
-            import threading
-            threading.Thread(target=_run, daemon=True).start()
-        except Exception:
-            pass
+            plain = b""
+            for _try in range(2):
+                try:
+                    r = self._session().get(url, headers={"User-Agent": self.UA,
+                                               "Referer": "https://aijiaox.com/"},
+                                 timeout=(1.5, 3) if _try == 0 else (1, 2))
+                    if r.status_code in (403, 404, 410):
+                        break
+                    plain = self._aes_cbc_decrypt(r.content)
+                    if plain[:2] == b"\xff\xd8" or plain[:4] == b"RIFF":
+                        break
+                except Exception:
+                    plain = b""
+            if plain[:2] == b"\xff\xd8":
+                out = [200, "image/jpeg", plain]
+            elif plain[:4] == b"RIFF":
+                out = [200, "image/webp", plain]
+            else:
+                return [502, "text/plain", "img decrypt fail"]
+            if len(cache) > 200:
+                for k in list(cache)[:80]:
+                    cache.pop(k, None)
+            cache[url] = out
+            return out
+        finally:
+            Spider._pic_inflight.pop("img:" + url, None)
+            _ev.set()
+    def _pic_fetch(self, url):
+        # 壳子串行请求入口:没缓存就插队到最高优先级等结果,不排在后台预热后面
+        if url in Spider._pic_bytes:
+            return Spider._pic_bytes[url]
+        self._pic_enqueue([url], prio=0)
+        self._pic_wait([url], 2.0)
+        return Spider._pic_bytes.get(url) or self._pic_fetch_now(url)
+    def _pic_prefetch(self, raws, prio=1):
+        self._pic_enqueue(list(raws or []), prio=prio)
     @staticmethod
     def _shrink_pic_once(url):
         u = (url or "").strip()
@@ -1045,7 +1188,7 @@ class Spider(BaseSpider):
             _dim = next((v for k, v in _sz.items() if k in m.group(2)), "320x180")
             return m.group(1) + "/" + _dim + "/1.jpg"
         return u
-    def _shrink_list(self, vids):
+    def _shrink_list(self, vids, prio=0, wait=0):
         out = []
         for v in vids or []:
             pic = self._shrink_pic(v.get("vod_pic") or "")
@@ -1065,7 +1208,10 @@ class Spider(BaseSpider):
         if len(Spider._title_cache) > 600:
             for k in list(Spider._title_cache)[:200]:
                 Spider._title_cache.pop(k, None)
-        self._pic_prefetch([Spider._pic_raw.get(v["vod_pic"], "") for v in out])  # tv149:本页海报8路并行预取
+        _jobs = [Spider._pic_raw.get(v["vod_pic"], "") for v in out]
+        self._pic_prefetch(_jobs, prio=prio)  # tv152:优先级调度预取
+        if wait:
+            self._pic_wait(_jobs, wait)
         return out
     def _clean(self, s):
         return html_lib.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
@@ -1266,16 +1412,16 @@ class Spider(BaseSpider):
         lst = self._home_list()
         self._prefetch_top()
         return {"class": classes, "filters": filters, "list": lst}
+    _bg_warm_on = False
     def _prefetch_top(self):
-        now = time.time()
-        if now - Spider._prefetch_at < 900:
+        # tv152:后台3路低优先预热所有顶层站列表+需代理海报;进站暂停6秒,当前页永远优先。
+        if Spider._bg_warm_on:
             return
-        Spider._prefetch_at = now
-        Spider._prefetch_cancel = False
+        Spider._bg_warm_on = True
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(1.2)
+                _t.Event().wait(3)
                 tids = []
                 for gid, _gname, cats in self._groups():
                     tid = cats[0][0] if cats else gid
@@ -1283,28 +1429,40 @@ class Spider(BaseSpider):
                         tids.append(tid)
                 _slow = ("nikia|", "hclips|", "sunporno|", "eporner|", "porntrex|", "ph|")
                 tids.sort(key=lambda x: (2 if x.startswith("cb|") else
-                                         0 if x.startswith(_slow) else 1))  # tv148:慢站先预取
-                def _one(job):
-                    if Spider._prefetch_cancel:
-                        return  # tv151:老板已点进站台,后台预取让路给当前站海报/翻页
-                    tid, up = job
-                    try:
-                        hit = Spider._cache.get("cat|%s|%s" % (tid, up))
-                        if not hit or time.time() - hit[0] >= 1000:
-                            self._cat_upstream(tid, up)  # 只备列表,海报预热让给当前页防抢带宽
-                    except Exception:
-                        pass
-                from concurrent.futures import ThreadPoolExecutor
-                with ThreadPoolExecutor(max_workers=2) as ex:
-                    # tv151:上游第1页预取,下滑补页点货已备好不转圈
-                    list(ex.map(_one, [(t, 1) for t in tids]))  # 只备第1页,第2页靠下滑提前预取防后台抢带宽
+                                         0 if x.startswith(_slow) else 1))
+                def _warm_chunk(_tids):
+                    for tid in _tids:
+                        while time.time() < getattr(Spider, "_bg_pause_until", 0):
+                            _t.Event().wait(0.5)
+                        try:
+                            hit = Spider._cache.get("cat|%s|1" % tid)
+                            if not hit or time.time() - hit[0] >= 1000:
+                                r = self._cat_upstream(tid, 1)
+                            else:
+                                r = hit[1]
+                            lst = (r or {}).get("list") or []
+                            if lst:
+                                _jobs = [Spider._pic_raw.get(v.get("vod_pic", ""), "")
+                                         for v in self._shrink_list(lst[:8], prio=2)]
+                                self._pic_wait(_jobs, 5)
+                        except Exception:
+                            pass
+                        _t.Event().wait(0.15)
+                _ths = [_t.Thread(target=_warm_chunk, args=(tids[i::3],), daemon=True)
+                        for i in range(3)]
+                for t in _ths:
+                    t.start()
+                for t in _ths:
+                    t.join()
             except Exception:
                 pass
+            finally:
+                Spider._bg_warm_on = False
         try:
             import threading
             threading.Thread(target=run, daemon=True).start()
         except Exception:
-            pass
+            Spider._bg_warm_on = False
     def homeVideoContent(self):
         return {"list": self._home_list()}
     def _home_list(self):
@@ -1417,7 +1575,7 @@ class Spider(BaseSpider):
                     threading.Thread(target=_rb, daemon=True).start()
                 except Exception:
                     pass
-            return self._shrink_list(hit[1])
+            return self._shrink_list(hit[1], prio=0, wait=0.6)
         import threading as _th
         _ev = _th.Event(); Spider._home_building = _ev
         try:
@@ -1426,7 +1584,7 @@ class Spider(BaseSpider):
             Spider._home_building = None; _ev.set()
         if val:
             self._cache_put("home", val)
-        return self._shrink_list(val)
+        return self._shrink_list(val, prio=0, wait=0.6)
     def _resolve_tid(self, tid, extend):
         if not (tid or "").startswith("group|"):
             return tid
@@ -1484,7 +1642,7 @@ class Spider(BaseSpider):
             Spider._cache[key] = (now - ttl + 8, r)  # tv148:负缓存只8秒,空分类很快能重抓不锁死
         return r
     def categoryContent(self, tid, pg, filter, extend):
-        Spider._prefetch_cancel = True  # tv151:进站后后台预取停,带宽全给当前站
+        Spider._bg_pause_until = time.time() + 6  # tv152:进站后台预热只暂停6秒让当前站,之后低优先续跑预热其他站(旧永久取消,切换站海报全冷)
         if (tid or "").startswith("group|"):
             want = ""
             if isinstance(extend, dict):
@@ -1618,10 +1776,10 @@ class Spider(BaseSpider):
                         big = 0
                 kept.append(v)
             pool = kept + deferred
-        sub = self._shrink_list(pool[start:start + PAGE])
+        sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=1.4)  # tv152:需代理的海报齐了再出,直连海报壳子并行加载
         if len(pool) > start + PAGE:
-            self._shrink_list(pool[start + PAGE:start + PAGE * 2])  # tv151:下页海报提前并行预取
-        if not exhausted and len(pool) - (start + PAGE) < PAGE * 4:
+            self._shrink_list(pool[start + PAGE:start + PAGE * 2], prio=1)  # tv152:下页海报低一档预取,不抢当前页
+        if not exhausted and len(pool) - (start + PAGE) < PAGE * 6:  # tv152:剩<6页就备下上游,下滑不撞补页等待
             # tv151:池子剩不到4页就提前抓下上游页,滑到补页点时货已在缓存
             self._bg_refresh("cat|%s|%s" % (tid, upstream), tid, upstream)
         pagecount = max(1, (len(pool) + PAGE - 1) // PAGE) if exhausted else 999
@@ -1644,7 +1802,7 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(2.5)  # tv151:海报先出完再预解析,不抢海报带宽
+                _t.Event().wait(4)  # tv152:海报/下滑先行,预解析延后不抢带宽
                 for vid in targets:
                     self.detailContent([vid])
                     _t.Event().wait(0.15)  # tv148:间隔缩短,不抢播放带宽
@@ -1664,11 +1822,11 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(0.2)  # tv151:立刻预取下上游页,赶在滑到补页点前备好
+                pass  # tv152:立刻预取下上游页,不等0.2秒
                 r = self._category_once(tid, upstream)
                 if r.get("list"):
                     self._cache_put(key, r)
-                    self._shrink_list(r["list"][:8])  # tv151:下批海报一并并行预热
+                    self._shrink_list(r["list"][:16], prio=1)  # tv152:下批两页海报一并预热
             except Exception:
                 pass
             finally:
@@ -2329,7 +2487,8 @@ class Spider(BaseSpider):
                 if pic:
                     seen_pic.add(pic)
                 vids.append(v)
-        vids = self._shrink_list(vids)
+        vids = self._shrink_list(vids, prio=0)
+        self._pic_wait([Spider._pic_raw.get(v["vod_pic"], "") for v in vids[:10]], 0.9)  # tv152:搜索首屏海报齐了再出
         self._cache_put("search|%s" % key.lower(), vids)
         return {"list": vids[:10], "page": 1,
                 "pagecount": max(1, (len(vids) + 9) // 10),
@@ -3303,35 +3462,12 @@ class Spider(BaseSpider):
             url = base64.b64decode(param.get("url") or "").decode()
             if param.get("type") == "pic":  # tv149:海报代理,带Referer抓取+缓存,壳子串行拿本地秒出
                 return self._pic_fetch(url)
-            if param.get("type") == "img":  # 爱交海报AES解密出原图，解密结果缓存防重复回源
-                cache = getattr(Spider, "_img_cache", None)
-                if cache is None:
-                    cache = Spider._img_cache = {}
-                if url in cache:
-                    return cache[url]
-                sess = self._session()
-                plain = b""
-                for _try in range(2):
-                    try:
-                        r = sess.get(url, headers={"User-Agent": self.UA,
-                                                   "Referer": "https://aijiaox.com/"},
-                                     timeout=(3, 8))
-                        plain = self._aes_cbc_decrypt(r.content)
-                        if plain[:2] == b"\xff\xd8" or plain[:4] == b"RIFF":
-                            break
-                    except Exception:
-                        plain = b""
-                if plain[:2] == b"\xff\xd8":
-                    out = [200, "image/jpeg", plain]
-                elif plain[:4] == b"RIFF":
-                    out = [200, "image/webp", plain]
-                else:
-                    return [502, "text/plain", "img decrypt fail"]
-                if len(cache) > 80:
-                    for k in list(cache)[:30]:
-                        cache.pop(k, None)
-                cache[url] = out
-                return out
+            if param.get("type") == "img":  # tv152:爱交海报走统一预取/解密缓存
+                if url in getattr(Spider, "_img_cache", {}):
+                    return Spider._img_cache[url]
+                self._pic_enqueue(["img:" + url], prio=0)
+                self._pic_wait(["img:" + url], 2.0)
+                return getattr(Spider, "_img_cache", {}).get(url) or self._img_fetch(url)
             pkey = param.get("pkey") or ""
             pdkey = self.SC_KEY_MAP.get(pkey)
             if not url or not pdkey:
