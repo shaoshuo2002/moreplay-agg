@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv4.0（tvbox140）
+# TVBox / 影视壳子 Python 源：鲍鱼tv4.0（tvbox141）
+# tv141: 真机滑动仍卡深查-每页10->8/首页12->10/搜索12->10减小海报解码突发;Elite海报600->400(实测48->25KB)/EmpFlix560->480(24->17KB);后台节食:预解析6秒后只第1条/下页预取最多1路4秒后/首页预取25秒后3类,滚动时不抢CPU带宽;分类池缓存翻页不重扫。分类688/排序/左边小窗不动。
 # tv140: 新增Eva Elfie分类5个(TEENXY/YouPorn/RedTube/PornZog模特页+Eporner搜索,实测出片);滑动/播放卡顿再优化-首页预取28类->6类不抢滚动带宽;分类下页预取提前;缓存淘汰去排序;列表前2条1.5秒预解析起播;竞速复用连接。分类/排序/画质海报不动。
 # tv139: 改名鲍鱼tv4.0;搜索25站轻量单抓+8秒等齐+轮询混排+中文词映射(爱交麻豆走传媒分类);Rule34换节点探速重试;KVS封面加Referer;EliteBabes Lissa图集换MetArt视频;EmpFlix最高画质线如实。
 # tv138: 薄分类补条数-TEENXY国家/精选多搜词合并去重、麻豆三站换中文搜、CB直播中国多路合并、Nikia加源多页、真实total/pagecount；冷门供给少如实不凑。
@@ -959,7 +960,7 @@ class Spider(BaseSpider):
         if "externulls.com" in u:  # Beeg海报480x270实测16KB，400档放大一档不糊
             return re.sub(r"size=\d+x\d+", "size=480x270", u)
         if "empflix" in u:
-            return re.sub(r"q\d+w\d+r", "q80w560r", u)  # EmpFlix 560宽14.9KB，420档太小放大
+            return re.sub(r"q\d+w\d+r", "q75w480r", u)  # tv141:EmpFlix480宽实测17KB(560档24KB),滑动解码轻不糊
         if "eporner.com" in u and re.search(r"_\d+\.(jpg|webp)$", u):
             return re.sub(r"_\d+\.(jpg|webp)$", "_240.jpg", u)  # 427x240 jpg实测200；_240.webp多站404黑屏已修
         if "thumb.live.mmcdn.com/ri/" in u:
@@ -968,8 +969,8 @@ class Spider(BaseSpider):
             return u.replace("-thumb-small", "-thumb-big")  # SC直播400x300
         if "teenxy.com" in u and u.endswith("_1.webp"):
             return u[:-5] + ".jpg"  # TEENXY 300x170源图上限，jpg版10KB比webp5KB锐利不糊(老板截图反馈)
-        if "elitebabes.com" in u and "_masonry_400" in u:
-            return u.replace("_masonry_400", "_masonry_600")  # Elite 600x338实测25KB，400档放大
+        if "elitebabes.com" in u and "_masonry_" in u:
+            return re.sub(r"_masonry_\d+", "_masonry_400", u)  # tv141:Elite400档实测25KB(600档48KB滑动卡因),够卡片不糊
         # KVS详情og大图preview.jpg->各站列表尺寸(旧320x180多站404已修)
         m = re.match(r"(https?://([^/]+)/contents/videos_screenshots/\d+/\d+)/preview\.jpg", u)
         if m:
@@ -991,7 +992,7 @@ class Spider(BaseSpider):
                 Spider._title_cache[v["vod_id"]] = v["vod_name"][:80]  # 详情秒开不用抓页取标题
             out.append({
                 "vod_id": v.get("vod_id", ""),
-                "vod_name": (v.get("vod_name") or "")[:36],
+                "vod_name": (v.get("vod_name") or "")[:30],  # tv141:标题短一点布局轻
                 "vod_pic": pic,
                 "vod_remarks": (v.get("vod_remarks") or "")[:12],
             })
@@ -1225,19 +1226,19 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(8)  # tv140:先让首屏海报+滚动出完,8秒后才预取
+                _t.Event().wait(25)  # tv141:25秒后才预取,首屏滚动期后台零抢占
                 # tv140:只预取最常点6类(原28类顺序抓页抢滚动带宽/CPU是滑动卡因之一)
                 tids = ["nikia|recommend", "teenxy|asian-porn"]
                 for gid, _gname, cats in self._groups()[:6]:
                     if cats and cats[0][0] not in tids:
                         tids.append(cats[0][0])
-                tids = tids[:6]
+                tids = tids[:3]  # tv141:只预取3类
                 for tid in tids:
                     try:
                         hit = Spider._cache.get("cat|%s|1" % tid)
                         if not hit or time.time() - hit[0] >= 1000:
                             self._cat_upstream(tid, 1)
-                            _t.Event().wait(1.2)  # 单路错峰1.2秒，不和海报/滚动抢带宽
+                            _t.Event().wait(3)  # tv141:错峰3秒
                     except Exception:
                         pass
             except Exception:
@@ -1297,7 +1298,7 @@ class Spider(BaseSpider):
                 parts = parts[2:]
             for _allow_big in (False, True):
                 idx = 0
-                while len(out) < 12 and any(idx < len(p) for p in parts):
+                while len(out) < 10 and any(idx < len(p) for p in parts):  # tv141:首页10条
                     for part in parts:
                         if idx < len(part):
                             v = part[idx]
@@ -1307,17 +1308,17 @@ class Spider(BaseSpider):
                                 seen.add(v["vod_id"])
                                 seen_pic.add(v["vod_pic"])
                                 out.append(v)
-                                if len(out) >= 12:
+                                if len(out) >= 10:
                                     break
                     idx += 1
-                if len(out) >= 12:
+                if len(out) >= 10:
                     break
             def _pw(v):
                 pic = v.get("vod_pic") or ""
                 return (3 if "preview_360p" in pic else
                         2 if "xvideos-cdn" in pic or "xnxx-cdn" in pic else
                         1 if "pix-cdn77" in pic else 0)
-            return out[:4] + sorted(out[4:12], key=_pw)  # 首页海报优先：小图快图靠前首屏秒出
+            return out[:4] + sorted(out[4:10], key=_pw)  # 首页海报优先：小图快图靠前首屏秒出
         hit = Spider._cache.get("home")
         if hit and hit[1]:
             if time.time() - hit[0] >= 600:
@@ -1422,9 +1423,18 @@ class Spider(BaseSpider):
             page = max(1, int(pg))
         except Exception:
             page = 1
-        PAGE = 10  # 每页10张海报(海报放大一档后总重平衡)，滑动跟手资源翻页不少
+        PAGE = 8  # tv141:每页8张海报,解码/加载突发-20%滑动跟手,资源翻页一条不少
         start = (page - 1) * PAGE
-        pool, seen, upstream, exhausted = [], set(), 1, False
+        # tv141:分类池缓存-翻页只补新上游页,不再每页重扫全部池子+正则(滚动append卡帧)
+        _live = tid.startswith(("cb|", "sc|"))
+        _pc = getattr(Spider, "_pool_cache", None)
+        if _pc is None:
+            _pc = Spider._pool_cache = {}
+        _st = None if _live else _pc.get(tid)
+        if _st and time.time() - _st[0] < 600:
+            pool, seen, upstream, exhausted = _st[1], _st[2], _st[3], _st[4]
+        else:
+            pool, seen, upstream, exhausted = [], set(), 1, False
         def _short(v):  # 14秒预览/短上传剔除(Rule34真短片站/直播保留)
             if tid.startswith(("rule34|", "cb|", "sc|")):
                 return False
@@ -1433,7 +1443,7 @@ class Spider(BaseSpider):
                 return False
             sec = int(mm.group(1)) * 3600 + int(mm.group(2)) * 60 + int(mm.group(3)) if mm.group(3) else int(mm.group(1)) * 60 + int(mm.group(2))
             return sec <= 35
-        while len(pool) <= start + PAGE and upstream <= 60:
+        while not exhausted and len(pool) <= start + PAGE and upstream <= 60:
             r = self._cat_upstream(tid, upstream)
             lst = r.get("list") or []
             for v in lst:
@@ -1441,12 +1451,18 @@ class Spider(BaseSpider):
                     seen.add(v.get("vod_id"))
                     pool.append(v)
             pc = r.get("pagecount") or 999
-            if upstream >= pc:
+            upstream += 1
+            if upstream - 1 >= pc:
                 exhausted = True
                 break
-            upstream += 1
             if len(pool) > start + PAGE:
                 break
+        if not _live:
+            if len(_pc) > 60:
+                for _k in list(_pc)[:20]:
+                    _pc.pop(_k, None)
+            _pc[tid] = [time.time(), pool, seen, upstream, exhausted]
+        pool = list(pool)  # 副本做大海报后置,不污染缓存池顺序
         # TEENXY老图封面640px约100KB一张：每16条最多3张大封面，其余后置，滑动不卡资源不丢
         if any("preview_360p" in (v.get("vod_pic") or "") for v in pool):
             kept, deferred, big = [], [], 0
@@ -1463,7 +1479,7 @@ class Spider(BaseSpider):
         sub = self._shrink_list(pool[start:start + PAGE])
         if not exhausted:
             # tv140:下上游页提前后台预取(bg内错峰2.5秒),翻页/下滑到第2页不再等抓页
-            self._bg_refresh("cat|%s|%s" % (tid, upstream + 1), tid, upstream + 1)
+            self._bg_refresh("cat|%s|%s" % (tid, upstream), tid, upstream)  # tv141:预取下一未抓上游页
         pagecount = max(1, (len(pool) + PAGE - 1) // PAGE) if exhausted else 999
         if page == 1:
             self._preparse_first(sub)
@@ -1476,7 +1492,7 @@ class Spider(BaseSpider):
     def _preparse_first(self, vids):
         # tv140:列表出完1.5秒后单路顺序预解析前2条(原3.5秒只第1条,点第2条仍等2秒)
         targets = []
-        for v in (vids or [])[:2]:
+        for v in (vids or [])[:1]:  # tv141:只预解析第1条,滚动期不抢CPU
             vid = v.get("vod_id") or ""
             if vid and vid not in Spider._preparsed and not vid.startswith(("cb|", "sc|")):
                 Spider._preparsed.add(vid)
@@ -1488,7 +1504,7 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(1.5)
+                _t.Event().wait(6)  # tv141:6秒后才预解析,先让滑动/海报出完
                 for vid in targets:
                     self.detailContent([vid])
             except Exception:
@@ -1502,13 +1518,13 @@ class Spider(BaseSpider):
     def _bg_refresh(self, key, tid, upstream):
         if getattr(Spider, "_refreshing", None) is None:
             Spider._refreshing = set()
-        if key in Spider._refreshing or len(Spider._refreshing) >= 3:
+        if key in Spider._refreshing or len(Spider._refreshing) >= 1:  # tv141:后台最多1路
             return  # tv140:后台预取最多3路,防线程堆积抢滚动CPU/带宽
         Spider._refreshing.add(key)
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(1.2)  # tv140:预取错峰1.2秒,下滑翻页前备好又不抢首屏
+                _t.Event().wait(4)  # tv141:4秒后预取下页,滚动期不抢带宽
                 r = self._category_once(tid, upstream)
                 if r.get("list"):
                     self._cache_put(key, r)
@@ -2079,9 +2095,9 @@ class Spider(BaseSpider):
             _hit = Spider._cache.get("search|%s" % key.lower())
             if _hit and time.time() - _hit[0] < 300:
                 _all = _hit[1]
-                return {"list": _all[(spage - 1) * 12:spage * 12], "page": spage,
-                        "pagecount": max(spage, (len(_all) + 11) // 12),
-                        "limit": 12, "total": len(_all)}
+                return {"list": _all[(spage - 1) * 10:spage * 10], "page": spage,
+                        "pagecount": max(spage, (len(_all) + 9) // 10),
+                        "limit": 10, "total": len(_all)}  # tv141:搜索每页10
             spage = 1
         _en_map = {"中国": "chinese", "亚洲": "asian", "日本": "japanese", "韩国": "korean",
                    "泰国": "thai", "麻豆": "madou", "天美": "tianmei", "糖心": "tangxin",
@@ -2196,9 +2212,9 @@ class Spider(BaseSpider):
                 vids.append(v)
         vids = self._shrink_list(vids)
         self._cache_put("search|%s" % key.lower(), vids)
-        return {"list": vids[:12], "page": 1,
-                "pagecount": max(1, (len(vids) + 11) // 12),
-                "limit": 12, "total": len(vids)}
+        return {"list": vids[:10], "page": 1,
+                "pagecount": max(1, (len(vids) + 9) // 10),
+                "limit": 10, "total": len(vids)}  # tv141:搜索每页10
 
     # ---------- 通用直链兜底 ----------
     def _direct_url(self, page_url, quality="720"):
