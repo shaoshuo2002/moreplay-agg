@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv3.0（tvbox138）
+# TVBox / 影视壳子 Python 源：鲍鱼tv4.0（tvbox139）
+# tv139: 改名鲍鱼tv4.0;搜索25站轻量单抓+8秒等齐+轮询混排+中文词映射(爱交麻豆走传媒分类);Rule34换节点探速重试;KVS封面加Referer;EliteBabes Lissa图集换MetArt视频;EmpFlix最高画质线如实。
 # tv138: 薄分类补条数-TEENXY国家/精选多搜词合并去重、麻豆三站换中文搜、CB直播中国多路合并、Nikia加源多页、真实total/pagecount；冷门供给少如实不凑。
 # tv137: 顶层排序改Nikia·推荐/TEENXY/亚洲·分类(老板定)，左边分类明确；xHamster无m3u8时mp4回退取最高档不拿144p冒充。
 # tv136: TEENXY站顶层靠前显示(Nikia·推荐/亚洲·分类/TEENXY/颜值高/爱交/其余站)，其他不动。
@@ -741,7 +742,7 @@ class Spider(BaseSpider):
         ('thumbzilla|channel/puba', 'Thumbzilla·频道·Puba'),
         ('pornzog|model/angela-white', 'PornZog·模特·Angela White'),
         ('rule34|model/jackerman', 'Rule34Video·模特·Jackerman'),
-        ('elitebabes|model/lissa-key', 'EliteBabes·模特·Lissa Key'),
+        ('elitebabes|metart', 'EliteBabes·MetArt视频搜索'),  # Lissa Key站内5条全图集播不了,换MetArt视频(实测60条可播)
         ('teenxy|models/sweetie-fox', 'TEENXY·模特·Sweetie Fox'),
         ('porntrex|models/angela-white', 'Porntrex·模特·Angela White'),
         ('porntrex|channels/faphouse', 'Porntrex·频道·FapHouse'),
@@ -875,7 +876,7 @@ class Spider(BaseSpider):
 
     # ---------- 基础 ----------
     def getName(self):
-        return "鲍鱼tv3.0"
+        return "鲍鱼tv4.0"
 
     def init(self, extend=""):
         pass
@@ -943,6 +944,12 @@ class Spider(BaseSpider):
                     "https://www.tube8.com/" if "t8cdn" in u else
                     "https://www.youporn.com/")
             return u if "@Referer=" in u else u + "@Referer=" + _ref
+        _kvs_ref = {"tn.txxx.tube": "https://txxx.com/", "tn.upornia.com": "https://upornia.com/",
+                    "tn.hdzog.com": "https://hdzog.com/", "hctn.nv7s.com": "https://hclips.com/",
+                    "tn1.pornzog.com": "https://pornzog.com/", "tn.pornzog.com": "https://pornzog.com/"}
+        for _h, _r in _kvs_ref.items():
+            if _h in u and "@Referer=" not in u:
+                return u + "@Referer=" + _r  # KVS封面带站Referer,壳子加载不黑屏(实测200)
         if "externulls.com" in u:  # Beeg海报480x270实测16KB，400档放大一档不糊
             return re.sub(r"size=\d+x\d+", "size=480x270", u)
         if "empflix" in u:
@@ -1944,7 +1951,7 @@ class Spider(BaseSpider):
             return [("正片", "720")]  # 爱交单档正片，不虚标分辨率
         if not text and any(h in p for h in ("porntrex.com", "pornone.com", "empflix.com",
                                              "rule34video.com", "xhamster.com")):
-            return [("正片", "1080"), ("流畅线", "720")]  # 详情秒开不抓页定档，不虚标
+            return [("最高画质", "1080"), ("流畅线", "720")]  # 详情秒开不抓页定档;播放取源站最高档(新片720/1080,旧片如实低档)
         if any(h in p for h in ("pornhub.com", "porntrex.com", "youporn.com", "tube8.com",
                                 "pornone.com", "empflix.com", "rule34video.com",
                                 "xvideos.com", "xnxx.com", "xhamster.com")) \
@@ -2046,6 +2053,9 @@ class Spider(BaseSpider):
 
     # ---------- 搜索（覆盖每个保留站） ----------
     def searchContent(self, key, quick, pg="1"):
+        # tv139搜索修漏站:旧版25站都发但3.5秒截断+每站3路竞速挤爆+结果按站序只出前12,
+        # 实际只看见2-6站。改:每站轻量单抓、25路并行等齐(最多8秒)、中文词映射、
+        # 爱交传媒词走分类、结果各站轮询混排,第一页就能看见多站。
         key = (key or "").strip()
         if not key:
             return {"list": [], "page": 1, "pagecount": 1, "limit": 60, "total": 0}
@@ -2061,51 +2071,92 @@ class Spider(BaseSpider):
                         "pagecount": max(spage, (len(_all) + 11) // 12),
                         "limit": 12, "total": len(_all)}
             spage = 1
+        _en_map = {"中国": "chinese", "亚洲": "asian", "日本": "japanese", "韩国": "korean",
+                   "泰国": "thai", "麻豆": "madou", "天美": "tianmei", "糖心": "tangxin",
+                   "探花": "chinese", "自慰": "masturbation", "女同": "lesbian",
+                   "人妖": "shemale", "双人": "couple", "孕妇": "pregnant", "丝袜": "stockings",
+                   "按摩": "massage", "自拍": "amateur", "黑人": "ebony", "俄罗斯": "russian"}
+        ekey = _en_map.get(key, key)
+        _aijiao_map = {"麻豆": "madouchuanmei", "麻豆传媒": "madouchuanmei",
+                       "天美": "tianmeichuanmei", "糖心": "tangxin", "糖心Vlog": "tangxin",
+                       "饼干姐姐": "bingganjiejie", "玩偶姐姐": "hongkongdoll",
+                       "中国": "tag:中国", "亚洲": "tag:亚洲"}
+        aijiao_path = _aijiao_map.get(key, "tag:" + key)
 
         def job_teenxy():
-            url = "%s/search/%s/" % (self.HOST, quote(key))
-            if spage > 1:
-                url += "%d/" % spage
-            text, final, status = self._fetch_full(url, self.HOST + "/")
+            url = "%s/search/%s/" % (self.HOST, quote(ekey))
+            text, final, status = self._fetch_full(url, self.HOST + "/", timeout=5)
             if status == 404 or final.rstrip("/").endswith("/404") \
                     or "404 Not Found" in text or "Best teens of the week" in text:
                 return []
             return self._parse_teenxy(text)
 
+        def job_tube(site):
+            _name, host = self.TUBE[site]
+            url = self._tube_url(site, 1, ekey)
+            text = self._fetch(url, host + "/", timeout=5,
+                               ua=self.DUA if site == "xhamster" else self.UA)
+            items = self._parse_tube(text, site)
+            if not items and site == "eporner":
+                text = self._fetch("https://www.eporner.com/search/%s/1/" % quote(ekey),
+                                   host + "/", timeout=5)
+                items = self._parse_tube(text, site)
+            return items
+
+        def job_txxx(host, label):
+            url = ("https://%s/api/videos2.php?params=86400/str/relevance/60/search..1.all..&s=%s"
+                   % (host, quote(key)))
+            raw = self._fetch(url, "https://%s/" % host, timeout=5)
+            try:
+                data = json.loads(raw)
+            except Exception:
+                return []
+            items = []
+            for v in data.get("videos") or []:
+                title = self._clean(v.get("title") or "")
+                if title and not any(w in title.lower() for w in self.BLOCK_WORDS):
+                    items.append({"vod_id": "https://%s/videos/%s/%s/" % (host, v.get("video_id"), v.get("dir") or ""),
+                                  "vod_name": title, "vod_pic": v.get("scr") or "",
+                                  "vod_remarks": (label + " " + (v.get("duration") or "")).strip()})
+            return items
+
         jobs = [
-            lambda: self._aijiao_list(spage, "tag:" + key),
+            lambda: self._aijiao_list(1, aijiao_path) or self._aijiao_list(1, aijiao_path),
             job_teenxy,
             lambda: self._parse_xv(self._fetch(
-                "https://www.xvideos.com/?k=%s&p=%d" % (quote(key), spage - 1),
-                "https://www.xvideos.com/"), "https://www.xvideos.com", "XVideos"),
+                "https://www.xvideos.com/?k=%s&p=0" % quote(key),
+                "https://www.xvideos.com/", timeout=5), "https://www.xvideos.com", "XVideos"),
             lambda: self._parse_xv(self._fetch(
-                "https://www.xnxx.com/search/%s/%d" % (quote(key), spage - 1),
-                "https://www.xnxx.com/"), "https://www.xnxx.com", "XNXX"),
+                "https://www.xnxx.com/search/%s/0" % quote(key),
+                "https://www.xnxx.com/", timeout=5), "https://www.xnxx.com", "XNXX"),
             lambda: self._parse_porntrex(self._fetch(
-                "https://www.porntrex.com/search/%s/%s" % (
-                    quote(key), ("%d/" % spage) if spage > 1 else ""),
-                "https://www.porntrex.com/")),
+                "https://www.porntrex.com/search/%s/" % quote(ekey),
+                "https://www.porntrex.com/", timeout=5)),
             lambda: self._parse_ph(self._fetch(
-                "https://www.pornhub.com/video/search?search=%s&page=%d" % (quote(key), spage),
-                "https://www.pornhub.com/", ua=self.DUA)),
-            lambda: self._beeg_list(spage, re.sub(r"\s+", "-", key.lower())),
-            lambda: self._cb_list(spage, "search:" + key),
-            lambda: self._sc_list(spage, "search:" + key),
-        ] + [(lambda s=site: self._tube_list(s, spage, key=key)) for site in self.TUBE] \
-            + [(lambda h=h, l=l: self._txxx_list(spage, key=key, host=h, label=l))
+                "https://www.pornhub.com/video/search?search=%s&page=1" % quote(key),
+                "https://www.pornhub.com/", ua=self.DUA, timeout=5)),
+            lambda: self._beeg_list(1, re.sub(r"\s+", "-", ekey.lower())),
+            lambda: self._cb_list(1, "search:" + ekey),
+            lambda: self._sc_list(1, "search:" + ekey),
+        ] + [(lambda s=site: job_tube(s)) for site in self.TUBE] \
+            + [(lambda h=h, l=l: job_txxx(h, l))
                for h, l in (("txxx.com", "TXXX"), ("hclips.com", "HClips"),
                             ("upornia.com", "Upornia"), ("hdzog.com", "HDZog"))]
         results = [[] for _ in jobs]
         try:
             from concurrent.futures import ThreadPoolExecutor, as_completed
-            ex = ThreadPoolExecutor(max_workers=12)
+            ex = ThreadPoolExecutor(max_workers=25)
             fut_map = {ex.submit(j): i for i, j in enumerate(jobs)}
+            _done, _t0 = 0, time.time()
             try:
-                for f in as_completed(fut_map, timeout=3.5):  # 搜索不等最慢站
+                for f in as_completed(fut_map, timeout=8):
                     try:
                         results[fut_map[f]] = (f.result() or [])[:12]
                     except Exception:
                         results[fut_map[f]] = []
+                    _done += 1
+                    if _done >= 23 or (_done >= 20 and time.time() - _t0 >= 6):
+                        break  # 等齐大半站就出,不等最慢2站拖满8秒
             except Exception:
                 pass
             ex.shutdown(wait=False, cancel_futures=True)
@@ -2115,9 +2166,13 @@ class Spider(BaseSpider):
                     results[i] = j() or []
                 except Exception:
                     results[i] = []
+        # 各站轮询混排:第一页12条来自多站,不被前几站占满;去重id+封面
         vids, seen, seen_pic = [], set(), set()
-        for part in results:
-            for v in part:
+        for idx in range(12):
+            for part in results:
+                if idx >= len(part):
+                    continue
+                v = part[idx]
                 if v.get("vod_id") in seen:
                     continue
                 pic = v.get("vod_pic") or ""
@@ -2474,6 +2529,8 @@ class Spider(BaseSpider):
         return ""
 
     def _rule34_play(self, page, quality):
+        # tv139: boomio CDN节点偶发超时(6抽1败10秒+),换节点重试:解析后探首段,
+        # 慢/超时就重新解析换节点,最多3次,探通的先返回;都慢返回最后一条不冒充
         def extract(text):
             urls = re.findall(r"https://rule34video\.com/get_file/[^\"']+?\.mp4/\?v-acctoken=[^\"']+", text)
             urls = [u for u in urls if "_preview" not in u and "download=true" not in u]
@@ -2482,7 +2539,43 @@ class Spider(BaseSpider):
                 if pick:
                     return pick[0]
             return urls[0] if urls else ""
-        return self._resolve_getfile(page, extract)
+        last = [""]
+        def _one():
+            u = self._resolve_getfile(page, extract)
+            if not u:
+                return ""
+            last[0] = u
+            try:
+                import requests
+                r = requests.get(u, headers={"User-Agent": self.UA, "Referer": page,
+                                              "Range": "bytes=0-32767"},
+                                 timeout=3, stream=True)
+                ok = r.status_code in (200, 206)
+                r.close()
+                return u if ok else ""
+            except Exception:
+                return ""
+        try:
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+            ex = ThreadPoolExecutor(max_workers=3)
+            futs = [ex.submit(_one) for _ in range(3)]
+            try:
+                for f in as_completed(futs, timeout=12):
+                    try:
+                        u = f.result()
+                    except Exception:
+                        u = ""
+                    if u:
+                        ex.shutdown(wait=False, cancel_futures=True)
+                        return u
+            except Exception:
+                pass
+            ex.shutdown(wait=False, cancel_futures=True)
+        except Exception:
+            u = _one()
+            if u:
+                return u
+        return last[0]
 
     def _elite_play(self, page):
         text = self._fetch_race(page, page, marker="media.elitebabes.com")
