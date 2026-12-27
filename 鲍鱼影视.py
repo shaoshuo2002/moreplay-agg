@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# tv152海报深修:实测27个海报CDN只有MG pix-cdn77无Referer403,其余直连200;海报改直连壳子原生并行加载+磁盘缓存(旧全走本地代理,壳子串行请求Python逐张等=海报慢主因),只有pix-cdn77和爱交加密图走代理预取。
+# tv153海报+起播深修:实测直连海报单张中位约1.5秒/一页墙钟1-4.9秒且tv152直连图根本没预取,壳子切换分类冷启动逐张等CDN=慢主因;改全站海报走本地代理16路并行预取(当前页>下页>后台),当前页等齐/等够6张再出列表壳子拿缓存秒出,原图字节不变画质不动。播放去掉选档多抓一跳直接给master播放器自适应,预解析延后4秒改1秒,播放缓存180改420秒。分类688左边排序/资源不动。
 # tv152海报深修:优先级调度(当前页>下页>后台预热,旧预取无优先级+排满直接丢弃=下滑海报冷串行等)+当前页海报并行齐了再出列表(预算1.1秒,旧列表先出壳子串行首图等1-2.7秒)+爱交海报纳入预取解密(旧没预取串行6.16秒)+进站后台预热只暂停6秒后低优先续跑预热所有站海报(旧永久取消切换站海报全冷)+Referer补全fi1-ph/ei-ph等漏网CDN+403不重试。翻页不卡死/分类688左边排序/海报画质不动。
 # tv151翻页海报大修:分组默认定死首选分类翻页(旧3分类竞速3.5秒封顶返回空页=下滑卡死,中间后面MG站全中招)+上游空页不标结束自动重试/跳页补货+池子剩<4页提前预取下上游页+同分类翻页加锁防并发串池;海报全走本地代理16路并行预取本页+下页(壳子串行拿缓存秒出,画质同源图不动)。分类688左边排序不动。
 import base64
@@ -930,8 +930,8 @@ class Spider(BaseSpider):
                 Spider._pic_raw[_raw] = "img:" + _u
             except Exception:
                 pass
-        if "pix-cdn77." in _raw and "127.0.0.1" not in _raw \
-                and "type=img" not in _raw and "type=pic" not in _raw:  # tv152:只有MG需Referer走代理,其余直连壳子并行加载
+        if _raw.startswith("http") and "127.0.0.1" not in _raw \
+                and "type=img" not in _raw and "type=pic" not in _raw:  # tv153:全站海报走代理并行预取,壳子拿缓存秒出
             _proxy = self._proxy_base()
             _sep = "&" if "?" in _proxy else "?"
             _out = "%s%surl=%s&type=pic" % (_proxy, _sep, quote(base64.b64encode(_raw.encode()).decode()))
@@ -1000,7 +1000,7 @@ class Spider(BaseSpider):
         # tv152:后台预热最多2路、下页最多6路同时跑,当前页永远有空通道插队;
         # 不限流时后台224张预热占满8路,当前页反而排队更慢(实测Elite/Stripchat中招)。
         cond = Spider._pic_cond
-        caps = {0: 16, 1: 6, 2: 2}
+        caps = {0: 16, 1: 8, 2: 2}  # tv153:下页预取放宽到8路
         while True:
             with cond:
                 job = None; prio = 0
@@ -1067,6 +1067,8 @@ class Spider(BaseSpider):
                     done += 1
             if done >= len(want):
                 break
+            if done >= max(1, len(want) - 4) and time.time() > deadline - budget + 0.7:
+                break  # tv153:够一半就出列表壳子先显示,慢图后台继续抓请求时加入在飞不重抓
             time.sleep(0.03)
     def _pic_fetch_now(self, url):
         import threading
@@ -1088,7 +1090,7 @@ class Spider(BaseSpider):
             for _try in range(2):
                 try:
                     _r = self._session().get(url, headers=_hdrs,
-                                             timeout=(1.0, 2.0) if _try == 0 else (0.7, 1.5))  # tv152:慢图不拖队列,超时快放弃
+                                             timeout=(0.8, 1.6) if _try == 0 else (0.6, 1.2))  # tv153:慢图不拖队列,超时快放弃
                     _ct = _r.headers.get("content-type") or ""
                     if _r.status_code == 200 and _ct.startswith("image/") and len(_r.content) > 500:
                         _out = [200, _ct.split(";")[0], _r.content]
@@ -1575,7 +1577,7 @@ class Spider(BaseSpider):
                     threading.Thread(target=_rb, daemon=True).start()
                 except Exception:
                     pass
-            return self._shrink_list(hit[1], prio=0, wait=0.6)
+            return self._shrink_list(hit[1], prio=0, wait=0.9)
         import threading as _th
         _ev = _th.Event(); Spider._home_building = _ev
         try:
@@ -1584,7 +1586,7 @@ class Spider(BaseSpider):
             Spider._home_building = None; _ev.set()
         if val:
             self._cache_put("home", val)
-        return self._shrink_list(val, prio=0, wait=0.6)
+        return self._shrink_list(val, prio=0, wait=0.9)
     def _resolve_tid(self, tid, extend):
         if not (tid or "").startswith("group|"):
             return tid
@@ -1776,7 +1778,7 @@ class Spider(BaseSpider):
                         big = 0
                 kept.append(v)
             pool = kept + deferred
-        sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=1.4)  # tv152:需代理的海报齐了再出,直连海报壳子并行加载
+        sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=1.3)  # tv153:当前页海报并行预取够一半/1.3秒出列表,壳子拿缓存秒出
         if len(pool) > start + PAGE:
             self._shrink_list(pool[start + PAGE:start + PAGE * 2], prio=1)  # tv152:下页海报低一档预取,不抢当前页
         if not exhausted and len(pool) - (start + PAGE) < PAGE * 6:  # tv152:剩<6页就备下上游,下滑不撞补页等待
@@ -1790,7 +1792,7 @@ class Spider(BaseSpider):
     _preparsed = set()
     def _preparse_first(self, vids):
         targets = []
-        for v in (vids or [])[:3]:  # tv144:预解析前2条,点哪条都快起播
+        for v in (vids or [])[:4]:  # tv153:预解析前4条,点哪条都快起播
             vid = v.get("vod_id") or ""
             if vid and vid not in Spider._preparsed and not vid.startswith(("cb|", "sc|")):
                 Spider._preparsed.add(vid)
@@ -1802,7 +1804,7 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(4)  # tv152:海报/下滑先行,预解析延后不抢带宽
+                _t.Event().wait(1.0)  # tv153:海报已并行预取,预解析1秒后跑点播命中缓存秒起
                 for vid in targets:
                     self.detailContent([vid])
                     _t.Event().wait(0.15)  # tv148:间隔缩短,不抢播放带宽
@@ -2573,13 +2575,13 @@ class Spider(BaseSpider):
         live = str(id).startswith(("cb|", "sc|"))
         if not live:
             _hit = Spider._cache.get(_pk)
-            if _hit and time.time() - _hit[0] < 180:
+            if _hit and time.time() - _hit[0] < 420:  # tv153:播放直链缓存420秒,重复点播秒起
                 return _hit[1]
             _ev = Spider._play_locks.get(_pk)
             if _ev is not None:
                 _ev.wait(5)  # tv148
                 _hit = Spider._cache.get(_pk)
-                if _hit and time.time() - _hit[0] < 180:
+                if _hit and time.time() - _hit[0] < 420:  # tv153:播放直链缓存420秒,重复点播秒起
                     return _hit[1]
             import threading
             _ev = threading.Event()
@@ -2699,10 +2701,7 @@ class Spider(BaseSpider):
             master = m.group(1)
         else:
             master = m.group(1)  # 含逗号token完整保留
-        mtext = self._fetch(master, page)
-        if "#EXTM3U" in mtext:
-            return self._pick_variant(master, mtext, quality)
-        return master
+        return master  # tv153:少抓一跳选档,master给播放器自适应起播快
     def _ph_play(self, page, quality):
         text = self._fetch_race(page, page, marker=".m3u8", ua=self.DUA)
         text = (text or "").replace("\\/", "/").replace("&amp;", "&")
@@ -2717,12 +2716,7 @@ class Spider(BaseSpider):
                 master = pick[0]
                 break
         master = master or urls[0]
-        if "P_" in master or "/index" in master:
-            return master  # 已是指定档分片列表，少抓一跳起播快
-        mtext = self._fetch(master, page, ua=self.DUA, timeout=3)
-        if "#EXT-X-STREAM-INF" in (mtext or ""):
-            return self._pick_variant(master, mtext, quality)
-        return master
+        return master  # tv153:少抓一跳选档,master给播放器自适应起播快
     def _mg_play(self, page, quality):
         """RedTube/YouPorn/Tube8/Thumbzilla：mediaDefinitions 差一跳取真HLS。
         tv140:令牌绑页面session cookie,同session抓页+跳链;
@@ -2767,11 +2761,7 @@ class Spider(BaseSpider):
                     if master:
                         break
                 master = master or urljoin(page, cands[0][1])
-                if ".m3u8" in master and "P_" not in master and "/index" not in master:
-                    mtext = self._fetch(master, page, timeout=3)
-                    if "#EXT-X-STREAM-INF" in (mtext or ""):
-                        return self._pick_variant(master, mtext, quality)
-                return master
+                return master  # tv153:少抓一跳选档起播快
             except Exception:
                 return ""
         try:
@@ -2836,22 +2826,14 @@ class Spider(BaseSpider):
             if master:
                 break
         master = master or urljoin(page, cands[0][1])
-        if ".m3u8" in master and "P_" not in master and "/index" not in master:
-            mtext = self._fetch(master, page, timeout=3)
-            if "#EXT-X-STREAM-INF" in (mtext or ""):
-                return self._pick_variant(master, mtext, quality)
-        return master
+        return master  # tv153:少抓一跳选档起播快
     def _xhamster_play(self, page, quality):
         text = self._fetch_race(page, page, marker=".m3u8", ua=self.DUA)
         text = (text or "").replace("\\/", "/")
         masters = re.findall(r"https://video-nss[a-z-]*\.xhcdn\.com/[^\"']+\.m3u8[^\"']*", text)
         masters = [u.split(" ")[0].strip("\"'") for u in masters]  # 逗号保留
         if masters:
-            master = masters[0]
-            mtext = self._fetch(master, page, ua=self.DUA)
-            if "#EXTM3U" in mtext:
-                return self._pick_variant(master, mtext, quality)
-            return master
+            return masters[0]  # tv153:少抓一跳选档起播快
         mp4 = re.findall(r"https://video[^\"']*\.xhcdn\.com/[^\"']+\.mp4[^\"']*", text)
         mp4 = [u for u in mp4 if "trailer" not in u.lower() and "thumb" not in u.lower()]
         if not mp4:
@@ -3130,9 +3112,7 @@ class Spider(BaseSpider):
                 mr = sess.get(cands[0], headers=headers, timeout=3)
                 master_url, master_text = mr.url, mr.text or ""
                 if "#EXTM3U" in master_text:
-                    if "#EXTINF" in master_text:
-                        return master_url
-                    return self._pick_variant(master_url, master_text, quality)
+                    return master_url  # tv153:master直接给播放器自适应,少一跳
                 if ".mp4" in master_url:
                     return master_url
             except Exception:
@@ -3187,10 +3167,7 @@ class Spider(BaseSpider):
         if not path or ".m3u8" not in path:
             return ""
         master = path if path.startswith("http") else "https://video.beeg.com/" + path.lstrip("/")
-        mtext = self._fetch_race(master, "https://beeg.com/", marker="#EXTM3U", n=2)
-        if "#EXTM3U" in mtext:
-            return self._pick_variant(master, mtext, quality)
-        return master
+        return master  # tv153:少抓一跳选档起播快
     def _cb_list(self, page, kind):
         def _rooms(params):
             for _host in ("zh.chaturbate.com", "chaturbate.global", "cb.xxx", "chaturbate.com"):
