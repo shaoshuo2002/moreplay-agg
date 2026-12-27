@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼影视tv130
+# TVBox / 影视壳子 Python 源：鲍鱼影视tv131
 # 麻豆/天美/糖心等传媒免费：官网直连被断/无网页片单不冒充，爱交真接传媒分类+6站麻豆免费搜索+
 # 天美/糖心Vlog/玩偶姐姐搜索(标题过滤保对版、剔预告短片)，饼干姐姐/探花/按摩店/日本综艺放后面；
 # 海报加载提速：MG系海报加@Referer破403黑屏、小而清尺寸、海报优先排序；画质不动1080/720对版。
@@ -976,7 +976,7 @@ class Spider(BaseSpider):
                 url, referer=referer, ua=ua, timeout=timeout, headers=headers,
                 data=data, new_session=(i > 0))
             if text and (not marker or marker in text) and len(text) >= minlen:
-                if not _nocache and (len(text) > 2000 or (marker and marker in text)):
+                if not _nocache and len(text) > 2000 and (not marker or marker in text):
                     self._cache_put(_fk, text)
                 return text
         return text
@@ -1044,8 +1044,14 @@ class Spider(BaseSpider):
             if n.endswith("搜索"):
                 return 4
             return 2
+        import re as _re
+        _flag = _re.compile(r'[\U0001F1E6-\U0001F1FF]{2}|🌏|🌎|🌍|🌙')
         for _pre in sites:
-            sites[_pre].sort(key=lambda c: (_type_rank(c), c[1]))
+            if _pre == "teenxy":
+                # TEENXY筛选里国家靠前带国旗，不埋在148类后面
+                sites[_pre].sort(key=lambda c: (0 if _flag.search(c[1]) else 1, _type_rank(c), c[1]))
+            else:
+                sites[_pre].sort(key=lambda c: (_type_rank(c), c[1]))
         site_order = ["aijiao", "teenxy", "elitebabes", "beeg", "porntrex", "xv", "ph",
                       "xnxx", "youporn", "xhamster", "txxx", "hclips", "upornia",
                       "hdzog", "pornzog", "redtube", "tube8", "thumbzilla",
@@ -1061,8 +1067,24 @@ class Spider(BaseSpider):
                         "aijiao|tangxin", "aijiao|bingganjiejie", "aijiao|hongkongdoll",
                         "xv|麻豆", "teenxy|asian-porn", "xv|asian model", "xnxx|asian",
                         "ph|asian", "xv|chinese webcam", "xv|korean girl", "xv|japanese"]
+        # TEENXY国家顶层直接露出：紧跟TEENXY·🌏亚洲，一个个国家带国旗(54类+亚洲)
+        _major = ["teenxy|russian-porno", "teenxy|search/russian%20beautiful",
+                  "teenxy|search/ukrainian", "teenxy|search/ukrainian%20beautiful",
+                  "teenxy|czech-porn", "teenxy|search/czech%20beautiful",
+                  "teenxy|japanese-porn", "teenxy|search/chinese%20beautiful",
+                  "teenxy|search/korean", "teenxy|search/thai%20beautiful",
+                  "teenxy|american-porn", "teenxy|british-porn"]
+        _country = [(t, n) for t, n in self.CATS if t.startswith("teenxy|") and _flag.search(n)]
+        _country.sort(key=lambda c: _major.index(c[0]) if c[0] in _major else 99)
         groups = [("nikia|recommend", "Nikia·推荐", None)]
-        groups += [(t, catmap[t], None) for t in direct_asian if t in catmap]
+        for t in direct_asian:
+            if t in catmap:
+                groups.append((t, catmap[t], None))
+            if t == "teenxy|asian-porn":
+                # 老板要求:TEENXY韩国/日本/俄罗斯等一个个国家带国旗顶层直接露出
+                for _ct, _cn in _country:
+                    if _ct != "teenxy|asian-porn":
+                        groups.append((_ct, _cn, None))
         groups += [("group|asian", "亚洲·分类", asian),
                    ("group|beauty", "颜值高·粉嫩身材好", beauty)]
         for pre in order:
@@ -2921,7 +2943,7 @@ class Spider(BaseSpider):
                                    host + "/", ua=self.UA, tries=2, minlen=3000)
                 items = self._parse_tube(text, site)
             return items
-        marker = "pageURL" if site == "xhamster" else None
+        marker = "pageURL" if site == "xhamster" else ('class="item' if site == "sunporno" else None)
         text = self._fetch(url, host + "/", ua=ua, tries=4 if marker else 2,
                            minlen=5000, marker=marker)
         items = self._parse_tube(text, site)
