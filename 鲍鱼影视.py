@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv4.0（tvbox142）
+# TVBox / 影视壳子 Python 源：鲍鱼tv4.0（tvbox143）
+# tv143: 画质可选1080/720/480逐站实测-MG/Beeg/Eporner三档、Porntrex/PornOne1080/720、xHamster/Elite/TEENXY720/360或480、XV/XNXX免费最高480/360不虚标1080、KVS/爱交/SunPorno单档如实标、fallback取不高于所选档、Rule34 flag档位解析修。分类688/排序/左边/滑动优化不动。
 # tv142: 老板真机海报模糊-141降的海报全调回高清档:Elite400->600/EmpFlix480->560;滑动靠每页8/首页10/搜索10/后台节食/翻页池缓存保留不卡。分类688/排序/左边小窗不动。
 # tv141: 真机滑动仍卡深查-每页10->8/首页12->10/搜索12->10减小海报解码突发;Elite海报600->400(实测48->25KB)/EmpFlix560->480(24->17KB);后台节食:预解析6秒后只第1条/下页预取最多1路4秒后/首页预取25秒后3类,滚动时不抢CPU带宽;分类池缓存翻页不重扫。分类688/排序/左边小窗不动。
 # tv140: 新增Eva Elfie分类5个(TEENXY/YouPorn/RedTube/PornZog模特页+Eporner搜索,实测出片);滑动/播放卡顿再优化-首页预取28类->6类不抢滚动带宽;分类下页预取提前;缓存淘汰去排序;列表前2条1.5秒预解析起播;竞速复用连接。分类/排序/画质海报不动。
@@ -1931,61 +1932,33 @@ class Spider(BaseSpider):
 
     # ---------- 详情（画质线路按各站实测档命名，不虚标） ----------
     def _quality_lines(self, page, text=""):
+        # tv143逐站实测档位:多档可选1080/720/480,源站没有的档不冒充;
+        # 单档站如实标单档;所选档本片没有时播放取不高于所选的真实档
         p = page or ""
         if p.startswith("cb|"):
             return [("直播流畅540P", "540"), ("直播高清720P", "720"), ("直播保底360P", "360")]
         if p.startswith("sc|"):
-            return [("直播流畅480P", "480"), ("直播源画质", "source"), ("直播保底240P", "240")]
+            return [("直播流畅480P", "480"), ("直播高清720P", "720"), ("直播保底240P", "240")]
         if "sunporno.com" in p:
-            return [("480P", "480")]
-        if text and "empflix.com" in p:
-            hs = sorted({int(x) for x in re.findall(r"-(\d+)p\.mp4", text)}, reverse=True)
-            lines = [("%dP" % h, str(h)) for h in hs if h in (1080, 720, 480, 360, 240, 100)]
-            return lines or [("360P", "360")]  # 按实际档标不虚标
-        if text and "pornone.com" in p:
-            lines = []
-            if "1920x1080" in text:
-                lines.append(("1080P", "1080"))
-            if re.search(r"(1280x720|720x\d+)", text):
-                lines.append(("720P", "720"))
-            return lines or [("720P", "720")]
-        if text and "rule34video.com" in p:
-            hs = sorted({int(x) for x in re.findall(r"_(\d+)p\.mp4", text)}, reverse=True)
-            lines = [("%dP" % h, str(h)) for h in hs if h in (1080, 720, 480)]
-            return lines or [("720P", "720")]
-        if text and "porntrex.com" in p:
-            hs = sorted({int(x) for x in re.findall(r"_(\d+)p\.mp4", text)}, reverse=True)
-            lines = [("%dP" % h, str(h)) for h in hs if h in (1080, 720)]
-            return lines or [("480P", "480")]
-        if text and any(h in p for h in ("xvideos.com", "xnxx.com")):
-            # 不再为定档多抓一跳master(详情骨架屏)，播放时按档选variant
-            if "mp4_sd" in text or "mp4_low" in text:
-                return [("标清", "480")]
-        if text and "xhamster.com" in p:
-            _multis = re.findall(r"multi=([^\"]+)", text.replace("\\/", "/"))
-            hs = [int(x) for _mm in _multis for x in re.findall(r":(\d+)p", _mm)]  # 只认本片multi档，不扫推荐区虚标1080
-            if hs:
-                lines = [("%dP" % h, str(h)) for h in sorted(set(hs), reverse=True)
-                         if h in (1080, 720, 480, 360)]
-                if lines:
-                    return lines
-        if "teenxy.com" in p:
-            # 老型有360+720两档：720画质线保留第一，流畅360线第二；新型单档高清无低档可切
-            if text and "res=" in text:
-                return [("720P", "720"), ("流畅360P", "360")]
-            if text and "custom=1" in text:
-                return [("高清", "720")]
-            return [("720P", "720"), ("流畅360P", "360")]
+            return [("480P单档", "480")]
         if "aijiaox.com" in p:
-            return [("正片", "720")]  # 爱交单档正片，不虚标分辨率
-        if not text and any(h in p for h in ("porntrex.com", "pornone.com", "empflix.com",
-                                             "rule34video.com", "xhamster.com")):
-            return [("最高画质", "1080"), ("流畅线", "720")]  # 详情秒开不抓页定档;播放取源站最高档(新片720/1080,旧片如实低档)
-        if any(h in p for h in ("pornhub.com", "porntrex.com", "youporn.com", "tube8.com",
-                                "pornone.com", "empflix.com", "rule34video.com",
-                                "xvideos.com", "xnxx.com", "xhamster.com")) \
-                or p.startswith("beeg|"):
+            return [("正片单档", "720")]
+        if any(h in p for h in ("txxx.com", "hclips.com", "upornia.com", "hdzog.com", "pornzog.com")):
+            return [("正片单档", "720")]  # KVS接口只有一档HQ文件,实测720/640不等不虚标
+        if "teenxy.com" in p:
+            return [("720P", "720"), ("流畅360P", "360")]
+        if "elitebabes.com" in p:
+            return [("720P", "720"), ("流畅360P", "360")]  # ri2000k=720/500k=360实测
+        if any(h in p for h in ("xvideos.com", "xnxx.com")):
+            return [("480P", "480"), ("流畅360P", "360")]  # 免费HLS实测最高480,不虚标1080/720
+        if "xhamster.com" in p:
+            return [("720P", "720"), ("480P", "480")]
+        if any(h in p for h in ("porntrex.com", "pornone.com")):
             return [("1080P", "1080"), ("720P", "720")]
+        if any(h in p for h in ("pornhub.com", "youporn.com", "redtube.com", "tube8.com",
+                                "thumbzilla.com", "eporner.com", "empflix.com",
+                                "rule34video.com")) or p.startswith("beeg|"):
+            return [("1080P", "1080"), ("720P", "720"), ("480P", "480")]
         return [("720P", "720")]
 
     def _detail_pic(self, page, pic):
@@ -2252,6 +2225,16 @@ class Spider(BaseSpider):
         found.sort(key=score)
         return found[0]
 
+    @staticmethod
+    def _want_order(quality):
+        # 所选档优先,其次不高于所选的真实档降序,最后才高于所选升序,不拿1080冒充480线
+        try:
+            q = int(quality)
+        except Exception:
+            q = 720
+        tiers = [1080, 720, 540, 480, 360, 240]
+        return [str(x) for x in [q] + [x for x in tiers if x < q] + [x for x in reversed(tiers) if x > q]]
+
     def _pick_variant(self, master_url, master_text, quality):
         """解析 master，选目标档 variant；没有该档取最接近的真实档。"""
         variants = []
@@ -2325,8 +2308,9 @@ class Spider(BaseSpider):
             page, quality = page.rsplit("|", 1)
         elif page.startswith(("beeg|", "cb|", "sc|")) and page.count("|") >= 2:
             page, quality = page.rsplit("|", 1)
-        if flag and re.search(r"\d+", flag or "") and "直播" not in (flag or ""):
-            quality = re.search(r"(\d+)", flag).group(1)
+        _fq = re.search(r"(1080|720|540|480|360|240)P", flag or "")
+        if _fq:
+            quality = _fq.group(1)
         headers = {"User-Agent": self.UA, "Referer": page if page.startswith("http") else self.HOST + "/"}
 
         def ok(url, hdr=None):
@@ -2366,7 +2350,7 @@ class Spider(BaseSpider):
                 if u:
                     return ok(u)
             elif "elitebabes.com" in page:
-                u = self._elite_play(page)
+                u = self._elite_play(page, quality)
                 if u:
                     return ok(u)
             elif "eporner.com" in page:
@@ -2439,7 +2423,7 @@ class Spider(BaseSpider):
         if not urls:
             return ""
         master = ""
-        for want in (quality, "1080", "720", "480"):
+        for want in self._want_order(quality):
             pick = [u for u in urls if want + "P" in u.upper()]
             if pick:
                 master = pick[0]
@@ -2489,7 +2473,7 @@ class Spider(BaseSpider):
                 if not cands:
                     continue
                 master = ""
-                for want in (quality, "1080", "720", "480", "360"):
+                for want in self._want_order(quality):
                     for q, u in cands:
                         if q == want:
                             master = urljoin(page, u); break
@@ -2537,7 +2521,7 @@ class Spider(BaseSpider):
         if not cands:
             return ""
         master = ""
-        for want in (quality, "1080", "720", "480", "360"):
+        for want in self._want_order(quality):
             for q, u in cands:
                 if q == want:
                     master = urljoin(page, u)
@@ -2612,7 +2596,7 @@ class Spider(BaseSpider):
         def extract(text):
             urls = re.findall(r"https://rule34video\.com/get_file/[^\"']+?\.mp4/\?v-acctoken=[^\"']+", text)
             urls = [u for u in urls if "_preview" not in u and "download=true" not in u]
-            for want in (quality, "1080", "720", "480", "360"):
+            for want in self._want_order(quality):
                 pick = [u for u in urls if "_%sp" % want in u]
                 if pick:
                     return pick[0]
@@ -2655,14 +2639,17 @@ class Spider(BaseSpider):
                 return u
         return last[0]
 
-    def _elite_play(self, page):
+    def _elite_play(self, page, quality="720"):
+        # ri2000k=1280x720/500k=640x360/250k=320x180实测,按所选档取
         text = self._fetch_race(page, page, marker="media.elitebabes.com")
-        cands = re.findall(r"https://media\.elitebabes\.com/videos/[^\"']+\.mp4\?ri=(\d+)k[^\"']*", text or "")
-        full = re.findall(r"(https://media\.elitebabes\.com/videos/[^\"']+\.mp4\?ri=\d+k[^\"']*)", text or "")
-        if not full:
+        pairs = [(int(m.group(2)), m.group(1)) for m in re.finditer(
+            r"(https://media\.elitebabes\.com/videos/[^\"']+\.mp4\?ri=(\d+)k[^\"']*)", text or "")]
+        if not pairs:
             return ""
-        pairs = list(zip([int(x) for x in cands], full))
-        return max(pairs)[1].replace("&amp;", "&").replace("&#038;", "&")
+        want_ri = 2000 if quality in ("1080", "720") else 500 if quality in ("480", "360") else 250
+        exact = [u for ri, u in pairs if ri == want_ri]
+        pick = exact[0] if exact else (max(pairs)[1] if want_ri >= 2000 else min(pairs, key=lambda x: abs(x[0]-want_ri))[1])
+        return pick.replace("&amp;", "&").replace("&#038;", "&").replace("&#38;", "&")
 
     def _eporner_play(self, page, quality):
         text = self._fetch_race(page, page, marker="EP.video.player", minlen=50000)
@@ -2691,7 +2678,7 @@ class Spider(BaseSpider):
         sources = (data.get("sources") or {})
         mp4 = sources.get("mp4") or {}
         best = ""
-        for want in (quality, "1080", "720", "480", "360"):
+        for want in self._want_order(quality):
             for _k, v in mp4.items():
                 if isinstance(v, dict) and str(v.get("labelShort") or "").startswith(want):
                     return v.get("src") or ""
@@ -2823,7 +2810,7 @@ class Spider(BaseSpider):
                 if not mp4:
                     continue
                 pick = ""
-                for want in (quality, "1080", "720", "480"):
+                for want in self._want_order(quality):
                     cands = [u for u in mp4 if "_%sp" % want in u]
                     if cands:
                         pick = cands[0]
@@ -3136,8 +3123,10 @@ class Spider(BaseSpider):
                 if not variants:
                     continue
                 pick = ""
-                if quality in ("480", "240"):
+                if quality in ("1080", "720", "480", "240"):
                     pick = next((u for _l, u in variants if "_%sp" % quality in u), "")
+                    if not pick and quality in ("1080", "720"):
+                        pick = next((u for _l, u in variants if "_720p" in u), "")
                 if not pick:
                     # source线：取分辨率最高档
                     def height(pair):
