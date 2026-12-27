@@ -200,6 +200,8 @@ class Spider(BaseSpider):
         ("xv|txxx", "TXXX"),
         ("xv|pornone", "PornOne"),
         ("xv|beeg", "Beeg"),
+        ("teenxy|search/Elite Babes", "EliteBabes"),
+        ("teenxy|search/Ultra Films", "UltraFilms"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
