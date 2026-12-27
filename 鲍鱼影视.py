@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv2.0（tvbox132）
+# TVBox / 影视壳子 Python 源：鲍鱼tv2.0（tvbox133）
+# tv133: 顶层改ReelFlow式少标签(Nikia·推荐/亚洲·分类/颜值高+25站名)，点筛选出全名分类小标签；TEENXY国家带国旗在TEENXY筛选最前面顺序不动。
 # tv132: 全站海报逐站实测放大高清档(TEENXY jpg更锐/Eporner404修/EmpFlix560/Beeg480/Elite600/CB480)，
 # 爱交海报换webp小图+localProxy兜底siteKey+解密缓存，播放页并行竞速破年龄墙随机版，home/filters瘦身。
 # 麻豆/天美/糖心等传媒免费：官网直连被断/无网页片单不冒充，爱交真接传媒分类+6站麻豆免费搜索+
@@ -1087,10 +1088,25 @@ class Spider(BaseSpider):
             return 2
         import re as _re
         _flag = _re.compile(r'[\U0001F1E6-\U0001F1FF]{2}|🌏|🌎|🌍|🌙')
+        # TEENXY国家顺序不动：亚洲后接主要国家，其余国家按原分类顺序，全部带国旗排筛选最前
+        _major = ["teenxy|russian-porno", "teenxy|search/russian%20beautiful",
+                  "teenxy|search/ukrainian", "teenxy|search/ukrainian%20beautiful",
+                  "teenxy|czech-porn", "teenxy|search/czech%20beautiful",
+                  "teenxy|japanese-porn", "teenxy|search/chinese%20beautiful",
+                  "teenxy|search/korean", "teenxy|search/thai%20beautiful",
+                  "teenxy|american-porn", "teenxy|british-porn"]
+        _cat_order = {t: i for i, (t, _n) in enumerate(self.CATS)}
+        def _teenxy_rank(c):
+            if c[0] == "teenxy|asian-porn":
+                return (0, 0)
+            if _flag.search(c[1]):
+                return (1, _major.index(c[0]) if c[0] in _major else 100 + _cat_order.get(c[0], 999))
+            return (2, _type_rank(c) * 10000 + _cat_order.get(c[0], 999))
         for _pre in sites:
             if _pre == "teenxy":
-                # TEENXY筛选里国家靠前带国旗，不埋在148类后面
-                sites[_pre].sort(key=lambda c: (0 if _flag.search(c[1]) else 1, _type_rank(c), c[1]))
+                sites[_pre].sort(key=_teenxy_rank)
+            elif _pre == "aijiao":
+                sites[_pre].sort(key=lambda c: _cat_order.get(c[0], 999))  # 麻豆传媒排筛选最前
             else:
                 sites[_pre].sort(key=lambda c: (_type_rank(c), c[1]))
         site_order = ["aijiao", "teenxy", "elitebabes", "beeg", "porntrex", "xv", "ph",
@@ -1102,37 +1118,14 @@ class Spider(BaseSpider):
         # 亚洲默认出快站亚洲片（TEENXY官网分类），不拿XV搜索当默认（壳子易超时空）
         for pref in ("xnxx|asian", "xv|asian model", "teenxy|asian-porn"):
             asian.sort(key=lambda c, pref=pref: 0 if c[0] == pref else 1)
-        # Nikia后亚洲分类顶层直达（不用点筛选），顶层总数控制在40内防滑动卡
-        catmap = dict(self.CATS)
-        direct_asian = ["aijiao|madouchuanmei", "aijiao|tianmeichuanmei",
-                        "aijiao|tangxin", "aijiao|bingganjiejie", "aijiao|hongkongdoll",
-                        "xv|麻豆", "teenxy|asian-porn", "xv|asian model", "xnxx|asian",
-                        "ph|asian", "xv|chinese webcam", "xv|korean girl", "xv|japanese"]
-        # TEENXY国家顶层直接露出：紧跟TEENXY·🌏亚洲，一个个国家带国旗(54类+亚洲)
-        _major = ["teenxy|russian-porno", "teenxy|search/russian%20beautiful",
-                  "teenxy|search/ukrainian", "teenxy|search/ukrainian%20beautiful",
-                  "teenxy|czech-porn", "teenxy|search/czech%20beautiful",
-                  "teenxy|japanese-porn", "teenxy|search/chinese%20beautiful",
-                  "teenxy|search/korean", "teenxy|search/thai%20beautiful",
-                  "teenxy|american-porn", "teenxy|british-porn"]
-        _country = [(t, n) for t, n in self.CATS if t.startswith("teenxy|") and _flag.search(n)]
-        _country.sort(key=lambda c: _major.index(c[0]) if c[0] in _major else 99)
-        asian = asian[:60]  # 亚洲筛选瘦身146->60(其余分类在各站分组里一条不少)，home解析/筛选面板不卡
-        groups = [("nikia|recommend", "Nikia·推荐", None)]
-        for t in direct_asian:
-            if t in catmap:
-                groups.append((t, catmap[t], None))
-            if t == "teenxy|asian-porn":
-                # 老板要求:TEENXY韩国/日本/俄罗斯等一个个国家带国旗顶层直接露出
-                for _ct, _cn in _country:
-                    if _ct != "teenxy|asian-porn":
-                        groups.append((_ct, _cn, None))
-        groups += [("group|asian", "亚洲·分类", asian),
-                   ("group|beauty", "颜值高·粉嫩身材好", beauty)]
+        # ReelFlow式顶层少标签：Nikia·推荐/亚洲·分类/颜值高 + 25个站名；
+        # 具体分类全在筛选小标签里，顶层不再塞95个长列表，滑动不卡。
+        # 亚洲筛选分类都加上：各站亚洲/日本/韩国/中国/泰国等146类全进筛选小标签
+        groups = [("nikia|recommend", "Nikia·推荐", None),
+                  ("group|asian", "亚洲·分类", asian),
+                  ("group|beauty", "颜值高·粉嫩身材好", beauty)]
         for pre in order:
-            label = sites[pre][0][1].split("·")[0] + "·分类"
-            if pre in ("cb", "sc"):
-                label = sites[pre][0][1].split("·")[0] + "·直播分类"
+            label = sites[pre][0][1].split("·")[0]
             groups.append(("group|site:" + pre, label, sites[pre]))
         Spider._groups_cache = groups
         return groups
@@ -1142,13 +1135,9 @@ class Spider(BaseSpider):
         for gid, gname, cats in self._groups():
             classes.append({"type_id": gid, "type_name": gname})
             if cats:
-                # 站分组内筛选名去掉冗余站名前缀（组名已是站名），filters瘦身；亚洲/颜值组保留全名
-                def fname(n, gid=gid, gname=gname):
-                    if gid.startswith("group|site:") and n.startswith(gname.split("·")[0] + "·"):
-                        return n.split("·", 1)[1]
-                    return n
+                # 筛选小标签用全名(站名·分类/TEENXY·国旗国家)，照右边图一眼看清
                 filters[gid] = [{"key": "cat", "name": "分类",
-                                 "value": [{"n": fname(n), "v": str(i)} for i, (t, n) in enumerate(cats)]}]
+                                 "value": [{"n": n, "v": str(i)} for i, (t, n) in enumerate(cats)]}]
         lst = self._home_list()
         self._prefetch_top()
         return {"class": classes, "filters": filters, "list": lst}
@@ -1367,7 +1356,7 @@ class Spider(BaseSpider):
                     seen.add(v.get("vod_id"))
                     pool.append(v)
             pc = r.get("pagecount") or 999
-            if not lst or upstream >= pc:
+            if upstream >= pc:
                 exhausted = True
                 break
             upstream += 1
@@ -1460,10 +1449,15 @@ class Spider(BaseSpider):
             pat = re.compile(self.XV_COUNTRY_FILTER[path], re.I)
             kept = [v for v in vids if pat.search(v["vod_name"])]
             return kept if len(kept) >= 8 else vids
-        if tid in ("teenxy|search/female masturbation", "xv|pink pussy masturbation"):
-            pat = re.compile(r"masturbat|fingering|pussy|clit|solo|touch|rub|orgasm|dildo|vibrator|wet", re.I)
-            kept = [v for v in vids if pat.search(v["vod_name"])]
-            return kept if len(kept) >= 8 else vids
+        if "masturbation" in tid or tid == "teenxy|fingering":
+            # 自慰就是自慰：标题对版过滤，交合类剔除(除非标题明说自慰/扣逼)
+            pat = re.compile(r"masturbat|fingering|dildo|vibrator|clit|solo|joi|"
+                             r"rub(bing)? (her|my|pussy|clit)|touch(ing)? (her|my)self|"
+                             r"pussy play|手淫|自慰|扣逼", re.I)
+            drop = re.compile(r"\bfuck|\bcock\b|sex with|blowjob|\bbj\b", re.I)
+            strong = re.compile(r"masturbat|fingering|手淫|自慰|扣逼", re.I)
+            return [v for v in vids if pat.search(v["vod_name"])
+                    and (strong.search(v["vod_name"]) or not drop.search(v["vod_name"]))]
         if tid == "xv|black stockings":
             return [v for v in vids if "blacked" not in v["vod_name"].lower()]
         return vids
@@ -1757,7 +1751,8 @@ class Spider(BaseSpider):
         if site == "nikia":
             pagecount = 1
         if not vids:
-            pagecount = page
+            # 自慰过滤后本页0条但上游有片(如Pornhub第1页全推荐)：继续翻上游找对版，不锁页
+            pagecount = 999 if ("masturbation" in tid or tid == "teenxy|fingering") and uniq else page
         elif page > 1:
             prev = Spider._cache.get("cat|%s|%s" % (tid, page - 1))
             if prev and prev[1].get("list"):
