@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv2.0（tvbox134）
+# TVBox / 影视壳子 Python 源：鲍鱼tv3.0（tvbox136）
+# tv136: TEENXY站顶层靠前显示(Nikia·推荐/亚洲·分类/TEENXY/颜值高/爱交/其余站)，其他不动。
 # tv134: 亚洲筛选按老板图里顺序排(121类逐个核对都在，爱交传媒等25类排后面)，TEENXY国家不动。
 # tv133: 顶层改ReelFlow式少标签(Nikia·推荐/亚洲·分类/颜值高+25站名)，点筛选出全名分类小标签；TEENXY国家带国旗在TEENXY筛选最前面顺序不动。
 # tv132: 全站海报逐站实测放大高清档(TEENXY jpg更锐/Eporner404修/EmpFlix560/Beeg480/Elite600/CB480)，
@@ -1126,10 +1127,15 @@ class Spider(BaseSpider):
         # ReelFlow式顶层少标签：Nikia·推荐/亚洲·分类/颜值高 + 25个站名；
         # 具体分类全在筛选小标签里，顶层不再塞95个长列表，滑动不卡。
         # 亚洲筛选分类都加上：各站亚洲/日本/韩国/中国/泰国等146类全进筛选小标签
+        # 老板要求TEENXY站上面显示：Nikia·推荐/亚洲·分类/TEENXY靠前，颜值高/爱交随后，其余站顺序不动
         groups = [("nikia|recommend", "Nikia·推荐", None),
                   ("group|asian", "亚洲·分类", asian),
-                  ("group|beauty", "颜值高·粉嫩身材好", beauty)]
+                  ("group|site:teenxy", sites["teenxy"][0][1].split("·")[0], sites["teenxy"]),
+                  ("group|beauty", "颜值高·粉嫩身材好", beauty),
+                  ("group|site:aijiao", sites["aijiao"][0][1].split("·")[0], sites["aijiao"])]
         for pre in order:
+            if pre in ("teenxy", "aijiao"):
+                continue
             label = sites[pre][0][1].split("·")[0]
             groups.append(("group|site:" + pre, label, sites[pre]))
         Spider._groups_cache = groups
