@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# tv157画质线路显示+Nikia海报单攻:老板真机156没看见画质选择(截图Nikia TEENXY只有720P一条,官网最高720单线本对)+Nikia海报慢。实测详情多线站格式在(Pornhub/Beeg/EmpFlix三线$$$),修:线路名简化纯720P/1080P/480P(去站名前缀·,防壳子不认),TEENXY加360P省流线(master360/720真档)、XVideos/XNXX加360P省流(最高480),详情remarks/content标明可选线路;单线站如实:KVS正片单档720/SunPorno480单档/爱交正片单档。Nikia慢因实锤:_preset_refresh后台28路抓合并池抢带宽/连接,海报预取饿死(冷测3.44秒0/8缓存,关刷新1.29秒8/8);修刷新延后4秒+降后台优先级,init同时预取首页+Nikia预置海报,海报首抓超时放宽(2,3)。分类688左边排序/资源/海报画质不动。
 # tv156三档画质+海报大图+首页整齐:老板定下1080/720/480可选(默认720)。逐站官网实测档位:真1080有Pornhub/YouPorn/RedTube/Tube8/Thumbzilla/xHamster/Beeg/EmpFlix/Porntrex/Rule34/PornOne(1920x1080实测);Eporner最高720有480;TEENXY最高720(360/720 master);EliteBabes720/360;KVS系(TXXX/HClips/Upornia/HDZog/PornZog)正片单档真720;XVideos/XNXX最高480;SunPorno480单档;爱交正片单档;直播CB/SC按房间档选720/1080/480。没有的档不给线不虚标,选档中央解析+预解析720后顺带预解析1080。海报:xHamster改官网imageURL1280x720(旧thumbURL526x298签名改尺寸403)、EliteBabes masonry_800x450(旧600);PH320/MG384-416签名小图改尺寸403、TEENXY300/XV368源图上限如实。首页/预置等海报全齐再出(预算加长+缺图重排),整页齐不逐张蹦。分类688左边排序/资源不动。
 # tv155画质深修:老板真机反馈模糊+定下播放固定720。慢因/糊因=tv153起播少一跳把master直给播放器自适应,壳子从最低档(240/360)起播显得像假720。改全站固定选720档(没有720选最高不超过720的真实档并如实标注480/单档,不虚标),master中央选档解析(小文件快抓+缓存,预解析照常),起播保持快。海报原图不动,分类688左边排序/打开立马出不动。
 # tv154海报再深修:真机Nikia/颜值高海报单张86-118KB大图无小档(实测_1.jpg404),切换列表等海报1.3秒=骨架屏等gh-proxy1-2秒+黑占位逐张出;改列表等海报上限0.65秒够半数0.35秒就出(预取已最高优先在飞,壳子请求加入在飞不重抓),海报24路并行当前页独占/下页6/后台1,进站后台预热暂停20秒不抢带宽,前3分组(Nikia/TEENXY/颜值)启动即预热大图,图片超时放宽单次(1.2,3)防真机失败重试翻倍,海报缓存600扩1500/映射4000不清零,下两页海报一并预取。画质/分类688/排序/资源不动。
@@ -868,8 +869,10 @@ class Spider(BaseSpider):
         def _warm():
             try:
                 self._session(); self._groups()
-                _home = (self._preset().get("home") or [])  # tv156极速:init即预取首页海报,打开整页齐
-                _vids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2], "vod_remarks": i[3]} for i in _home]
+                _preset = self._preset()
+                _home = (_preset.get("home") or [])  # tv156极速:init即预取首页海报,打开整页齐
+                _nikia = ((_preset.get("groups") or {}).get("nikia|recommend") or [])  # tv157:Nikia第一分组海报一并预取,点开即齐
+                _vids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2], "vod_remarks": i[3]} for i in list(_home) + list(_nikia)]
                 if _vids:
                     self._shrink_list(_vids, prio=0)
                 import threading as _t
@@ -940,10 +943,12 @@ class Spider(BaseSpider):
         Spider._preset_refreshed[key] = now
         def run():
             try:
+                import threading as _t2
+                _t2.Event().wait(4.0)  # tv157:后台刷新延后,当前页海报先齐(Nikia28路抓池曾饿死海报预取0/8)
                 _r = self._cat_upstream(tid, 1, force=True)
                 _lst = (_r or {}).get("list") or []
                 if _lst:
-                    self._shrink_list(_lst[:16], prio=1)
+                    self._shrink_list(_lst[:16], prio=2)  # tv157:刷新海报后台1路,不抢当前页
             except Exception:
                 pass
         try:
@@ -1135,7 +1140,7 @@ class Spider(BaseSpider):
                 try:
                     _h = _hdrs if _try == 0 else {"User-Agent": self.DUA, "Accept": "image/*,*/*"}  # tv155:重试换UA去Referer,防个别CDN拦
                     _r = self._session().get(url, headers=_h,
-                                             timeout=(1.2, 2.5) if _try == 0 else (1.5, 3.0))  # tv156:慢图早重试,整页齐更快
+                                             timeout=(2, 3.0) if _try == 0 else (1.5, 3.0))  # tv157:首抓连接放宽防抢带宽时误超时重试翻倍
                     _ct = _r.headers.get("content-type") or ""
                     if _r.status_code == 200 and _ct.startswith("image/") and len(_r.content) > 500:
                         _out = [200, _ct.split(";")[0], _r.content]
@@ -2340,17 +2345,17 @@ class Spider(BaseSpider):
         # tv156:1080/720/480三档可选,默认720第一线。逐站官网实测有哪档给哪档,没有不虚标。
         p = page or ""
         if p.startswith(("cb|", "sc|")):
-            return [("直播720P", "720"), ("直播1080P", "1080"), ("直播480P", "480")]
+            return [("720P", "720"), ("1080P", "1080"), ("480P", "480")]  # 直播按房间实际档选
         if "sunporno.com" in p:
-            return [("480P单档·无720/1080", "480")]
+            return [("480P", "480")]  # SunPorno官网480单档,无720/1080不虚标
         if any(h in p for h in ("xvideos.com", "xnxx.com")):
-            return [("480P最高·无720/1080", "480")]  # 官网master实测最高854x480
+            return [("480P", "480"), ("360P省流", "360")]  # 官网master实测最高854x480,无720/1080
         if any(h in p for h in ("txxx.com", "hclips.com", "upornia.com", "hdzog.com", "pornzog.com")):
-            return [("720P正片单档", "720")]  # KVS一档HQ,ffprobe实测1280x720
+            return [("720P", "720")]  # KVS正片单档HQ,ffprobe实测1280x720,无其他档
         if "aijiaox.com" in p:
             return [("正片单档", "720")]
         if "teenxy.com" in p:
-            return [("720P", "720")]  # 官网master实测360/720,无1080/480
+            return [("720P", "720"), ("360P省流", "360")]  # TEENXY官网master实测360/720,最高720无1080/480
         if "elitebabes.com" in p:
             return [("720P", "720"), ("360P省流", "360")]  # ri2000=1280x720,ri500=640x360,无1080/480
         if "eporner.com" in p:
@@ -2358,7 +2363,7 @@ class Spider(BaseSpider):
         if "porntrex.com" in p:
             return [("720P", "720"), ("1080P", "1080")]  # 官网tiers实测只有1080/720
         if "pornone.com" in p:
-            return [("720x406官网档", "720"), ("1080P", "1080")]  # 官网两档:1920x1080/720x406
+            return [("720P", "720"), ("1080P", "1080")]  # PornOne官网两档:1920x1080/720x406(720线为官网档不冒充标准720)
         return [("720P", "720"), ("1080P", "1080"), ("480P", "480")]
     def _detail_pic(self, page, pic):
         cached = Spider._pic_cache.get(page) or ""
@@ -2420,12 +2425,14 @@ class Spider(BaseSpider):
                 break
         if page.startswith("beeg|"):
             _site = "Beeg"
-        if _site:
-            lines = [(_site + "·" + n, q) for n, q in lines]
+        # tv157:线路名纯画质(720P/1080P/480P),去站名前缀·防壳子不认/看不见选择;站名进remarks
+        _line_names = "/".join(n for n, _q in lines)
         _res = {"list": [{
             "vod_id": page, "vod_name": title[:80],
-            "vod_pic": self._detail_pic(page, pic), "vod_remarks": "",
-            "vod_actor": "", "vod_content": "",
+            "vod_pic": self._detail_pic(page, pic),
+            "vod_remarks": (_site + " " if _site else "") + _line_names + "可选",
+            "vod_actor": "",
+            "vod_content": "画质线路：" + _line_names + "（默认第一条720P/最高档，点上方线路切换画质；官网有哪档给哪档）",
             "vod_play_from": "$$$".join(n for n, _q in lines),
             "vod_play_url": "$$$".join("%s$%s|%s" % (n, page, q) for n, q in lines),
         }]}
@@ -2688,7 +2695,7 @@ class Spider(BaseSpider):
         headers = {"User-Agent": self.UA, "Referer": page if page.startswith("http") else self.HOST + "/"}
         def ok(url, hdr=None):
             # tv156:master中央选所选档,不直给播放器自适应从低档起播(假720糊因)
-            if url and ".m3u8" in url and not page.startswith(("cb|", "sc|")):
+            if url and (".m3u8" in url or "_TPL_" in url) and not page.startswith(("cb|", "sc|")):  # tv157:TEENXY_TPL_模板master无.m3u8后缀,旧版漏选档播放器自适应360假720
                 try:
                     _mk = "master|" + url
                     _hit = Spider._cache.get(_mk)
