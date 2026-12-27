@@ -172,9 +172,9 @@ class Spider(BaseSpider):
         ("xv|naked news", "XVideos·裸体新闻"),
         ("xv|strip game show", "XVideos·脱衣综艺"),
         ("xv|mutual masturbation", "XVideos·互相自慰"),
-        ("xv|chaturbate", "XVideos·Chaturbate直播回放"),
+        ("xv|chaturbate", "XVideos·Chaturbate回放"),
         ("xv|asian camgirl goddess", "XVideos·亚洲主播女神"),
-        ("xv|stripchat asian goddess", "Stripchat"),
+        ("xv|stripchat asian goddess", "XVideos·Stripchat回放"),
         ("xv|puffy pink", "XVideos·馒头"),
         ("xv|spankbang pink", "SpankBang"),
         ("xv|european model", "XVideos·欧美"),
@@ -461,8 +461,34 @@ class Spider(BaseSpider):
         return {"list": self._home_list()}
 
     def _home_list(self):
-        return self._cached("home", 180,
-                            lambda: self._parse_list(self._fetch_text(self.HOST + "/search/Nikia/")))
+        def build():
+            jobs = [
+                lambda: self._parse_list(self._fetch_text(self.HOST + "/new/")),
+                lambda: self._parse_list(self._fetch_text(self.HOST + "/asian-porn/")),
+                lambda: self._parse_xv(self._fetch_url(
+                    "https://www.xvideos.com/?k=asian+model&p=0", "https://www.xvideos.com/"),
+                    "https://www.xvideos.com", "XVideos"),
+            ]
+            out, seen = [], set()
+            try:
+                from concurrent.futures import ThreadPoolExecutor, as_completed
+                ex = ThreadPoolExecutor(max_workers=3)
+                futs = [ex.submit(j) for j in jobs]
+                parts = []
+                try:
+                    for f in as_completed(futs, timeout=5):
+                        parts.append(f.result() or [])
+                except Exception:
+                    pass
+                ex.shutdown(wait=False, cancel_futures=True)
+            except Exception:
+                parts = []
+            for part in parts:
+                for v in part:
+                    if v.get("vod_id") not in seen:
+                        seen.add(v.get("vod_id")); out.append(v)
+            return out[:60]
+        return self._cached("home", 180, build)
 
     def categoryContent(self, tid, pg, filter, extend):
         key = "cat|%s|%s" % (tid, pg)
@@ -550,8 +576,7 @@ class Spider(BaseSpider):
                     url = "%s/%s/%d/" % (self.HOST, path, page)
                     pagecount = 999
                 else:
-                    term = re.sub(r"-(porn|porno)$", "", path).replace("-", " ")
-                    url = "%s/search/%s/%d/" % (self.HOST, quote(term), page)
+                    url = "%s/%s/best/%d/" % (self.HOST, path, page)
                     pagecount = 999
                 vids = self._parse_list(self._fetch_text(url))
                 for v in vids:
@@ -563,9 +588,7 @@ class Spider(BaseSpider):
             if v.get("vod_id") not in seen:
                 seen.add(v.get("vod_id")); uniq.append(v)
         vids=uniq
-        if vids and len(vids) < 15 and site != "pornone":
-            pagecount = page
-        if site in ("xv", "xnxx") and vids and len(vids) < 25:
+        if vids and len(vids) < 15 and site not in ("pornone", "xv", "xnxx"):
             pagecount = page
         if site == "pornzog" or (site == "sunporno" and path != "new") or (site == "elitebabes" and path != "new"):
             pagecount = page
@@ -655,7 +678,11 @@ class Spider(BaseSpider):
             r'''["'](https?://[^"']+\.(?:mp4|m3u8)[^"']*)["']''',
         ]:
             for m in re.findall(pat, page_html, re.I):
-                if m not in found and "preview" not in m.lower() and "trailer" not in m.lower():
+                m = m.split(" ")[0].split(",")[0].replace("&amp;", "&").replace("&#038;", "&")
+                low = m.lower()
+                if (m not in found and "preview" not in low and "trailer" not in low
+                        and ".mp4/" not in low and not low.split("?")[0].endswith((".jpg", ".png", ".webp"))
+                        and "thumb" not in low and ".t.h265" not in low and "/plain/rs:fit:192" not in low):
                     found.append(m)
         if not found:
             return ""
@@ -730,6 +757,37 @@ class Spider(BaseSpider):
                 u = self._porntrex_direct(page, quality)
                 if u:
                     return {"parse": 0, "jx": 0, "playUrl": "", "url": u, "header": headers}
+            if any(h in page for h in ("redtube.com", "youporn.com", "tube8.com")):
+                html = self._fetch_url(page, page).replace("\\/", "/")
+                m = re.search(r'mediaDefinitions"\s*:\s*(\[.*?\])\s*[,}]', html, re.S)
+                if m:
+                    import json as _json
+                    try:
+                        defs = _json.loads(m.group(1))
+                    except Exception:
+                        defs = []
+                    pick = None
+                    for d in defs:
+                        if d.get("format") == "hls" and d.get("videoUrl"):
+                            pick = d["videoUrl"]
+                    if not pick:
+                        for d in defs:
+                            if d.get("videoUrl"):
+                                pick = d["videoUrl"]
+                    if pick:
+                        if pick.startswith("/"):
+                            from urllib.parse import urljoin
+                            pick = urljoin(page, pick)
+                        return {"parse": 0, "jx": 0, "playUrl": "", "url": pick, "header": headers}
+            if "hanime.tv" in page:
+                slug = page.rstrip("/").split("/")[-1]
+                for api in ("https://guest.freeanimehentai.net/api/v11/videos/%s/streams" % slug,
+                            "https://guest.freeanimehentai.net/api/v11/video/%s" % slug):
+                    raw = self._fetch_url(api, "https://hanime.tv/") or ""
+                    mm = re.findall(r'https?://[^\s"\'<>]+\.(?:m3u8|mp4)[^\s"\'<>]*', raw.replace("\\/", "/"))
+                    mm = [u for u in mm if "thumb" not in u.lower() and "preview" not in u.lower()]
+                    if mm:
+                        return {"parse": 0, "jx": 0, "playUrl": "", "url": mm[0], "header": headers}
             if "pornzog.com" in page:
                 html = self._fetch_url(page, page)
                 m = re.search(r"videotxxx\.com/embed/(\d+)", html or "")
@@ -830,6 +888,25 @@ class Spider(BaseSpider):
     }
 
     def _parse_tube(self, page_html, site):
+        if site == "xhamster":
+            text0 = (page_html or "").replace("\\/", "/")
+            items0, seen0 = [], set()
+            for m0 in re.finditer(
+                    r'"title"\s*:\s*"([^"]+)"[^}]{0,400}?"pageURL"\s*:\s*"([^"]+)"[^}]{0,300}?"thumbURL"\s*:\s*"([^"]+)"',
+                    text0):
+                url0 = m0.group(2)
+                if url0 in seen0:
+                    continue
+                title0 = self._clean(m0.group(1))
+                if not title0 or any(w in title0.lower() for w in self.BLOCK_WORDS):
+                    continue
+                seen0.add(url0)
+                items0.append({"vod_id": url0, "vod_name": title0,
+                               "vod_pic": m0.group(3), "vod_remarks": "xHamster"})
+                if len(items0) >= 60:
+                    break
+            if items0:
+                return items0
         name, host, _l, _s, pat = self.TUBE[site]
         items, seen = [], set()
         text = (page_html or "").replace("\\/", "/")
@@ -857,6 +934,9 @@ class Spider(BaseSpider):
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
             pm = re.search(r'(?:data-poster|data-srcset|data-path|data-original|data-lazy-src|data-src|src)=["\'](https?://[^"\' ]+)', text[m.start():m.start() + 2200])
+            if not pm:
+                pm = re.search(r'(?:data-poster|data-original|data-lazy-src|data-src|src)=["\'](https?://[^"\' ]+)',
+                               text[max(0, m.start() - 1200):m.start()])
             seen.add(url)
             items.append({"vod_id": url, "vod_name": title,
                           "vod_pic": pm.group(1).replace("&amp;", "&") if pm else "",
