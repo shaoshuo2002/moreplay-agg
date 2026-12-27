@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv4.0（tvbox139）
+# TVBox / 影视壳子 Python 源：鲍鱼tv4.0（tvbox140）
+# tv140: 新增Eva Elfie分类5个(TEENXY/YouPorn/RedTube/PornZog模特页+Eporner搜索,实测出片);滑动/播放卡顿再优化-首页预取28类->6类不抢滚动带宽;分类下页预取提前;缓存淘汰去排序;列表前2条1.5秒预解析起播;竞速复用连接。分类/排序/画质海报不动。
 # tv139: 改名鲍鱼tv4.0;搜索25站轻量单抓+8秒等齐+轮询混排+中文词映射(爱交麻豆走传媒分类);Rule34换节点探速重试;KVS封面加Referer;EliteBabes Lissa图集换MetArt视频;EmpFlix最高画质线如实。
 # tv138: 薄分类补条数-TEENXY国家/精选多搜词合并去重、麻豆三站换中文搜、CB直播中国多路合并、Nikia加源多页、真实total/pagecount；冷门供给少如实不凑。
 # tv137: 顶层排序改Nikia·推荐/TEENXY/亚洲·分类(老板定)，左边分类明确；xHamster无m3u8时mp4回退取最高档不拿144p冒充。
@@ -748,6 +749,11 @@ class Spider(BaseSpider):
         ('porntrex|channels/faphouse', 'Porntrex·频道·FapHouse'),
         ('ph|channel/brazzers', 'Pornhub·频道·Brazzers'),
         ('sunporno|model/angela-white', 'SunPorno·模特·Angela White'),
+        ('teenxy|models/eva-elfie', 'TEENXY·模特·Eva Elfie'),
+        ('youporn|model/eva-elfie', 'YouPorn·模特·Eva Elfie'),
+        ('redtube|model/eva+elfie', 'RedTube·模特·Eva Elfie'),
+        ('pornzog|model/eva-elfie', 'PornZog·模特·Eva Elfie'),
+        ('eporner|eva elfie', 'Eporner·Eva Elfie搜索'),
     ]
     CATS = _sort_cats(CATS)
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
@@ -910,8 +916,8 @@ class Spider(BaseSpider):
 
     def _cache_put(self, key, val):
         Spider._cache[key] = (time.time(), val)
-        if len(Spider._cache) > 400:  # 封顶防长期会话内存/GC卡顿，清最旧
-            for k in sorted(Spider._cache, key=lambda k: Spider._cache[k][0])[:80]:
+        if len(Spider._cache) > 520:  # tv140:插入序淘汰不排序,滚动中put不再O(n log n)卡帧
+            for k in list(Spider._cache)[:120]:
                 Spider._cache.pop(k, None)
 
     def _cached(self, key, ttl, fn):
@@ -1052,8 +1058,9 @@ class Spider(BaseSpider):
         try:
             from concurrent.futures import ThreadPoolExecutor, as_completed
             ex = ThreadPoolExecutor(max_workers=n)
-            futs = [ex.submit(self._fetch_full, url, referer, ua, timeout, None, None, True)
-                    for _ in range(n)]
+            # tv140:第一路复用共享连接池(省TLS握手),其余新session破年龄墙随机版
+            futs = [ex.submit(self._fetch_full, url, referer, ua, timeout, None, None, i > 0)
+                    for i in range(n)]
             try:
                 for f in as_completed(futs, timeout=timeout + 2):
                     try:
@@ -1218,17 +1225,19 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(5)  # 先让首屏海报出完，5秒后才预取
+                _t.Event().wait(8)  # tv140:先让首屏海报+滚动出完,8秒后才预取
+                # tv140:只预取最常点6类(原28类顺序抓页抢滚动带宽/CPU是滑动卡因之一)
                 tids = ["nikia|recommend", "teenxy|asian-porn"]
-                for gid, _gname, cats in self._groups():
+                for gid, _gname, cats in self._groups()[:6]:
                     if cats and cats[0][0] not in tids:
                         tids.append(cats[0][0])
+                tids = tids[:6]
                 for tid in tids:
                     try:
                         hit = Spider._cache.get("cat|%s|1" % tid)
                         if not hit or time.time() - hit[0] >= 1000:
                             self._cat_upstream(tid, 1)
-                            _t.Event().wait(0.6)  # 单路错峰，不和海报抢带宽
+                            _t.Event().wait(1.2)  # 单路错峰1.2秒，不和海报/滚动抢带宽
                     except Exception:
                         pass
             except Exception:
@@ -1452,8 +1461,8 @@ class Spider(BaseSpider):
                 kept.append(v)
             pool = kept + deferred
         sub = self._shrink_list(pool[start:start + PAGE])
-        if not exhausted and start + PAGE * 2 >= len(pool):
-            # 只在池子快用完时预取下一上游页，不每开分类就抢海报带宽
+        if not exhausted:
+            # tv140:下上游页提前后台预取(bg内错峰2.5秒),翻页/下滑到第2页不再等抓页
             self._bg_refresh("cat|%s|%s" % (tid, upstream + 1), tid, upstream + 1)
         pagecount = max(1, (len(pool) + PAGE - 1) // PAGE) if exhausted else 999
         if page == 1:
@@ -1465,20 +1474,23 @@ class Spider(BaseSpider):
     _preparsed = set()
 
     def _preparse_first(self, vids):
-        # 列表出完3.5秒后预解析第一条播放地址(不抢海报带宽)，点开起播秒出
-        if not vids:
+        # tv140:列表出完1.5秒后单路顺序预解析前2条(原3.5秒只第1条,点第2条仍等2秒)
+        targets = []
+        for v in (vids or [])[:2]:
+            vid = v.get("vod_id") or ""
+            if vid and vid not in Spider._preparsed and not vid.startswith(("cb|", "sc|")):
+                Spider._preparsed.add(vid)
+                targets.append(vid)
+        if not targets:
             return
-        vid = vids[0].get("vod_id") or ""
-        if not vid or vid in Spider._preparsed or vid.startswith(("cb|", "sc|")):
-            return
-        Spider._preparsed.add(vid)
         if len(Spider._preparsed) > 300:
             Spider._preparsed = set(list(Spider._preparsed)[-100:])
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(3.5)
-                self.detailContent([vid])
+                _t.Event().wait(1.5)
+                for vid in targets:
+                    self.detailContent([vid])
             except Exception:
                 pass
         try:
@@ -1490,13 +1502,13 @@ class Spider(BaseSpider):
     def _bg_refresh(self, key, tid, upstream):
         if getattr(Spider, "_refreshing", None) is None:
             Spider._refreshing = set()
-        if key in Spider._refreshing:
-            return
+        if key in Spider._refreshing or len(Spider._refreshing) >= 3:
+            return  # tv140:后台预取最多3路,防线程堆积抢滚动CPU/带宽
         Spider._refreshing.add(key)
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(2.5)  # 预取错峰2.5秒不抢当前页海报
+                _t.Event().wait(1.2)  # tv140:预取错峰1.2秒,下滑翻页前备好又不抢首屏
                 r = self._category_once(tid, upstream)
                 if r.get("list"):
                     self._cache_put(key, r)
@@ -2424,7 +2436,56 @@ class Spider(BaseSpider):
         return master
 
     def _mg_play(self, page, quality):
-        """RedTube/YouPorn/Tube8/Thumbzilla：mediaDefinitions 差一跳取真HLS。"""
+        """RedTube/YouPorn/Tube8/Thumbzilla：mediaDefinitions 差一跳取真HLS。
+        tv140:RedTube的/media/hls令牌绑页面session cookie,换session必年龄墙parse=1;
+        同session抓页+跳链,年龄墙随机版换session重试3次。"""
+        for _try in range(3):
+            try:
+                sess = self._session(new=True)
+                r = sess.get(page, headers={"User-Agent": self.UA, "Referer": page}, timeout=(2, 4))
+                text = (r.text or "").replace("\\/", "/").replace("&amp;", "&")
+                m = re.search(r'mediaDefinitions?"?\s*:\s*(\[.*?\])\s*[,}]', text, re.S)
+                if not m:
+                    continue
+                defs = json.loads(m.group(1))
+                hop = ""
+                for d in defs:
+                    if d.get("format") == "hls" and d.get("videoUrl"):
+                        hop = d["videoUrl"]; break
+                if not hop:
+                    for d in defs:
+                        if d.get("videoUrl"):
+                            hop = d["videoUrl"]; break
+                if not hop:
+                    continue
+                hop = urljoin(page, hop)
+                rr = sess.get(hop, headers={"User-Agent": self.UA, "Referer": page}, timeout=(2, 4))
+                raw = (rr.text or "").replace("\\/", "/")
+                try:
+                    arr = json.loads(raw)
+                except Exception:
+                    continue
+                if isinstance(arr, dict):
+                    arr = [arr]
+                cands = [(str(d.get("quality") or d.get("height") or ""), d.get("videoUrl") or "")
+                         for d in arr if isinstance(d, dict) and d.get("videoUrl")]
+                if not cands:
+                    continue
+                master = ""
+                for want in (quality, "1080", "720", "480", "360"):
+                    for q, u in cands:
+                        if q == want:
+                            master = urljoin(page, u); break
+                    if master:
+                        break
+                master = master or urljoin(page, cands[0][1])
+                if ".m3u8" in master and "P_" not in master and "/index" not in master:
+                    mtext = self._fetch(master, page, timeout=3)
+                    if "#EXT-X-STREAM-INF" in (mtext or ""):
+                        return self._pick_variant(master, mtext, quality)
+                return master
+            except Exception:
+                continue
         text = self._fetch_race(page, page, marker="mediaDefinition")
         text = (text or "").replace("\\/", "/").replace("&amp;", "&")
         m = re.search(r'mediaDefinitions?"?\s*:\s*(\[.*?\])\s*[,}]', text, re.S)
