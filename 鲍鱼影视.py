@@ -1,7 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv（tvbox124）
-# 海报+滑动+播放再优化：海报小图webp、详情海报复用列表小图点开秒出、播放少跳重定向；画质不动1080/720对版，颜值高身材好粉嫩画质好靠前。
+# TVBox / 影视壳子 Python 源：鲍鱼影视tv（tvbox126超级优化版）
+# 海报清晰调回放大一档、直播列表不缓存防6秒卡死、默认流畅档、14秒短片剔除、画质不动1080/720对版。
 # 真站直抓：分类名=站名·类型，搜索类标搜索，直播类标直播；播放取完整正片直链，画质线路按实测档命名。
 import base64
 import hashlib
@@ -690,7 +690,7 @@ class Spider(BaseSpider):
         "taiwanese girl": r"taiwan|台湾|台灣",
         "hong kong girl": r"hong\s?kong|香港",
     }
-    SC_MIRRORS = ["https://zh.xlivesex.com", "https://xlivesex.com", "https://zh.stripchats.io",
+    SC_MIRRORS = ["https://xlivesex.com", "https://zh.xlivesex.com", "https://zh.stripchats.io",
                   "https://stripchats.io", "https://zh.stripol.com", "https://stripchat.global",
                   "https://stripchat.cam", "https://stripchat.com"]
     SC_KEY_MAP = {
@@ -706,7 +706,7 @@ class Spider(BaseSpider):
 
     # ---------- 基础 ----------
     def getName(self):
-        return "鲍鱼tv"
+        return "鲍鱼影视tv"
 
     def init(self, extend=""):
         pass
@@ -763,20 +763,24 @@ class Spider(BaseSpider):
             u = "https:" + u
         if "pornone.com" in u:
             return re.sub(r"/b(\d+\.jpg)(\?|$)", r"/d\1\2", u)
-        if "externulls.com" in u:  # Beeg海报240宽实测4.0KB(vs320宽5.7KB)
-            return re.sub(r"size=\d+x\d+", "size=240x135", u)
-        if "size=640x360" in u or "size=384x216" in u:
-            return re.sub(r"size=\d+x\d+", "size=320x180", u)
+        if "externulls.com" in u:  # Beeg海报480x270清晰档实测12.5KB
+            return re.sub(r"size=\d+x\d+", "size=480x270", u)
         if "empflix" in u:
-            return re.sub(r"q\d+w\d+r", "q60w240r", u)
+            return re.sub(r"q\d+w\d+r", "q80w480r", u)  # 480宽17KB清晰
         if "eporner.com" in u and u.endswith("_240.jpg"):
-            return u[:-4] + ".webp"  # 同尺寸webp实测12.8KB(vs jpg16.8KB)
-        if "_masonry_400.jpg" in u:
-            return u.replace("_masonry_400.jpg", "_masonry_200.jpg")
-        # KVS详情og大图preview.jpg(实测最高796KB)->列表同款小图
-        m = re.match(r"(https?://[^/]+/contents/videos_screenshots/\d+/\d+)/preview\.jpg", u)
+            return u.replace("_240.jpg", "_360.webp")  # 640x360实测19KB
+        if "thumb.live.mmcdn.com/ri/" in u:
+            return u.replace("/ri/", "/riw/")  # CB直播480x270
+        if "-thumb-small" in u:
+            return u.replace("-thumb-small", "-thumb-big")  # SC直播400x300
+        # KVS详情og大图preview.jpg->各站列表尺寸(旧320x180多站404已修)
+        m = re.match(r"(https?://([^/]+)/contents/videos_screenshots/\d+/\d+)/preview\.jpg", u)
         if m:
-            return m.group(1) + "/320x180/1.jpg"
+            _sz = {"porntrex": "300x168", "txxx": "288x162", "upornia": "360x240",
+                   "hclips": "240x180", "hdzog": "300x169", "sunporno": "320x180",
+                   "rule34": "336x189"}
+            _dim = next((v for k, v in _sz.items() if k in m.group(2)), "320x180")
+            return m.group(1) + "/" + _dim + "/1.jpg"
         return u
 
     def _shrink_list(self, vids):
@@ -823,8 +827,10 @@ class Spider(BaseSpider):
     def _fetch(self, url, referer=None, ua=None, timeout=4, headers=None, data=None,
                marker=None, minlen=0, tries=1):
         """抓页；marker/minlen 不满足视为年龄墙/空壳，换新session重试。"""
+        # 直播/m3u8/POST绝不缓存：SC列表窗口仅6秒，缓存300秒播几秒必卡死
+        _nocache = data is not None or ".m3u8" in url or "roomlist" in url or "get_edge" in url or "doppiocdn" in url
         _fk = "fetch|" + url
-        _hit = Spider._cache.get(_fk)
+        _hit = None if _nocache else Spider._cache.get(_fk)
         if _hit and time.time() - _hit[0] < 300 and _hit[1] \
                 and (not marker or marker in _hit[1]) and len(_hit[1]) >= minlen:
             return _hit[1]
@@ -834,7 +840,7 @@ class Spider(BaseSpider):
                 url, referer=referer, ua=ua, timeout=timeout, headers=headers,
                 data=data, new_session=(i > 0))
             if text and (not marker or marker in text) and len(text) >= minlen:
-                if len(text) > 2000 or (marker and marker in text) or "#EXTM3U" in text:
+                if not _nocache and (len(text) > 2000 or (marker and marker in text)):
                     self._cache_put(_fk, text)
                 return text
         return text
@@ -964,7 +970,7 @@ class Spider(BaseSpider):
             out, seen, seen_pic = [], set(), set()
             try:
                 from concurrent.futures import ThreadPoolExecutor, as_completed
-                ex = ThreadPoolExecutor(max_workers=5)
+                ex = ThreadPoolExecutor(max_workers=7)
                 futs = [ex.submit(j) for j in jobs]
                 parts = [[] for _ in jobs]
                 try:
@@ -1089,11 +1095,19 @@ class Spider(BaseSpider):
         PAGE = 16
         start = (page - 1) * PAGE
         pool, seen, upstream, exhausted = [], set(), 1, False
+        def _short(v):  # 14秒预览/短上传剔除(Rule34真短片站/直播保留)
+            if tid.startswith(("rule34|", "cb|", "sc|")):
+                return False
+            mm = re.search(r"(\d+):(\d{2})(?::(\d{2}))?\s*$", v.get("vod_remarks") or "")
+            if not mm:
+                return False
+            sec = int(mm.group(1)) * 3600 + int(mm.group(2)) * 60 + int(mm.group(3)) if mm.group(3) else int(mm.group(1)) * 60 + int(mm.group(2))
+            return sec <= 35
         while len(pool) <= start + PAGE and upstream <= 60:
             r = self._cat_upstream(tid, upstream)
             lst = r.get("list") or []
             for v in lst:
-                if v.get("vod_id") not in seen:
+                if v.get("vod_id") not in seen and not _short(v):
                     seen.add(v.get("vod_id"))
                     pool.append(v)
             pc = r.get("pagecount") or 999
@@ -1311,15 +1325,15 @@ class Spider(BaseSpider):
     def _quality_lines(self, page, text=""):
         p = page or ""
         if p.startswith("cb|"):
-            return [("直播", "live")]
+            return [("直播流畅540P", "540"), ("直播高清720P", "720"), ("直播保底360P", "360")]
         if p.startswith("sc|"):
-            return [("直播源画质", "source"), ("直播480P", "480")]
+            return [("直播流畅480P", "480"), ("直播源画质", "source"), ("直播保底240P", "240")]
         if "sunporno.com" in p:
             return [("480P", "480")]
         if text and "empflix.com" in p:
-            hs = sorted({int(x) for x in re.findall(r"-(\d+)p\.mp4", text) if int(x) >= 144}, reverse=True)
-            lines = [("%dP" % h, str(h)) for h in hs if h in (1080, 720, 480, 360)]
-            return lines or [("360P", "360")]
+            hs = sorted({int(x) for x in re.findall(r"-(\d+)p\.mp4", text)}, reverse=True)
+            lines = [("%dP" % h, str(h)) for h in hs if h in (1080, 720, 480, 360, 240, 100)]
+            return lines or [("360P", "360")]  # 按实际档标不虚标
         if text and "pornone.com" in p:
             lines = []
             if "1920x1080" in text:
@@ -1368,6 +1382,16 @@ class Spider(BaseSpider):
                 or p.startswith("beeg|"):
             return [("1080P", "1080"), ("720P", "720")]
         return [("720P", "720")]
+
+    def _detail_pic(self, page, pic):
+        # 详情单图用清晰档：PornOne /b大图、SC原图，其余列表清晰图复用点开秒出
+        cached = Spider._pic_cache.get(page) or ""
+        u = cached or self._shrink_pic(pic)
+        if "pornone.com" in (page or "") and u:
+            return re.sub(r"/d(\d+\.jpg)", r"/b\1", u)
+        if str(page).startswith("sc|") and "-thumb-big" in u:
+            return u.replace("-thumb-big", "")
+        return u
 
     def detailContent(self, ids):
         page = ids[0] if ids else self.HOST + "/search/Nikia/"
@@ -1421,13 +1445,13 @@ class Spider(BaseSpider):
             lines = [(_site + "·" + n, q) for n, q in lines]
         _res = {"list": [{
             "vod_id": page, "vod_name": title[:80],
-            "vod_pic": Spider._pic_cache.get(page) or self._shrink_pic(pic), "vod_remarks": "",
+            "vod_pic": self._detail_pic(page, pic), "vod_remarks": "",
             "vod_actor": "", "vod_content": "",
             "vod_play_from": "$$$".join(n for n, _q in lines),
             "vod_play_url": "$$$".join("%s$%s|%s" % (n, page, q) for n, q in lines),
         }]}
-        if pic or title:
-            self._cache_put(_dk, _res)
+        if page.startswith(("beeg|", "cb|", "sc|")) or len(page_text) > 2000:
+            self._cache_put(_dk, _res)  # 挑战页小页不缓存防钉20分钟
         # 后台预解析首线播放地址（直播不预解析防重复抢带宽），点播不用等骨架屏
         if not str(page).startswith(("cb|", "sc|")):
             try:
@@ -1653,7 +1677,7 @@ class Spider(BaseSpider):
                 if u:
                     return ok(u, {"User-Agent": self.UA, "Referer": "https://beeg.com/"})
             elif page.startswith("cb|"):
-                u = self._cb_play(page[3:])
+                u = self._cb_play(page[3:], quality)
                 if u:
                     return ok(u, {"User-Agent": self.UA, "Referer": "https://chaturbate.com/"})
             elif page.startswith("sc|"):
@@ -1960,7 +1984,7 @@ class Spider(BaseSpider):
 
     def _pornzog_play(self, page):
         text = self._fetch(page, page, tries=3, marker="/embed/")
-        m = re.search(r"https://([a-z0-9.-]+)/embed/(\d+)", text or "")
+        m = re.search(r"https://([a-z0-9.-]+)//?embed/(\d+)", text or "")
         if not m:
             return ""
         host, vid = m.group(1), m.group(2)
@@ -2177,7 +2201,7 @@ class Spider(BaseSpider):
                 break
         return items
 
-    def _cb_play(self, user):
+    def _cb_play(self, user, quality="540"):
         raw = self._fetch("https://chaturbate.com/get_edge_hls_url_ajax/",
                           "https://chaturbate.com/%s/" % user, tries=2,
                           data={"room_slug": user},
@@ -2190,21 +2214,38 @@ class Spider(BaseSpider):
         if master and ".m3u8" in master:
             mtext = self._fetch(master, "https://chaturbate.com/", timeout=3)
             if "#EXT-X-STREAM-INF" in (mtext or ""):
-                return self._pick_variant(master, mtext, "720")
+                return self._pick_variant(master, mtext, quality if quality in ("720", "540", "360") else "540")
         return master
 
     # ---------- Stripchat真直播（Mouflon v2解密 + localProxy重写） ----------
     def _sc_models(self, offset, primary="girls"):
         uniq = "".join(random.choices(string.ascii_lowercase + string.digits, k=16))
-        for mirror in self.SC_MIRRORS:
+        def one(mirror):
             url = ("%s/api/front/models?uniq=%s&limit=60&offset=%d&primaryTag=%s"
                    "&sortBy=trending&parentTag=%s" % (mirror, uniq, offset, primary, primary))
-            raw = self._fetch(url, mirror + "/", timeout=4)
+            raw = self._fetch(url, mirror + "/", timeout=3)
             try:
-                data = json.loads(raw)
-                models = data.get("models") or []
+                return json.loads(raw).get("models") or []
             except Exception:
-                models = []
+                return []
+        # 快镜像并行竞速，不串行等超时(中国类曾11秒)
+        try:
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+            ex = ThreadPoolExecutor(max_workers=3)
+            futs = [ex.submit(one, m) for m in self.SC_MIRRORS[:3]]
+            try:
+                for f in as_completed(futs, timeout=4):
+                    models = f.result() or []
+                    if models:
+                        ex.shutdown(wait=False, cancel_futures=True)
+                        return models
+            except Exception:
+                pass
+            ex.shutdown(wait=False, cancel_futures=True)
+        except Exception:
+            pass
+        for mirror in self.SC_MIRRORS[3:]:
+            models = one(mirror)
             if models:
                 return models
         return []
@@ -2286,8 +2327,8 @@ class Spider(BaseSpider):
                 if not variants:
                     continue
                 pick = ""
-                if quality == "480":
-                    pick = next((u for _l, u in variants if "_480p" in u), "")
+                if quality in ("480", "240"):
+                    pick = next((u for _l, u in variants if "_%sp" % quality in u), "")
                 if not pick:
                     # source线：取分辨率最高档
                     def height(pair):
@@ -2496,8 +2537,11 @@ class Spider(BaseSpider):
         for attr in ("data-original", "data-src", "data-poster", "data-lazy-src", "src"):
             for u in re.findall(attr + r'=["\'](https?://[^"\']+)', card):
                 cands.append(u)
-        for u in re.findall(r'(?:data-srcset|srcset)=["\']\s*(https?://[^\s"\']+)', card):
-            cands.append(u)
+        for ss in re.findall(r'(?:data-srcset|srcset)=["\']([^"\']+)', card):
+            _parts = re.findall(r"(https?://[^\s,]+)\s*(\d+(?:\.\d+)?[xw])?", ss)
+            if _parts:
+                # srcset取最大档(RedTube 2x=384清晰，旧取1x=192最糊)
+                cands.append(max(_parts, key=lambda x: float(re.sub(r"[^0-9.]", "", x[1] or "1") or 1))[0])
         bad = (".svg", "logo", "avatar", "placeholder", "smartpop", "addto", "hd.svg",
                "/ads/", "banner")
         good = [u.replace("&amp;", "&") for u in cands
@@ -2577,7 +2621,7 @@ class Spider(BaseSpider):
                 vid_m = re.search(r"/(\d+)/?$", url)
                 if pic and vid_m and ("/%s/" % vid_m.group(1)) not in pic:
                     pic = ""
-                dur = re.search(r'class="durlabel">\s*([^<]+)<', card)
+                dur = re.search(r'class="durlabel">\s*(?:<[^>]+>\s*)*([\d:]+)', card)
                 add(url, title, pic, ("PornOne " + self._clean(dur.group(1))).strip() if dur else "PornOne")
                 if len(items) >= 60:
                     break
@@ -2662,7 +2706,7 @@ class Spider(BaseSpider):
                     joined = (tmb.group(1) + tmb.group(2) + tmb.group(3)).lstrip("0")
                     if joined != vid_m.group(1).lstrip("0"):
                         pic = ""
-            dur = re.search(r'class="[^"]*duration[^"]*">\s*([^<]+)<', card) or \
+            dur = re.search(r'class="[^"]*duration[^"]*">\s*(?:<[^>]+>\s*)*([\d:]+)', card) or \
                 re.search(r'class="mbtim"[^>]*>([^<]+)<', card) or \
                 re.search(r'class="time">([^<]+)<', card)
             remarks = (name + " " + self._clean(dur.group(1))).strip() if dur else name
