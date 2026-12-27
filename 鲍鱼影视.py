@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼影视tv127
+# TVBox / 影视壳子 Python 源：鲍鱼影视tv129
+# 麻豆免费：官网madou.me直连被断不冒充，6站麻豆免费搜索分类（标题过滤保对版、剔预告短片）；
 # 海报加载提速：MG系海报加@Referer破403黑屏、小而清尺寸、海报优先排序；画质不动1080/720对版。
 # 真站直抓：分类名=站名·类型，搜索类标搜索，直播类标直播；播放取完整正片直链，画质线路按实测档命名。
 import base64
@@ -37,7 +38,7 @@ except Exception:
 
 
 def _sort_cats(cats):
-    asian = ("亚洲", "中国", "韩国", "日本", "泰国", "越南", "台湾", "香港", "菲律宾", "印尼", "马来西亚", "探花", "糖心", "天美", "蜜桃", "91制片厂")
+    asian = ("亚洲", "中国", "韩国", "日本", "泰国", "越南", "台湾", "香港", "菲律宾", "印尼", "马来西亚", "探花", "糖心", "天美", "蜜桃", "91制片厂", "麻豆")
     beauty = ("WOWGIRLS", "MetArt", "SexArt", "Hegre", "Femjoy", "Playboy", "Vixen", "X-Art",
               "Joymii", "高画质", "美女", "精选", "女神", "粉", "馒头", "大长腿", "身材", "白虎", "特写")
     a = [c for c in cats if any(k in c[1] for k in asian)]
@@ -54,6 +55,12 @@ class Spider(BaseSpider):
            "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
     HEADERS = {"User-Agent": UA, "Referer": "https://teenxy.com/"}
     CATS = [
+        ('xv|麻豆', 'XVideos·麻豆免费搜索'),
+        ('xnxx|madou', 'XNXX·麻豆免费搜索'),
+        ('txxx|madou', 'TXXX·麻豆免费搜索'),
+        ('upornia|madou', 'Upornia·麻豆免费搜索'),
+        ('hdzog|madou', 'HDZog·麻豆免费搜索'),
+        ('eporner|madou', 'Eporner·麻豆免费搜索'),
         ('xv|chinese webcam', 'XVideos·中国网红搜索'),
         ('xv|tanhua chinese', 'XVideos·探花搜索'),
         ('xv|chinese couple', 'XVideos·糖心搜索'),
@@ -706,7 +713,7 @@ class Spider(BaseSpider):
 
     # ---------- 基础 ----------
     def getName(self):
-        return "鲍鱼影视tv128"
+        return "鲍鱼影视tv129"
 
     def init(self, extend=""):
         pass
@@ -868,7 +875,7 @@ class Spider(BaseSpider):
     # 615个分类全塞顶层标签栏会让壳子滑动卡：收进27个顶层分组，
     # 分组内用筛选(filters)选具体分类，615类一条不少、名字明确。
     _ASIAN_K = ("亚洲", "中国", "韩国", "日本", "泰国", "越南", "台湾", "香港", "菲律宾",
-                "印尼", "马来西亚", "探花", "糖心", "天美", "蜜桃", "91制片厂")
+                "印尼", "马来西亚", "探花", "糖心", "天美", "蜜桃", "91制片厂", "麻豆")
     _BEAUTY_K = ("WOWGIRLS", "MetArt", "SexArt", "Hegre", "Femjoy", "Playboy", "Vixen",
                  "X-Art", "Joymii", "高画质", "美女", "精选", "女神", "粉", "馒头",
                  "大长腿", "身材", "白虎", "特写")
@@ -935,7 +942,7 @@ class Spider(BaseSpider):
             asian.sort(key=lambda c, pref=pref: 0 if c[0] == pref else 1)
         # Nikia后亚洲分类顶层直达（不用点筛选），顶层总数控制在40内防滑动卡
         catmap = dict(self.CATS)
-        direct_asian = ["teenxy|asian-porn", "xv|asian model", "xnxx|asian",
+        direct_asian = ["xv|麻豆", "teenxy|asian-porn", "xv|asian model", "xnxx|asian",
                         "ph|asian", "porntrex|categories/asian", "beeg|asian",
                         "xv|chinese webcam", "xv|korean girl", "xv|japanese",
                         "xv|thai", "teenxy|japanese-porn", "elitebabes|asian"]
@@ -1232,7 +1239,30 @@ class Spider(BaseSpider):
         except Exception:
             Spider._refreshing.discard(key)
 
+    # 麻豆免费搜索：官网madou.me直连被断，搜索类标明来源站；标题必须对版麻豆厂牌，
+    # 剔预告(Trailer)和4分钟以下短片，保证完整正片不冒充
+    MADOU_TIDS = {"xv|麻豆", "xnxx|madou", "txxx|madou", "upornia|madou",
+                  "hdzog|madou", "eporner|madou"}
+    KEEP_MADOU = re.compile(
+        r"madou|model\s?media|麻豆|\bMD[-WP]|\bMDCM\b|\bMDX[- ]|\bMDSR\b|\bMKY[- ]|\bMDHT\b|\bMAD[- ]\d|\bBLX[- ]\d",
+        re.I)
+
     def _apply_filters(self, tid, site, path, vids):
+        if tid in self.MADOU_TIDS:
+            def _dur_ok(v):
+                r = v.get("vod_remarks") or ""
+                mm = re.search(r"(\d+)\s*min", r)
+                if mm:
+                    return int(mm.group(1)) >= 4
+                mm = re.search(r"(\d+):(\d{2})(?::(\d{2}))?\s*$", r)
+                if mm:
+                    sec = int(mm.group(1)) * 3600 + int(mm.group(2)) * 60 + int(mm.group(3)) \
+                        if mm.group(3) else int(mm.group(1)) * 60 + int(mm.group(2))
+                    return sec >= 240
+                return True
+            return [v for v in vids if self.KEEP_MADOU.search(v["vod_name"])
+                    and "trailer" not in v["vod_name"].lower()
+                    and "预告" not in v["vod_name"] and _dur_ok(v)]
         if tid in self.CN_TIDS:
             kept = [v for v in vids if self.KEEP_CN.search(v["vod_name"])
                     and not self.DROP_NONCN.search(v["vod_name"])]
