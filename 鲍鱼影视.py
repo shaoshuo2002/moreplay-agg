@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv3.0（tvbox137）
+# TVBox / 影视壳子 Python 源：鲍鱼tv3.0（tvbox138）
+# tv138: 薄分类补条数-TEENXY国家/精选多搜词合并去重、麻豆三站换中文搜、CB直播中国多路合并、Nikia加源多页、真实total/pagecount；冷门供给少如实不凑。
 # tv137: 顶层排序改Nikia·推荐/TEENXY/亚洲·分类(老板定)，左边分类明确；xHamster无m3u8时mp4回退取最高档不拿144p冒充。
 # tv136: TEENXY站顶层靠前显示(Nikia·推荐/亚洲·分类/TEENXY/颜值高/爱交/其余站)，其他不动。
 # tv134: 亚洲筛选按老板图里顺序排(121类逐个核对都在，爱交传媒等25类排后面)，TEENXY国家不动。
@@ -83,9 +84,9 @@ class Spider(BaseSpider):
         ('eporner|玩偶姐姐', 'Eporner·玩偶姐姐免费搜索'),
         ('xv|麻豆', 'XVideos·麻豆免费搜索'),
         ('xnxx|madou', 'XNXX·麻豆免费搜索'),
-        ('txxx|madou', 'TXXX·麻豆免费搜索'),
-        ('upornia|madou', 'Upornia·麻豆免费搜索'),
-        ('hdzog|madou', 'HDZog·麻豆免费搜索'),
+        ('txxx|麻豆', 'TXXX·麻豆免费搜索'),
+        ('upornia|麻豆', 'Upornia·麻豆免费搜索'),
+        ('hdzog|麻豆', 'HDZog·麻豆免费搜索'),
         ('eporner|madou', 'Eporner·麻豆免费搜索'),
         ('xv|chinese webcam', 'XVideos·中国网红搜索'),
         ('xv|tanhua chinese', 'XVideos·探花搜索'),
@@ -793,12 +794,12 @@ class Spider(BaseSpider):
         "teenxy|search/slovak": r"slovak",
         "teenxy|search/hungarian": r"hungarian|hungary",
         "teenxy|search/romanian": r"romanian|romania",
-        "teenxy|search/turkish": r"turkish|turkey",
+        "teenxy|search/turkish": r"turkish|turkey|\bturk\b",
         "teenxy|search/french": r"french|france",
         "teenxy|search/german": r"german|germany",
         "teenxy|search/italian": r"italian|italy",
         "teenxy|search/spanish": r"spanish|spain",
-        "teenxy|search/dutch": r"dutch|netherlands|holland",
+        "teenxy|search/dutch": r"dutch|netherlands|holland|amsterdam",
         "teenxy|search/swedish": r"swedish|sweden",
         "teenxy|search/danish": r"danish|denmark",
         "teenxy|search/irish": r"irish|ireland",
@@ -815,6 +816,48 @@ class Spider(BaseSpider):
         "teenxy|search/arab": r"arab|muslim",
         "teenxy|search/african": r"african|africa",
         "teenxy|search/european": r"european|europe",
+    }
+    # 薄分类补条数(tv138)：官网搜索只回几条且无分页，同站多搜词合并去重，
+    # 标题过滤仍保国家对版，不拿别站/不对版凑数；冷门国供给真少如实少。
+    TEENXY_MERGE = {
+        "teenxy|search/chinese%20beautiful": ["chinese beautiful", "chinese babe", "chinese girl", "chinese cutie"],
+        "teenxy|search/japanese%20beautiful": ["japanese beautiful", "japanese babe", "japanese beauty"],
+        "teenxy|search/thai%20beautiful": ["thai beautiful", "thai babe", "thai beauty"],
+        "teenxy|search/russian%20beautiful": ["russian beautiful", "russian babe", "russian beauty"],
+        "teenxy|search/ukrainian%20beautiful": ["ukrainian beautiful", "ukrainian babe", "ukrainian beauty", "ukrainian girl"],
+        "teenxy|search/czech%20beautiful": ["czech beautiful", "czech babe", "czech beauty"],
+        "teenxy|search/british%20beautiful": ["british beautiful", "british babe", "british beauty"],
+        "teenxy|search/french%20beautiful": ["french beautiful", "french babe", "french beauty"],
+        "teenxy|search/italian%20beautiful": ["italian beautiful", "italian babe", "italian beauty"],
+        "teenxy|search/latina%20beautiful": ["latina beautiful", "latina babe", "latina beauty"],
+        "teenxy|search/european%20beautiful": ["european beautiful", "european babe", "european beauty"],
+        "teenxy|search/vietnamese": ["vietnamese", "vietnam"],
+        "teenxy|search/filipina": ["filipina", "philippines", "filipina babe"],
+        "teenxy|search/sri%20lankan": ["sri lankan", "sri lankan girl", "sri lankan babe"],
+        "teenxy|search/kazakh": ["kazakh", "kazakh girl", "kazakh babe"],
+        "teenxy|search/belarusian": ["belarusian", "belarusian girl", "belarusian babe"],
+        "teenxy|search/slovak": ["slovak", "slovak girl", "slovak babe"],
+        "teenxy|search/turkish": ["turkish", "turk", "turkish girl"],
+        "teenxy|search/danish": ["danish", "danish girl", "danish babe"],
+        "teenxy|search/afghan": ["afghan", "afghan girl", "afghan babe"],
+        "teenxy|search/australian": ["australian", "australia", "australian babe"],
+        "teenxy|search/swedish": ["swedish", "swedish babe", "swedish girl"],
+        "teenxy|search/irish": ["irish", "irish babe", "irish girl"],
+        "teenxy|search/cuban": ["cuban", "cuban babe", "cuban girl"],
+        "teenxy|search/dutch": ["dutch", "amsterdam", "dutch girl"],
+        "teenxy|search/venezuelan": ["venezuelan", "venezuelan babe", "venezuelan girl"],
+        "teenxy|search/puerto%20rican": ["puerto rican", "puerto rican babe", "puerto rican girl"],
+        "teenxy|search/south%20african": ["south african", "south african babe", "south african girl"],
+        "teenxy|search/mexican": ["mexican", "mexico", "mexican babe"],
+        "teenxy|search/colombian": ["colombian", "colombia", "colombian babe"],
+        "teenxy|search/arab": ["arab", "arabic", "muslim", "arab babe"],
+        "teenxy|search/african": ["african", "africa", "african babe"],
+        "teenxy|search/european": ["european", "europe", "european babe"],
+        "teenxy|search/hungarian": ["hungarian", "hungarian babe", "hungarian girl"],
+        "teenxy|search/romanian": ["romanian", "romanian babe", "romanian girl"],
+        "teenxy|search/canadian": ["canadian", "canadian babe", "canadian girl"],
+        "teenxy|search/argentina": ["argentina", "argentina babe", "argentinian"],
+        "teenxy|search/korean": ["korean", "korean babe", "korean girl", "korea"],
     }
     SC_MIRRORS = ["https://xlivesex.com", "https://zh.xlivesex.com", "https://zh.stripchats.io",
                   "https://stripchats.io", "https://zh.stripol.com", "https://stripchat.global",
@@ -1405,11 +1448,12 @@ class Spider(BaseSpider):
         if not exhausted and start + PAGE * 2 >= len(pool):
             # 只在池子快用完时预取下一上游页，不每开分类就抢海报带宽
             self._bg_refresh("cat|%s|%s" % (tid, upstream + 1), tid, upstream + 1)
-        pagecount = max(page, (len(pool) + PAGE - 1) // PAGE) if exhausted else 999
+        pagecount = max(1, (len(pool) + PAGE - 1) // PAGE) if exhausted else 999
         if page == 1:
             self._preparse_first(sub)
+        # 真实total/pagecount：池子翻完就报真数，壳子才知道能翻几页(Nikia/薄分类)
         return {"list": sub, "page": page, "pagecount": pagecount,
-                "limit": PAGE, "total": 999999 if pool else 0}
+                "limit": PAGE, "total": len(pool) if exhausted else (999999 if pool else 0)}
 
     _preparsed = set()
 
@@ -1461,8 +1505,8 @@ class Spider(BaseSpider):
 
     # 麻豆免费搜索：官网madou.me直连被断，搜索类标明来源站；标题必须对版麻豆厂牌，
     # 剔预告(Trailer)和4分钟以下短片，保证完整正片不冒充
-    MADOU_TIDS = {"xv|麻豆", "xnxx|madou", "txxx|madou", "upornia|madou",
-                  "hdzog|madou", "eporner|madou"}
+    MADOU_TIDS = {"xv|麻豆", "xnxx|madou", "txxx|麻豆", "upornia|麻豆",
+                  "hdzog|麻豆", "eporner|madou"}
     KEEP_MADOU = re.compile(
         r"madou|model\s?media|麻豆|\bMD[-WP]|\bMDCM\b|\bMDX[- ]|\bMDSR\b|\bMKY[- ]|\bMDHT\b|\bMAD[- ]\d|\bBLX[- ]\d",
         re.I)
@@ -1690,11 +1734,18 @@ class Spider(BaseSpider):
                         "https://www.xvideos.com/?k=Nikia&p=0",
                         "https://www.xvideos.com/"),
                         "https://www.xvideos.com", "XVideos"),
+                    lambda: self._parse_teenxy(self._fetch(
+                        self.HOST + "/search/Nikia/new/", self.HOST + "/")),
+                    lambda: self._parse_xv(self._fetch(
+                        "https://www.xnxx.com/search/Nikia/0",
+                        "https://www.xnxx.com/"),
+                        "https://www.xnxx.com", "XNXX"),
+                    lambda: self._tube_list("elitebabes", 1, key="Nikia"),
                 ]
                 pool = []
                 try:
                     from concurrent.futures import ThreadPoolExecutor, as_completed
-                    ex = ThreadPoolExecutor(max_workers=4)
+                    ex = ThreadPoolExecutor(max_workers=7)
                     futs = [ex.submit(j) for j in jobs]
                     try:
                         for f in as_completed(futs, timeout=4):
@@ -1772,6 +1823,33 @@ class Spider(BaseSpider):
                     vids = self._tube_list(site, page)
                 else:
                     vids = self._tube_list(site, page, key=path)
+            elif tid in self.TEENXY_MERGE:
+                # 薄分类多搜词合并：只在上游第1页一次合并去重，后面靠池子切片翻页
+                if page > 1:
+                    vids = []
+                else:
+                    def _q(q):
+                        txt, fin, st = self._fetch_full(
+                            "%s/search/%s/" % (self.HOST, quote(q)), self.HOST + "/")
+                        if fin.rstrip("/").endswith("/404") or "404 Not Found" in txt:
+                            return []
+                        return self._parse_teenxy(txt)
+                    try:
+                        from concurrent.futures import ThreadPoolExecutor, as_completed
+                        ex = ThreadPoolExecutor(max_workers=4)
+                        futs = [ex.submit(_q, q) for q in self.TEENXY_MERGE[tid]]
+                        try:
+                            for f in as_completed(futs, timeout=6):
+                                try:
+                                    vids += f.result() or []
+                                except Exception:
+                                    pass
+                        except Exception:
+                            pass
+                        ex.shutdown(wait=False, cancel_futures=True)
+                    except Exception:
+                        for q in self.TEENXY_MERGE[tid]:
+                            vids += _q(q)
             else:  # teenxy
                 path = (path or "search/Nikia").strip("/")
                 url = "%s/%s/" % (self.HOST, path) if page <= 1 else \
@@ -1801,8 +1879,8 @@ class Spider(BaseSpider):
         vids = self._apply_filters(tid, site, path, uniq)
         # 翻页与上一页全重复才锁页；空页锁当前页
         pagecount = 999
-        if site == "nikia":
-            pagecount = 1
+        if site == "nikia" or tid in self.TEENXY_MERGE or tid == "cb|chinese":
+            pagecount = 1  # 合并池一次出全，靠切片翻页，total报真数
         if not vids:
             # 自慰过滤后本页0条但上游有片(如Pornhub第1页全推荐)：继续翻上游找对版，不锁页
             pagecount = 999 if ("masturbation" in tid or tid == "teenxy|fingering") and uniq else page
@@ -2675,30 +2753,55 @@ class Spider(BaseSpider):
 
     # ---------- Chaturbate真直播 ----------
     def _cb_list(self, page, kind):
-        params = "limit=90&offset=%d" % ((max(1, page) - 1) * 90)
-        if kind == "asia":
-            params += "&regions=AS"
-        elif kind == "asia_female":
-            params += "&regions=AS&genders=f"
-        elif kind == "chinese":
-            params += "&keywords=chinese"
-        elif kind == "female":
-            params += "&genders=f"
-        elif kind == "couple":
-            params += "&genders=c"
-        elif kind == "trans":
-            params += "&genders=t"
-        elif kind.startswith("search:"):
-            params += "&keywords=" + quote(kind[7:])
-        url = "https://chaturbate.com/api/ts/roomlist/room-list/?" + params
-        raw = self._fetch(url, "https://chaturbate.com/", tries=2, headers={
-            "Accept": "application/json", "X-Requested-With": "XMLHttpRequest"})
-        try:
-            data = json.loads(raw)
-        except Exception:
-            return []
+        def _rooms(params):
+            raw = self._fetch("https://chaturbate.com/api/ts/roomlist/room-list/?" + params,
+                              "https://chaturbate.com/", tries=2, headers={
+                                  "Accept": "application/json",
+                                  "X-Requested-With": "XMLHttpRequest"})
+            try:
+                return json.loads(raw).get("rooms") or []
+            except Exception:
+                return []
+        if kind == "chinese" and page > 1:
+            return []  # 合并池在第1页，靠切片翻页
+        if kind == "chinese":
+            # 直播中国补量：chinese/chinese girl关键词+亚洲区多offset合并，
+            # 只留country CN/TW/HK或标签chinese/china，实时供给为准不凑
+            room_list, seen_u = [], set()
+            _params = ("limit=90&offset=0&keywords=chinese",
+                       "limit=90&offset=0&keywords=chinese%20girl",
+                       "limit=90&offset=0&regions=AS",
+                       "limit=90&offset=90&regions=AS",
+                       "limit=90&offset=180&regions=AS")
+            try:
+                from concurrent.futures import ThreadPoolExecutor
+                with ThreadPoolExecutor(max_workers=5) as _ex:
+                    _all = list(_ex.map(_rooms, _params))
+            except Exception:
+                _all = [_rooms(x) for x in _params]
+            for _rooms_list in _all:
+                for room in _rooms_list:
+                    u = room.get("username") or ""
+                    if u and u not in seen_u:
+                        seen_u.add(u)
+                        room_list.append(room)
+        else:
+            params = "limit=90&offset=%d" % ((max(1, page) - 1) * 90)
+            if kind == "asia":
+                params += "&regions=AS"
+            elif kind == "asia_female":
+                params += "&regions=AS&genders=f"
+            elif kind == "female":
+                params += "&genders=f"
+            elif kind == "couple":
+                params += "&genders=c"
+            elif kind == "trans":
+                params += "&genders=t"
+            elif kind.startswith("search:"):
+                params += "&keywords=" + quote(kind[7:])
+            room_list = _rooms(params)
         items = []
-        for room in data.get("rooms") or []:
+        for room in room_list:
             if room.get("current_show") != "public" or room.get("has_password"):
                 continue
             if kind == "chinese":
