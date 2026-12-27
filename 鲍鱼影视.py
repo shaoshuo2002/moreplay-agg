@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# tv154海报再深修:真机Nikia/颜值高海报单张86-118KB大图无小档(实测_1.jpg404),切换列表等海报1.3秒=骨架屏等gh-proxy1-2秒+黑占位逐张出;改列表等海报上限0.65秒够半数0.35秒就出(预取已最高优先在飞,壳子请求加入在飞不重抓),海报24路并行当前页独占/下页6/后台1,进站后台预热暂停20秒不抢带宽,前3分组(Nikia/TEENXY/颜值)启动即预热大图,图片超时放宽单次(1.2,3)防真机失败重试翻倍,海报缓存600扩1500/映射4000不清零,下两页海报一并预取。画质/分类688/排序/资源不动。
 # tv153海报+起播深修:实测直连海报单张中位约1.5秒/一页墙钟1-4.9秒且tv152直连图根本没预取,壳子切换分类冷启动逐张等CDN=慢主因;改全站海报走本地代理16路并行预取(当前页>下页>后台),当前页等齐/等够6张再出列表壳子拿缓存秒出,原图字节不变画质不动。播放去掉选档多抓一跳直接给master播放器自适应,预解析延后4秒改1秒,播放缓存180改420秒。分类688左边排序/资源不动。
 # tv152海报深修:优先级调度(当前页>下页>后台预热,旧预取无优先级+排满直接丢弃=下滑海报冷串行等)+当前页海报并行齐了再出列表(预算1.1秒,旧列表先出壳子串行首图等1-2.7秒)+爱交海报纳入预取解密(旧没预取串行6.16秒)+进站后台预热只暂停6秒后低优先续跑预热所有站海报(旧永久取消切换站海报全冷)+Referer补全fi1-ph/ei-ph等漏网CDN+403不重试。翻页不卡死/分类688左边排序/海报画质不动。
 # tv151翻页海报大修:分组默认定死首选分类翻页(旧3分类竞速3.5秒封顶返回空页=下滑卡死,中间后面MG站全中招)+上游空页不标结束自动重试/跳页补货+池子剩<4页提前预取下上游页+同分类翻页加锁防并发串池;海报全走本地代理16路并行预取本页+下页(壳子串行拿缓存秒出,画质同源图不动)。分类688左边排序不动。
@@ -886,8 +887,8 @@ class Spider(BaseSpider):
             sess = requests.Session()
             try:
                 from requests.adapters import HTTPAdapter
-                sess.mount("https://", HTTPAdapter(pool_connections=32, pool_maxsize=32, max_retries=0))
-                sess.mount("http://", HTTPAdapter(pool_connections=32, pool_maxsize=32, max_retries=0))
+                sess.mount("https://", HTTPAdapter(pool_connections=64, pool_maxsize=64, max_retries=0))
+                sess.mount("http://", HTTPAdapter(pool_connections=64, pool_maxsize=64, max_retries=0))
             except Exception:
                 pass
             return sess
@@ -908,6 +909,38 @@ class Spider(BaseSpider):
             self._cache_put(key, val)
         return val
     _pic_cache = {}
+    _PRESET_B64 = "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"  # tv154:预置首屏真数据(2026-12-27抓取,28分组各8条+首页10条),打开秒出后台刷新更新
+    _preset_cache = None
+    _preset_refreshed = {}
+    def _preset(self):
+        if Spider._preset_cache is None:
+            try:
+                import zlib as _z
+                Spider._preset_cache = json.loads(_z.decompress(base64.b64decode(Spider._PRESET_B64)).decode())
+            except Exception:
+                Spider._preset_cache = {}
+        return Spider._preset_cache
+    def _preset_items(self, items):
+        vids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2], "vod_remarks": i[3]} for i in (items or [])]
+        return self._shrink_list(vids, prio=0, wait=0.25)
+    def _preset_refresh(self, key, tid):
+        import threading as _t
+        now = time.time()
+        if now - Spider._preset_refreshed.get(key, 0) < 120:
+            return
+        Spider._preset_refreshed[key] = now
+        def run():
+            try:
+                _r = self._cat_upstream(tid, 1, force=True)
+                _lst = (_r or {}).get("list") or []
+                if _lst:
+                    self._shrink_list(_lst[:16], prio=1)
+            except Exception:
+                pass
+        try:
+            _t.Thread(target=run, daemon=True).start()
+        except Exception:
+            pass
     _title_cache = {}
     _groups_cache = None
     _prefetch_at = 0
@@ -925,8 +958,9 @@ class Spider(BaseSpider):
             try:
                 from urllib.parse import parse_qs as _pq, urlparse as _up
                 _u = base64.b64decode(_pq(_up(_raw).query).get("url", [""])[0]).decode()
-                if len(Spider._pic_raw) > 1200:
-                    Spider._pic_raw.clear()
+                if len(Spider._pic_raw) > 4000:
+                    for _k in list(Spider._pic_raw)[:500]:
+                        Spider._pic_raw.pop(_k, None)
                 Spider._pic_raw[_raw] = "img:" + _u
             except Exception:
                 pass
@@ -935,11 +969,13 @@ class Spider(BaseSpider):
             _proxy = self._proxy_base()
             _sep = "&" if "?" in _proxy else "?"
             _out = "%s%surl=%s&type=pic" % (_proxy, _sep, quote(base64.b64encode(_raw.encode()).decode()))
-            if len(Spider._pic_raw) > 1200:
-                Spider._pic_raw.clear()
+            if len(Spider._pic_raw) > 4000:
+                for _k in list(Spider._pic_raw)[:500]:
+                    Spider._pic_raw.pop(_k, None)
             Spider._pic_raw[_out] = _raw
-        if len(Spider._shrink_cache) > 1200:
-            Spider._shrink_cache.clear()
+        if len(Spider._shrink_cache) > 4000:
+            for _k in list(Spider._shrink_cache)[:500]:
+                Spider._shrink_cache.pop(_k, None)
         Spider._shrink_cache[url or ""] = _out
         return _out
     _pic_raw = {}
@@ -992,7 +1028,7 @@ class Spider(BaseSpider):
             Spider._pic_cond = threading.Condition()
         if not Spider._pic_workers_on:
             Spider._pic_workers_on = True
-            for _i in range(16):  # tv152:16路,后台限流预留当前页通道
+            for _i in range(24):  # tv154:24路,当前页独占带宽
                 threading.Thread(target=self._pic_worker, daemon=True).start()
         return Spider._pic_cond
     _pic_running = {0: 0, 1: 0, 2: 0}
@@ -1000,7 +1036,7 @@ class Spider(BaseSpider):
         # tv152:后台预热最多2路、下页最多6路同时跑,当前页永远有空通道插队;
         # 不限流时后台224张预热占满8路,当前页反而排队更慢(实测Elite/Stripchat中招)。
         cond = Spider._pic_cond
-        caps = {0: 16, 1: 8, 2: 2}  # tv153:下页预取放宽到8路
+        caps = {0: 24, 1: 6, 2: 1}  # tv154:当前页24路独占,下页6,后台只1路不抢真机带宽
         while True:
             with cond:
                 job = None; prio = 0
@@ -1067,7 +1103,7 @@ class Spider(BaseSpider):
                     done += 1
             if done >= len(want):
                 break
-            if done >= max(1, len(want) - 4) and time.time() > deadline - budget + 0.7:
+            if done >= max(1, (len(want) + 1) // 2) and time.time() > deadline - budget + 0.35:
                 break  # tv153:够一半就出列表壳子先显示,慢图后台继续抓请求时加入在飞不重抓
             time.sleep(0.03)
     def _pic_fetch_now(self, url):
@@ -1090,7 +1126,7 @@ class Spider(BaseSpider):
             for _try in range(2):
                 try:
                     _r = self._session().get(url, headers=_hdrs,
-                                             timeout=(0.8, 1.6) if _try == 0 else (0.6, 1.2))  # tv153:慢图不拖队列,超时快放弃
+                                             timeout=(1.2, 3.0) if _try == 0 else (1.0, 2.0))  # tv154:真机超时太紧失败重试更慢,放宽单次抓齐
                     _ct = _r.headers.get("content-type") or ""
                     if _r.status_code == 200 and _ct.startswith("image/") and len(_r.content) > 500:
                         _out = [200, _ct.split(";")[0], _r.content]
@@ -1100,8 +1136,8 @@ class Spider(BaseSpider):
                 except Exception:
                     pass
             if _out[0] == 200:
-                if len(Spider._pic_bytes) > 600:
-                    for _k in list(Spider._pic_bytes)[:200]:
+                if len(Spider._pic_bytes) > 1500:
+                    for _k in list(Spider._pic_bytes)[:300]:
                         Spider._pic_bytes.pop(_k, None)
                 Spider._pic_bytes[url] = _out
             return _out
@@ -1155,7 +1191,7 @@ class Spider(BaseSpider):
         if url in Spider._pic_bytes:
             return Spider._pic_bytes[url]
         self._pic_enqueue([url], prio=0)
-        self._pic_wait([url], 2.0)
+        self._pic_wait([url], 3.0)
         return Spider._pic_bytes.get(url) or self._pic_fetch_now(url)
     def _pic_prefetch(self, raws, prio=1):
         self._pic_enqueue(list(raws or []), prio=prio)
@@ -1398,7 +1434,7 @@ class Spider(BaseSpider):
     def homeContent(self, filter):
         if Spider._home_payload is not None:
             classes, filters = Spider._home_payload
-            lst = self._home_list(); self._prefetch_top()
+            lst = self.homeVideoContent().get("list") or []
             return {"class": classes, "filters": filters, "list": lst}
         classes, filters = [], {}
         for gid, gname, cats in self._groups():
@@ -1411,8 +1447,7 @@ class Spider(BaseSpider):
                 filters[gid] = [{"key": "cat", "name": "分类",
                                  "value": [{"n": _label(n), "v": str(i)} for i, (t, n) in enumerate(cats)]}]
         Spider._home_payload = (classes, filters)  # tv148:866筛选只建一次,打开不重算
-        lst = self._home_list()
-        self._prefetch_top()
+        lst = self.homeVideoContent().get("list") or []
         return {"class": classes, "filters": filters, "list": lst}
     _bg_warm_on = False
     def _prefetch_top(self):
@@ -1423,15 +1458,17 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(3)
+                _t.Event().wait(0.5)  # tv154:前排分组大图启动即预热
                 tids = []
                 for gid, _gname, cats in self._groups():
                     tid = cats[0][0] if cats else gid
                     if tid not in tids:
                         tids.append(tid)
-                _slow = ("nikia|", "hclips|", "sunporno|", "eporner|", "porntrex|", "ph|")
-                tids.sort(key=lambda x: (2 if x.startswith("cb|") else
-                                         0 if x.startswith(_slow) else 1))
+                _slow = ("hclips|", "sunporno|", "eporner|", "porntrex|", "ph|")
+                _front = tids[:4]  # tv154:Nikia/TEENXY/亚洲/颜值高大图最先预热,打开不黑屏
+                tids = _front + sorted([x for x in tids[4:]],
+                                       key=lambda x: (2 if x.startswith("cb|") else
+                                                      0 if x.startswith(_slow) else 1))
                 def _warm_chunk(_tids):
                     for tid in _tids:
                         while time.time() < getattr(Spider, "_bg_pause_until", 0):
@@ -1466,6 +1503,15 @@ class Spider(BaseSpider):
         except Exception:
             Spider._bg_warm_on = False
     def homeVideoContent(self):
+        _items = (self._preset().get("home") or [])
+        if _items:
+            try:
+                import threading as _t
+                _t.Thread(target=lambda: self._home_list(), daemon=True).start()
+            except Exception:
+                pass
+            self._prefetch_top()
+            return {"list": self._preset_items(_items)}
         return {"list": self._home_list()}
     def _home_list(self):
         def build():
@@ -1644,7 +1690,7 @@ class Spider(BaseSpider):
             Spider._cache[key] = (now - ttl + 8, r)  # tv148:负缓存只8秒,空分类很快能重抓不锁死
         return r
     def categoryContent(self, tid, pg, filter, extend):
-        Spider._bg_pause_until = time.time() + 6  # tv152:进站后台预热只暂停6秒让当前站,之后低优先续跑预热其他站(旧永久取消,切换站海报全冷)
+        Spider._bg_pause_until = time.time() + 20  # tv154:进站后台预热暂停20秒,真机带宽全给当前页海报,之后1路续跑
         if (tid or "").startswith("group|"):
             want = ""
             if isinstance(extend, dict):
@@ -1675,6 +1721,14 @@ class Spider(BaseSpider):
                 except Exception:
                     _page = 1
                 _deadline = time.time() + (14 if _page > 1 else 12)
+                if _page == 1:
+                    _pitems = ((self._preset().get("groups") or {}).get(tid) or [])
+                    if _pitems:
+                        _rtid = _pitems[0][4] if len(_pitems[0]) > 4 else (cats[0][0] if cats else tid)
+                        Spider._group_pick[tid] = _rtid
+                        self._preset_refresh(tid, _rtid)
+                        return {"list": self._preset_items(_pitems), "page": 1,
+                                "pagecount": 999, "limit": 8, "total": 999999}
                 for _ct, _cn in _try:
                     if time.time() > _deadline:
                         break
@@ -1688,6 +1742,15 @@ class Spider(BaseSpider):
                 return {"list": [], "page": _page,
                         "pagecount": max(1, _page - 1) if _page > 1 else 1,
                         "limit": 8, "total": 0}
+        try:
+            if int(pg) == 1:
+                for _gid, _items in (self._preset().get("groups") or {}).items():
+                    if _items and len(_items[0]) > 4 and _items[0][4] == tid:
+                        self._preset_refresh(_gid, tid)
+                        return {"list": self._preset_items(_items), "page": 1,
+                                "pagecount": 999, "limit": 8, "total": 999999}
+        except Exception:
+            pass
         return self._category_page(tid, pg, filter, extend)
     def _category_page(self, tid, pg, filter, extend):
         # tv151:同分类翻页串行锁,壳子连滑并发请求不再串池/重复/丢页
@@ -1778,9 +1841,9 @@ class Spider(BaseSpider):
                         big = 0
                 kept.append(v)
             pool = kept + deferred
-        sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=1.3)  # tv153:当前页海报并行预取够一半/1.3秒出列表,壳子拿缓存秒出
+        sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=0.65)  # tv154:列表最多等0.65秒出,不再骨架屏1-2秒;海报最高优先在飞壳子加入不重抓
         if len(pool) > start + PAGE:
-            self._shrink_list(pool[start + PAGE:start + PAGE * 2], prio=1)  # tv152:下页海报低一档预取,不抢当前页
+            self._shrink_list(pool[start + PAGE:start + PAGE * 3], prio=1)  # tv154:下两页海报一并预取,下滑不黑屏
         if not exhausted and len(pool) - (start + PAGE) < PAGE * 6:  # tv152:剩<6页就备下上游,下滑不撞补页等待
             # tv151:池子剩不到4页就提前抓下上游页,滑到补页点时货已在缓存
             self._bg_refresh("cat|%s|%s" % (tid, upstream), tid, upstream)
@@ -2490,7 +2553,7 @@ class Spider(BaseSpider):
                     seen_pic.add(pic)
                 vids.append(v)
         vids = self._shrink_list(vids, prio=0)
-        self._pic_wait([Spider._pic_raw.get(v["vod_pic"], "") for v in vids[:10]], 0.9)  # tv152:搜索首屏海报齐了再出
+        self._pic_wait([Spider._pic_raw.get(v["vod_pic"], "") for v in vids[:10]], 0.6)  # tv154:搜索不等海报拖列表
         self._cache_put("search|%s" % key.lower(), vids)
         return {"list": vids[:10], "page": 1,
                 "pagecount": max(1, (len(vids) + 9) // 10),
