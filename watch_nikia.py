@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼影视1080P TEENXY+XVideos+XNXX+Porntrex+Pornhub
+# TVBox / 影视壳子 Python 源：鲍鱼影视1080p TEENXY+XVideos+XNXX+Porntrex+Pornhub
 # 优化版：搜索五站并行、失败自动重试、搜索翻页去重；TEENXY补全部最新/热门+官网分类，XNXX/Pornhub补全部最新，分类去重
 import html as html_lib
 import re
@@ -279,7 +279,7 @@ class Spider(BaseSpider):
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
     def getName(self):
-        return "鲍鱼影视1080P"
+        return "鲍鱼影视1080p"
 
     def init(self, extend=""):
         pass
