@@ -1,4 +1,5 @@
-# 鲍鱼tv4.0 tvbox149 海报代理并行预取版
+# -*- coding: utf-8 -*-
+# tv150大修:api换gh-proxy不再等jsdelivr5秒+py瘦身;海报分流-只需Referer的MG/KVS/爱交走代理预取,其余直连CDN壳子并行加载不再全挤本地代理;首页0.85秒封顶;切换兜底总封顶约3.5秒(旧6.8)+顶层预取1.2秒4路;起播预解析0.8秒前3条+Beeg竞速master。海报画质不动分类688左边排序不动。
 import base64
 import hashlib
 import html as html_lib
@@ -915,7 +916,9 @@ class Spider(BaseSpider):
             return _hit
         _raw = Spider._shrink_pic_once(url)
         _out = _raw
-        if _raw.startswith(("http://", "https://")) and "127.0.0.1" not in _raw \
+        _need_proxy = any(h in _raw for h in ("pix-cdn77.", "tn.txxx.tube", "tn.upornia.com",
+                          "tn.hdzog.com", "hctn.nv7s.com", "aijiaox", "tn.pornzog.com"))
+        if _need_proxy and _raw.startswith(("http://", "https://")) and "127.0.0.1" not in _raw \
                 and "type=img" not in _raw and "type=pic" not in _raw:
             _proxy = self._proxy_base()
             _sep = "&" if "?" in _proxy else "?"
@@ -952,7 +955,7 @@ class Spider(BaseSpider):
             return _hit
         _ev = Spider._pic_inflight.get(url)
         if _ev is not None:
-            _ev.wait(8)
+            _ev.wait(5)
             return Spider._pic_bytes.get(url) or [502, "text/plain", "pic timeout"]
         _ev = threading.Event()
         Spider._pic_inflight[url] = _ev
@@ -964,7 +967,7 @@ class Spider(BaseSpider):
             _out = [502, "text/plain", "pic fail"]
             for _try in range(2):
                 try:
-                    _r = self._session().get(url, headers=_hdrs, timeout=(2, 6))
+                    _r = self._session().get(url, headers=_hdrs, timeout=(1.5, 4))
                     _ct = _r.headers.get("content-type") or ""
                     if _r.status_code == 200 and _ct.startswith("image/") and len(_r.content) > 500:
                         _out = [200, _ct.split(";")[0], _r.content]
@@ -972,8 +975,8 @@ class Spider(BaseSpider):
                 except Exception:
                     pass
             if _out[0] == 200:
-                if len(Spider._pic_bytes) > 240:
-                    for _k in list(Spider._pic_bytes)[:80]:
+                if len(Spider._pic_bytes) > 400:
+                    for _k in list(Spider._pic_bytes)[:120]:
                         Spider._pic_bytes.pop(_k, None)
                 Spider._pic_bytes[url] = _out
             return _out
@@ -987,7 +990,7 @@ class Spider(BaseSpider):
         def _run():
             try:
                 from concurrent.futures import ThreadPoolExecutor
-                with ThreadPoolExecutor(max_workers=8) as _ex:
+                with ThreadPoolExecutor(max_workers=10) as _ex:
                     list(_ex.map(self._pic_fetch, _todo[:10]))
             except Exception:
                 pass
@@ -1256,7 +1259,7 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(5)  # tv149:海报优先,顶层预取5秒后再跑不抢海报带宽
+                _t.Event().wait(1.2)
                 tids = []
                 for gid, _gname, cats in self._groups():
                     tid = cats[0][0] if cats else gid
@@ -1273,7 +1276,7 @@ class Spider(BaseSpider):
                     except Exception:
                         pass
                 from concurrent.futures import ThreadPoolExecutor
-                with ThreadPoolExecutor(max_workers=2) as ex:  # tv149:预取2路让路海报并行预取
+                with ThreadPoolExecutor(max_workers=4) as ex:
                     list(ex.map(_one, tids))
             except Exception:
                 pass
@@ -1306,15 +1309,26 @@ class Spider(BaseSpider):
                 fut_map = {ex.submit(j): i for i, j in enumerate(jobs)}
                 parts = [[] for _ in jobs]
                 try:
-                    for f in as_completed(fut_map, timeout=1.15):  # tv148  # tv145:货够早出,封顶不变防首页空
+                    for f in as_completed(fut_map, timeout=0.85):  # tv148  # tv145:货够早出,封顶不变防首页空
                         try:
                             parts[fut_map[f]] = f.result() or []
                         except Exception:
                             pass
-                        if sum(len(x) for x in parts) >= 36 and (parts[0] or parts[1]):  # tv148:货够10条早出
+                        if sum(len(x) for x in parts) >= 16 and (parts[0] or parts[1]):  # tv148:货够10条早出
                             break  # Nikia+轮转货够10条,慢站不等了海报先出
                 except Exception:
                     pass
+                if sum(len(x) for x in parts) < 16:  # tv150:货不够才多等,货够0.85秒早出
+                    try:
+                        for f in as_completed([f for f in fut_map if not f.done()], timeout=1.4):
+                            try:
+                                parts[fut_map[f]] = f.result() or []
+                            except Exception:
+                                pass
+                            if sum(len(x) for x in parts) >= 16:
+                                break
+                    except Exception:
+                        pass
                 ex.shutdown(wait=False, cancel_futures=True)
             except Exception:
                 parts = []
@@ -1351,18 +1365,23 @@ class Spider(BaseSpider):
                 return (3 if "preview_360p" in pic else
                         2 if "xvideos-cdn" in pic or "xnxx-cdn" in pic else
                         1 if "pix-cdn77" in pic else 0)
-            if not out:  # tv145:慢网首页不空,TEENXY最新兜底(多半已缓存)
-                try:
-                    out = [v for v in self._parse_teenxy(
-                        self._fetch_text(self.HOST + "/new/")) if v.get("vod_pic")][:10]
-                except Exception:
-                    pass
+            if len(out) < 6:  # tv150:兜底只用已缓存分类,不再 fresh抓一遍拖首页
+                for _k in ("cat|teenxy|asian-porn|1", "cat|teenxy|new|1"):
+                    _h = Spider._cache.get(_k)
+                    if _h and _h[1].get("list"):
+                        for v in _h[1]["list"]:
+                            if v.get("vod_id") not in seen and v.get("vod_pic"):
+                                seen.add(v["vod_id"]); out.append(v)
+                            if len(out) >= 10:
+                                break
+                    if len(out) >= 10:
+                        break
             return out[:4] + sorted(out[4:10], key=_pw)  # 首页海报优先：小图快图靠前首屏秒出
         hit = Spider._cache.get("home")
         if not (hit and hit[1]):
             _ev = getattr(Spider, "_home_building", None)
             if _ev is not None:  # tv148:init预热中,等它不重复6路抓首页抢带宽
-                _ev.wait(1.6)
+                _ev.wait(1.0)
                 hit = Spider._cache.get("home")
         if hit and hit[1]:
             if time.time() - hit[0] >= 600:
@@ -1424,7 +1443,7 @@ class Spider(BaseSpider):
             return hit[1]
         _ev = Spider._inflight.get(key)
         if _ev is not None:  # tv145:同分类后台预取中,等它出结果不重复抓一遍
-            _ev.wait(6)
+            _ev.wait(3.5)
             hit = Spider._cache.get(key)
             if hit and hit[1].get("list"):
                 return hit[1]
@@ -1435,7 +1454,7 @@ class Spider(BaseSpider):
             r = self._category_once(tid, upstream)
         finally:
             Spider._inflight.pop(key, None); _ev.set()
-        if not r.get("list") and not live and time.time() - t0 < 2.5:  # tv145:直播空不重试叠等
+        if not r.get("list") and not live and time.time() - t0 < 1.2:  # tv145:直播空不重试叠等
             r = self._category_once(tid, upstream)  # 快空才重试(限流假空)；慢空不叠加等待
         if r.get("list"):
             self._cache_put(key, r)
@@ -1467,7 +1486,7 @@ class Spider(BaseSpider):
                     _ex = ThreadPoolExecutor(max_workers=3)
                     _f0 = _ex.submit(self._category_page, _try[0][0], pg, filter, {})
                     try:
-                        r = _f0.result(timeout=1.8) or {"list": []}
+                        r = _f0.result(timeout=1.2) or {"list": []}
                         if r.get("list"):
                             _ex.shutdown(wait=False, cancel_futures=True)
                             return r
@@ -1476,7 +1495,7 @@ class Spider(BaseSpider):
                     _futs = [_f0] + [_ex.submit(self._category_page, ct, pg, filter, {})
                                      for ct, _cn in _try[1:3]]
                     try:
-                        for _f in as_completed(_futs, timeout=5):
+                        for _f in as_completed(_futs, timeout=2.3):
                             try:
                                 r = _f.result() or {"list": []}
                             except Exception:
@@ -1559,7 +1578,7 @@ class Spider(BaseSpider):
     _preparsed = set()
     def _preparse_first(self, vids):
         targets = []
-        for v in (vids or [])[:2]:  # tv144:预解析前2条,点哪条都快起播
+        for v in (vids or [])[:3]:  # tv144:预解析前2条,点哪条都快起播
             vid = v.get("vod_id") or ""
             if vid and vid not in Spider._preparsed and not vid.startswith(("cb|", "sc|")):
                 Spider._preparsed.add(vid)
@@ -1571,10 +1590,10 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(1.4)  # tv148:1.4秒后预解析,海报先出完又不让老板等
+                _t.Event().wait(0.8)  # tv148:1.4秒后预解析,海报先出完又不让老板等
                 for vid in targets:
                     self.detailContent([vid])
-                    _t.Event().wait(0.35)  # tv148:间隔缩短,不抢播放带宽
+                    _t.Event().wait(0.15)  # tv148:间隔缩短,不抢播放带宽
             except Exception:
                 pass
         try:
@@ -1591,7 +1610,7 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(2.2)  # tv148:2.2秒后预取下页,滚动期不抢带宽
+                _t.Event().wait(1.2)  # tv148:2.2秒后预取下页,滚动期不抢带宽
                 r = self._category_once(tid, upstream)
                 if r.get("list"):
                     self._cache_put(key, r)
@@ -2947,7 +2966,7 @@ class Spider(BaseSpider):
         if not path or ".m3u8" not in path:
             return ""
         master = path if path.startswith("http") else "https://video.beeg.com/" + path.lstrip("/")
-        mtext = self._fetch(master, "https://beeg.com/")
+        mtext = self._fetch_race(master, "https://beeg.com/", marker="#EXTM3U", n=2)
         if "#EXTM3U" in mtext:
             return self._pick_variant(master, mtext, quality)
         return master
