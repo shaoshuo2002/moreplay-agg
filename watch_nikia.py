@@ -1,7 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼影视1080p TEENXY+XVideos+XNXX+Porntrex+Pornhub
-# 优化版：搜索五站并行、失败自动重试、搜索翻页去重；TEENXY补全部最新/热门+官网分类，XNXX/Pornhub补全部最新，分类去重
+# TVBox / 影视壳子 Python 源：鲍鱼影视1080p极速版（真站优先）
+# 极速版：连接复用+分类/搜索/首页缓存+搜索限时返回；修空分类、翻页重复、封面缺失、播放解码、搜索接口
 import html as html_lib
 import re
 import sys
@@ -52,12 +52,12 @@ class Spider(BaseSpider):
         ("teenxy|search/MetArt", "TEENXY·MetArt高画质"),
         ("teenxy|search/SexArt", "TEENXY·SexArt高画质"),
         ("teenxy|search/Hegre", "TEENXY·Hegre"),
-        ("teenxy|search/Femjoy", "TEENXY·Femjoy"),
-        ("teenxy|search/Playboy", "TEENXY·Playboy"),
+        ("xv|femjoy", "XVideos·Femjoy"),
+        ("xv|playboy", "XVideos·Playboy"),
         ("teenxy|search/Vixen", "TEENXY·Vixen"),
         ("teenxy|search/X-Art", "TEENXY·X-Art"),
         ("teenxy|search/Joymii", "TEENXY·Joymii"),
-        ("teenxy|search/Eternal Desire", "TEENXY·Eternal"),
+        ("teenxy|search/EternalDesire", "TEENXY·Eternal"),
         ("teenxy|search/21Naturals", "TEENXY·21Naturals"),
         ("teenxy|search/Bellesa", "TEENXY·Bellesa"),
         ("teenxy|search/Nubiles", "TEENXY·Nubiles"),
@@ -73,7 +73,6 @@ class Spider(BaseSpider):
         ("teenxy|search/Tushy", "TEENXY·Tushy"),
         ("teenxy|search/Blacked", "TEENXY·Blacked"),
         ("teenxy|search/Mofos", "TEENXY·Mofos"),
-        ("teenxy|search/WOWGIRLS pink", "TEENXY·WOWGIRLS"),
         ("teenxy|search/blonde", "TEENXY·金发"),
         ("teenxy|search/brunette", "TEENXY·黑发"),
         ("xv|mpl studios", "XVideos·MPL"),
@@ -125,8 +124,8 @@ class Spider(BaseSpider):
         ("xv|russian", "XVideos·俄罗斯"),
         ("xv|standing carry", "XVideos·站着面对面"),
         ("xv|standing", "XVideos·站着高难度"),
-        ("xv|onlyfans model", "XVideos·网红OnlyFans"),
-        ("xv|fansly model", "XVideos·网红Fansly"),
+        ("ph|search/onlyfans", "Pornhub·OnlyFans"),
+        ("ph|search/fansly", "Pornhub·Fansly"),
         ("xv|brazzers european", "Brazzers欧美"),
         ("xv|vixen european", "Vixen欧美"),
         ("xv|manyvids", "XVideos·网红ManyVids"),
@@ -139,7 +138,7 @@ class Spider(BaseSpider):
         ("xv|masturbation", "XVideos·自慰"),
         ("xv|futanari", "XVideos·双性人"),
         ("xv|gay", "XVideos·男同"),
-        ("xv|intersex", "XVideos·双性有鸡吧有逼"),
+        ("teenxy|search/intersex", "TEENXY·双性有鸡吧有逼"),
         ("xv|viv thomas", "XVideos·VivThomas"),
         ("xv|metart x", "XVideos·MetArtX"),
         ("xv|the life erotic", "XVideos·LifeErotic"),
@@ -176,7 +175,7 @@ class Spider(BaseSpider):
         ("xv|chaturbate", "XVideos·Chaturbate直播回放"),
         ("xv|asian camgirl goddess", "XVideos·亚洲主播女神"),
         ("xv|stripchat asian goddess", "Stripchat"),
-        ("xv|puffy pink pussy hd", "XVideos·馒头"),
+        ("xv|puffy pink", "XVideos·馒头"),
         ("xv|spankbang pink", "SpankBang"),
         ("xv|european model", "XVideos·欧美"),
         ("xv|lesbian two girls", "XVideos·女女"),
@@ -188,10 +187,11 @@ class Spider(BaseSpider):
         ("porntrex|categories/shemale", "Porntrex·人妖"),
         ("ph|mv", "Pornhub·热门漂亮"),
         ("ph|asian", "Pornhub·亚洲"),
-        ("xv|hqporner", "HQPorner"),
+        ("xv|hq porner", "HQPorner"),
         ("xv|beeg", "Beeg"),
-        ("teenxy|search/Elite Babes", "EliteBabes"),
-        ("teenxy|search/Ultra Films", "UltraFilms"),
+        ("elitebabes|new", "EliteBabes·全部最新"),
+        ("elitebabes|asian", "EliteBabes·亚洲"),
+        ("teenxy|search/UltraFilms", "UltraFilms"),
         ("teenxy|new", "TEENXY·全部最新"),
         ("teenxy|best", "TEENXY·热门"),
         ("teenxy|amateur-porn", "TEENXY·Amateur Porn"),
@@ -344,11 +344,54 @@ class Spider(BaseSpider):
         ("hdzog|korean", "HDZog·韩国"),
         ("hdzog|russian", "HDZog·俄罗斯"),
         ("hdzog|lesbian", "HDZog·女同"),
+        ("thumbzilla|asian", "Thumbzilla·亚洲"),
+        ("thumbzilla|japanese", "Thumbzilla·日本"),
+        ("thumbzilla|korean", "Thumbzilla·韩国"),
+        ("thumbzilla|russian", "Thumbzilla·俄罗斯"),
+        ("thumbzilla|lesbian", "Thumbzilla·女同"),
+        ("sunporno|japanese", "SunPorno·日本"),
+        ("sunporno|korean", "SunPorno·韩国"),
+        ("sunporno|russian", "SunPorno·俄罗斯"),
+        ("empflix|asian", "EmpFlix·亚洲"),
+        ("empflix|japanese", "EmpFlix·日本"),
+        ("empflix|korean", "EmpFlix·韩国"),
+        ("empflix|russian", "EmpFlix·俄罗斯"),
+        ("empflix|lesbian", "EmpFlix·女同"),
+        ("elitebabes|korean", "EliteBabes·韩国"),
+        ("elitebabes|lesbian", "EliteBabes·女同"),
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
+    _sess = None
+    _cache = {}
+    _hanime_cache = (0, [])
+
+    def _session(self):
+        if Spider._sess is None:
+            import requests
+            sess = requests.Session()
+            try:
+                from requests.adapters import HTTPAdapter
+                ad = HTTPAdapter(pool_connections=32, pool_maxsize=32, max_retries=0)
+                sess.mount("https://", ad)
+                sess.mount("http://", ad)
+            except Exception:
+                pass
+            Spider._sess = sess
+        return Spider._sess
+
+    def _cached(self, key, ttl, fn):
+        import time
+        now = time.time()
+        hit = Spider._cache.get(key)
+        if hit and now - hit[0] < ttl:
+            return hit[1]
+        val = fn()
+        if val:
+            Spider._cache[key] = (now, val)
+        return val
 
     def getName(self):
-        return "鲍鱼影视1080p"
+        return "鲍鱼影视1080p极速版"
 
     def init(self, extend=""):
         pass
@@ -368,21 +411,8 @@ class Spider(BaseSpider):
     def localProxy(self, param):
         return None
 
-    def _fetch_text(self, url):
-        try:
-            rsp = self.fetch(url, headers=self.HEADERS)
-            text = getattr(rsp, "text", "") or ""
-            if text:
-                return text
-        except Exception:
-            pass
-        try:
-            import urllib.request
-            req = urllib.request.Request(url, headers=self.HEADERS)
-            with urllib.request.urlopen(req, timeout=2) as r:
-                return r.read().decode("utf-8", "ignore")
-        except Exception:
-            return ""
+    def _fetch_text(self, url, referer=None):
+        return self._fetch_url(url, referer or (self.HOST + "/"))
 
     def _clean(self, s):
         return html_lib.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
@@ -431,12 +461,20 @@ class Spider(BaseSpider):
         return {"list": self._home_list()}
 
     def _home_list(self):
-        return self._parse_list(self._fetch_text(self.HOST + "/search/Nikia/"))
+        return self._cached("home", 180,
+                            lambda: self._parse_list(self._fetch_text(self.HOST + "/search/Nikia/")))
 
     def categoryContent(self, tid, pg, filter, extend):
+        key = "cat|%s|%s" % (tid, pg)
+        hit = self._cached(key, 180, lambda: None)
+        if hit:
+            return hit
         r = self._category_once(tid, pg, filter, extend)
         if not r.get("list"):
             r = self._category_once(tid, pg, filter, extend)
+        if r.get("list"):
+            import time
+            Spider._cache[key] = (time.time(), r)
         return r
 
     def _category_once(self, tid, pg, filter, extend):
@@ -476,6 +514,8 @@ class Spider(BaseSpider):
                     url = "https://www.pornhub.com/video?o=cm&page=%d" % page
                 elif path == "asian":
                     url = "https://www.pornhub.com/video?c=1&page=%d" % page
+                elif path.startswith("search/"):
+                    url = "https://www.pornhub.com/video/search?search=%s&page=%d" % (quote(path[7:]), page)
                 elif path == "nikia":
                     url = "https://www.pornhub.com/video/search?search=Nikia&page=%d" % page
                 else:
@@ -494,7 +534,9 @@ class Spider(BaseSpider):
                     vids = self._txxx_list(page, key=path, host=_h, label=_l)
                 pagecount = 999
             elif site in self.TUBE:
-                if path == "new":
+                if path == "new" and site == "netflav" and page > 1:
+                    vids = self._tube_list(site, page, key="")
+                elif path == "new":
                     vids = self._tube_list(site, page)
                 else:
                     vids = self._tube_list(site, page, key=path)
@@ -504,8 +546,12 @@ class Spider(BaseSpider):
                 if page <= 1:
                     url = "%s/%s/" % (self.HOST, path)
                     pagecount = 999
-                else:
+                elif path.startswith("search/") or path in ("new", "best"):
                     url = "%s/%s/%d/" % (self.HOST, path, page)
+                    pagecount = 999
+                else:
+                    term = re.sub(r"-(porn|porno)$", "", path).replace("-", " ")
+                    url = "%s/search/%s/%d/" % (self.HOST, quote(term), page)
                     pagecount = 999
                 vids = self._parse_list(self._fetch_text(url))
                 for v in vids:
@@ -517,6 +563,12 @@ class Spider(BaseSpider):
             if v.get("vod_id") not in seen:
                 seen.add(v.get("vod_id")); uniq.append(v)
         vids=uniq
+        if vids and len(vids) < 15 and site != "pornone":
+            pagecount = page
+        if site in ("xv", "xnxx") and vids and len(vids) < 25:
+            pagecount = page
+        if site == "pornzog" or (site == "sunporno" and path != "new") or (site == "elitebabes" and path != "new"):
+            pagecount = page
         return {"list": vids, "page": page, "pagecount": pagecount if vids else 1,
                 "limit": 60, "total": 999999 if vids else 0}
 
@@ -566,14 +618,18 @@ class Spider(BaseSpider):
         ] + [(lambda s=site: self._tube_list(s, spage, key=key)) for site in self.TUBE] + [lambda: self._txxx_list(spage, key=key)] + [(lambda h=h, l=l: self._txxx_list(spage, key=key, host=h, label=l)) for h, l in (("hclips.com", "HClips"), ("upornia.com", "Upornia"), ("hdzog.com", "HDZog"))]
         results = [[] for _ in jobs]
         try:
-            from concurrent.futures import ThreadPoolExecutor
-            with ThreadPoolExecutor(max_workers=22) as ex:
-                futs = [ex.submit(j) for j in jobs]
-                for i, f in enumerate(futs):
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+            ex = ThreadPoolExecutor(max_workers=24)
+            fut_map = {ex.submit(j): i for i, j in enumerate(jobs)}
+            try:
+                for f in as_completed(fut_map, timeout=7):
                     try:
-                        results[i] = f.result(timeout=12) or []
+                        results[fut_map[f]] = (f.result() or [])[:40]
                     except Exception:
-                        results[i] = []
+                        results[fut_map[f]] = []
+            except Exception:
+                pass
+            ex.shutdown(wait=False, cancel_futures=True)
         except Exception:
             for i, j in enumerate(jobs):
                 try:
@@ -617,8 +673,8 @@ class Spider(BaseSpider):
         try:
             import requests
             for _ in range(2):
-                sess = requests.Session()
-                r = sess.get(page, headers=headers, timeout=2)
+                sess = self._session()
+                r = sess.get(page, headers=headers, timeout=2.5)
                 page_html = (r.text or "").replace("\\/", "/").replace("&amp;", "&")
                 from urllib.parse import urljoin as _join
                 cands = [_join(self.HOST + "/", u) for u in re.findall(r'["\']([^"\']*get_file[^"\']*)["\']', page_html)
@@ -627,7 +683,7 @@ class Spider(BaseSpider):
                     return ""
                 h2 = dict(headers)
                 h2["Referer"] = page
-                mr = sess.get(cands[0], headers=h2, timeout=2)
+                mr = sess.get(cands[0], headers=h2, timeout=2.5)
                 master_url, master_text = mr.url, mr.text or ""
                 if "#EXTM3U" in master_text:
                     break
@@ -674,12 +730,21 @@ class Spider(BaseSpider):
                 u = self._porntrex_direct(page, quality)
                 if u:
                     return {"parse": 0, "jx": 0, "playUrl": "", "url": u, "header": headers}
+            if "pornzog.com" in page:
+                html = self._fetch_url(page, page)
+                m = re.search(r"videotxxx\.com/embed/(\d+)", html or "")
+                if m:
+                    u = self._txxx_direct("https://videotxxx.com/videos/%s/" % m.group(1))
+                    if u:
+                        return {"parse": 0, "jx": 0, "playUrl": "", "url": u, "header": headers}
         except Exception:
             pass
-        try:
-            m3u8 = self._resolve_m3u8(page, quality)
-        except Exception:
-            m3u8 = ""
+        m3u8 = ""
+        if "teenxy.com" in page:
+            try:
+                m3u8 = self._resolve_m3u8(page, quality)
+            except Exception:
+                m3u8 = ""
         if m3u8 and m3u8.startswith("http"):
             return {"parse": 0, "jx": 0, "playUrl": "", "url": m3u8, "header": headers}
         direct = self._direct_url(page)
@@ -692,12 +757,11 @@ class Spider(BaseSpider):
         headers["Referer"] = referer
         headers["Accept-Language"] = "en-US,en;q=0.9,zh-CN;q=0.8"
         try:
-            import requests
-            r = requests.get(url, headers=headers, timeout=2)
-            if r.text:
-                return r.text
-        except Exception:
-            pass
+            r = self._session().get(url, headers=headers, timeout=2.5)
+            return r.text or ""
+        except Exception as e:
+            if type(e).__name__ in ("Timeout", "ReadTimeout", "ConnectTimeout"):
+                return ""
         try:
             rsp = self.fetch(url, headers=headers)
             return getattr(rsp, "text", "") or ""
@@ -728,24 +792,24 @@ class Spider(BaseSpider):
                     "https://pornone.com/search/?q={key}&page={page}",
                     r'href="(https://pornone\.com/[^/"]+/[^/"]+/\d+/)"'),
         "xhamster": ("xHamster", "https://xhamster.com",
-                     "https://xhamster.com/newest?page={page}",
+                     "https://xhamster.com/newest/{page}",
                      "https://xhamster.com/search/{key}?page={page}",
                      r'(https://xhamster\.com/videos/[a-z0-9-]+)'),
         "thumbzilla": ("Thumbzilla", "https://www.thumbzilla.com",
                        "https://www.thumbzilla.com/?page={page}",
-                       "https://www.thumbzilla.com/search/?q={key}&page={page}",
+                       "https://www.thumbzilla.com/search/?query={key}&page={page}",
                        r'href="(/watch/\d+/)"'),
         "sunporno": ("SunPorno", "https://www.sunporno.com",
                      "https://www.sunporno.com/trending/{page}/",
-                     "https://www.sunporno.com/search/?q={key}&page={page}",
+                     "https://www.sunporno.com/search/{key}/",
                      r'href="(https://www\.sunporno\.com/v/\d+/[^"]+/)"'),
         "empflix": ("EmpFlix", "https://www.empflix.com",
-                    "https://www.empflix.com/?page={page}",
-                    "https://www.empflix.com/search/?q={key}&page={page}",
+                    "https://www.empflix.com/featured/{page}",
+                    "https://www.empflix.com/search?what={key}&page={page}",
                     r'href="(https://www\.empflix\.com/[^"]+/video\d+)"'),
         "pornzog": ("PornZog", "https://pornzog.com",
                     "https://pornzog.com/latest-updates/{page}/",
-                    "https://pornzog.com/search/{key}/{page}/",
+                    "https://pornzog.com/search/?q={key}",
                     r'href="(/video/\d+/[^"]+/)"'),
         "rule34": ("Rule34Video", "https://rule34video.com",
                    "https://rule34video.com/latest-updates/{page}/",
@@ -755,6 +819,10 @@ class Spider(BaseSpider):
                    "https://hanime.tv/?page={page}",
                    "https://hanime.tv/search?query={key}&page={page}",
                    r'href="(/videos/hentai/[^"]+)"'),
+        "elitebabes": ("EliteBabes", "https://www.elitebabes.com",
+                       "https://www.elitebabes.com/sort/videos/",
+                       "https://www.elitebabes.com/?s={key}",
+                       r'href="(https://www\.elitebabes\.com/[a-z0-9-]+/)"'),
         "netflav": ("Netflav", "https://netflav.com",
                     "https://netflav.com/?page={page}",
                     "https://netflav.com/search?keyword={key}&page={page}",
@@ -788,18 +856,100 @@ class Spider(BaseSpider):
                 title = name + "视频"
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
-            pm = re.search(r'(?:data-poster|data-srcset|data-path|data-src|src)=["\'](https?://[^"\' ]+)', text[m.start():m.start() + 2200])
+            pm = re.search(r'(?:data-poster|data-srcset|data-path|data-original|data-lazy-src|data-src|src)=["\'](https?://[^"\' ]+)', text[m.start():m.start() + 2200])
             seen.add(url)
             items.append({"vod_id": url, "vod_name": title,
                           "vod_pic": pm.group(1).replace("&amp;", "&") if pm else "",
                           "vod_remarks": name})
             if len(items) >= 60:
                 break
+        if site == "elitebabes":
+            nav = {"sort", "explore", "search", "faves", "random", "tag", "collections",
+                   "community", "contact", "contribute", "advertisers", "model", "models"}
+            items = [v for v in items
+                     if v["vod_id"].rstrip("/").split("/")[-1] not in nav]
+        if site == "xhamster" and any(not v.get("vod_pic") for v in items):
+            pic_map = {}
+            for pm2 in re.finditer(r'"pageURL"\s*:\s*"([^"]+)"[^}]*?"thumbURL"\s*:\s*"([^"]+)"', text):
+                slug2 = pm2.group(1).replace("\\/", "/").rstrip("/").split("/")[-1]
+                pic_map[slug2] = pm2.group(2).replace("\\/", "/")
+            for v in items:
+                if not v.get("vod_pic"):
+                    slug3 = v["vod_id"].rstrip("/").split("/")[-1]
+                    v["vod_pic"] = pic_map.get(slug3, "") or next(
+                        (p for k2, p in pic_map.items() if k2.startswith(slug3)), "")
+        if site == "netflav" and any(not v.get("vod_pic") for v in items):
+            pic_map = {}
+            mm = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page_html or "", re.S)
+            if mm:
+                try:
+                    import json as _json
+                    stack = [_json.loads(mm.group(1))]
+                    while stack:
+                        o = stack.pop()
+                        if isinstance(o, dict):
+                            vid2 = o.get("videoId") or o.get("_id")
+                            pic2 = o.get("preview") or o.get("preview_hp")
+                            if vid2 and isinstance(pic2, str) and pic2.startswith("http"):
+                                pic_map[str(vid2)] = pic2
+                            stack.extend(o.values())
+                        elif isinstance(o, list):
+                            stack.extend(o)
+                except Exception:
+                    pass
+            for v in items:
+                if not v.get("vod_pic"):
+                    km = re.search(r'[?&]id=([A-Za-z0-9]+)', v["vod_id"])
+                    if km:
+                        v["vod_pic"] = pic_map.get(km.group(1), "")
         return items
 
-    def _tube_list(self, site, page, key=None):
-        name, host, list_t, search_t, _p = self.TUBE[site]
+    def _hanime_list(self, page, key=None):
+        import json as _json, time
+        now = time.time()
+        ts, data = Spider._hanime_cache
+        if not data or now - ts > 600:
+            raw = self._fetch_url("https://guest.freeanimehentai.net/api/v11/search_hvs",
+                                  "https://hanime.tv/")
+            try:
+                data = _json.loads(raw).get("data") or []
+            except Exception:
+                data = []
+            if data:
+                Spider._hanime_cache = (now, data)
+        items = list(data)
         if key:
+            k = key.lower()
+            items = [v for v in items
+                     if k in (v.get("name") or "").lower()
+                     or any(k in str(t).lower() for t in (v.get("tags") or []))]
+        else:
+            items.sort(key=lambda v: v.get("created_at_unix") or 0, reverse=True)
+        start = (max(1, page) - 1) * 60
+        out = []
+        for v in items[start:start + 60]:
+            title = self._clean(v.get("name") or "")
+            if not title or any(w in title.lower() for w in self.BLOCK_WORDS):
+                continue
+            out.append({"vod_id": "https://hanime.tv/videos/hentai/" + (v.get("slug") or ""),
+                        "vod_name": title,
+                        "vod_pic": v.get("cover_url") or v.get("poster_url") or "",
+                        "vod_remarks": "Hanime"})
+        return out
+
+    def _tube_list(self, site, page, key=None):
+        if site == "hanime":
+            return self._hanime_list(page, key=key)
+        name, host, list_t, search_t, _p = self.TUBE[site]
+        if site == "elitebabes":
+            if key:
+                url = "https://www.elitebabes.com/?s=%s&paged=%d" % (quote(key), page)
+            elif page <= 1:
+                url = "https://www.elitebabes.com/sort/videos/"
+            else:
+                url = "https://www.elitebabes.com/sort/videos/page/%d/" % page
+            return self._parse_tube(self._fetch_url(url, host + "/"), site)
+        if key is not None:
             url = search_t.format(key=quote(key), page=page)
         else:
             url = list_t.format(page=page)
@@ -847,7 +997,7 @@ class Spider(BaseSpider):
                 "\u0415": "E", "\u041a": "K", "\u041c": "M", "\u041d": "H", "\u041e": "O",
                 "\u0420": "P", "\u0421": "C", "\u0422": "T", "\u0425": "X",
                 "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c",
-                "\u0443": "y", "\u0445": "x", "~": "="}
+                "\u0443": "y", "\u0445": "x", "~": "=", ",": "+"}
         for f in data or []:
             enc = f.get("video_url") or ""
             if not enc:
@@ -856,6 +1006,7 @@ class Spider(BaseSpider):
                 dec = _b64.b64decode("".join(look.get(ch, ch) for ch in enc)).decode("utf-8", "ignore")
             except Exception:
                 continue
+            dec = dec.replace(".mp4/>", ".mp4/?")
             if dec.startswith("/get_file/"):
                 return "https://" + _host + dec
         return ""
@@ -914,11 +1065,10 @@ class Spider(BaseSpider):
         return items
 
     def _porntrex_direct(self, page, quality="1080"):
-        import requests
         headers = dict(self.HEADERS)
         headers["Accept-Language"] = "en-US,en;q=0.9"
-        sess = requests.Session()
-        r = sess.get(page, headers=headers, timeout=2)
+        sess = self._session()
+        r = sess.get(page, headers=headers, timeout=2.5)
         mp4 = [u for u in re.findall(r'https?://[^\s"\'<>]+\.mp4[^\s"\'<>]*', (r.text or "").replace("\\/", "/"))
                if "preview" not in u.lower() and "get_file" in u]
         if not mp4:
@@ -933,7 +1083,7 @@ class Spider(BaseSpider):
         h2 = dict(headers)
         h2["Referer"] = page
         h2["Range"] = "bytes=0-1023"
-        rr = sess.get(pick, headers=h2, timeout=2, stream=True)
+        rr = sess.get(pick, headers=h2, timeout=3, stream=True)
         final = rr.url
         rr.close()
         return final if final.startswith("http") else pick
@@ -977,8 +1127,7 @@ class Spider(BaseSpider):
             "Accept-Language": "en-US,en;q=0.9",
         }
         try:
-            import requests
-            r = requests.get(url, headers=headers, timeout=2)
+            r = self._session().get(url, headers=headers, timeout=2.5)
             return r.text or ""
         except Exception:
             return ""
