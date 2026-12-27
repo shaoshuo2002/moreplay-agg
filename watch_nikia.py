@@ -1,7 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 # TVBox / 影视壳子 Python 源：鲍鱼影视 TEENXY+XVideos+XNXX+Porntrex+Pornhub
-# 优化版：搜索五站并行、失败自动重试、首页换Pornhub热门漂亮、搜索去重
+# 优化版：搜索五站并行、失败自动重试、搜索翻页去重；TEENXY补全部最新/热门+官网分类，XNXX/Pornhub补全部最新，分类去重
 import html as html_lib
 import re
 import sys
@@ -39,7 +39,6 @@ class Spider(BaseSpider):
         ("xv|chinese camgirl", "糖心Vlog"),
         ("xv|chinese model", "天美"),
         ("xv|chinese model pink", "蜜桃"),
-        ("xv|chinese camgirl", "星空"),
         ("xv|chinese", "91制片厂"),
         ("teenxy|search/Nikia", "TEENXY·Nikia"),
         ("teenxy|asian-porn", "TEENXY·亚洲"),
@@ -75,7 +74,6 @@ class Spider(BaseSpider):
         ("teenxy|search/Blacked", "TEENXY·Blacked"),
         ("teenxy|search/Mofos", "TEENXY·Mofos"),
         ("teenxy|search/WOWGIRLS pink", "TEENXY·WOWGIRLS"),
-        ("teenxy|lesbians", "TEENXY·女女"),
         ("teenxy|search/blonde", "TEENXY·金发"),
         ("teenxy|search/brunette", "TEENXY·黑发"),
         ("xv|mpl studios", "XVideos·MPL"),
@@ -83,7 +81,6 @@ class Spider(BaseSpider):
         ("xv|ftm", "XVideos·男生带逼"),
         ("xv|korean", "XVideos·韩国"),
         ("xv|japanese", "XVideos·日本"),
-        ("xv|chinese", "XVideos·中国"),
         ("xv|thai", "XVideos·泰国"),
         ("xv|vietnamese", "XVideos·越南"),
         ("xv|indian", "XVideos·印度"),
@@ -148,7 +145,8 @@ class Spider(BaseSpider):
         ("xv|the life erotic", "XVideos·LifeErotic"),
         ("xv|rylsky art", "XVideos·Rylsky"),
         ("xv|chinese subtitles", "XVideos·中文字幕"),
-        ("xv|pink pussy masturbation model", "XVideos·身材扣逼"),        ("xv|digital desire", "XVideos·DigitalDesire"),
+        ("xv|pink pussy masturbation model", "XVideos·身材扣逼"),
+        ("xv|digital desire", "XVideos·DigitalDesire"),
         ("xv|ftv girls", "XVideos·FTVGirls"),
         ("xv|erika lust", "XVideos·ErikaLust"),
         ("xv|slayed lesbian", "XVideos·Slayed"),
@@ -177,17 +175,11 @@ class Spider(BaseSpider):
         ("xv|mutual masturbation", "XVideos·互相自慰"),
         ("xv|chaturbate", "XVideos·Chaturbate直播回放"),
         ("xv|asian camgirl goddess", "XVideos·亚洲主播女神"),
-        ("xv|chinese model pink", "XVideos·苏畅主播"),
         ("xv|stripchat asian goddess", "Stripchat"),
         ("xv|puffy pink pussy hd", "XVideos·馒头"),
-        ("xv|eporner pink", "Eporner"),
         ("xv|spankbang pink", "SpankBang"),
         ("xv|european model", "XVideos·欧美"),
         ("xv|lesbian two girls", "XVideos·女女"),
-        ("xv|youporn", "YouPorn"),
-        ("xv|redtube", "RedTube"),
-        ("xv|tube8", "Tube8"),
-        ("xv|xhamster", "xHamster"),
         ("xnxx|home", "XNXX·热门"),
         ("xnxx|asian", "XNXX·亚洲"),
         ("porntrex|latest-updates", "Porntrex·最新"),
@@ -198,11 +190,90 @@ class Spider(BaseSpider):
         ("ph|asian", "Pornhub·亚洲"),
         ("xv|hqporner", "HQPorner"),
         ("xv|txxx", "TXXX"),
-        ("xv|pornone", "PornOne"),
         ("xv|beeg", "Beeg"),
         ("teenxy|search/Elite Babes", "EliteBabes"),
         ("teenxy|search/Ultra Films", "UltraFilms"),
-
+        ("teenxy|new", "TEENXY·全部最新"),
+        ("teenxy|best", "TEENXY·热门"),
+        ("teenxy|amateur-porn", "TEENXY·Amateur Porn"),
+        ("teenxy|skinny", "TEENXY·Skinny"),
+        ("teenxy|smalltits", "TEENXY·Smalltits"),
+        ("teenxy|anal", "TEENXY·Anal"),
+        ("teenxy|blowjobs", "TEENXY·Blowjobs"),
+        ("teenxy|american-porn", "TEENXY·American Porn"),
+        ("teenxy|ass-licking", "TEENXY·Ass Licking"),
+        ("teenxy|big-beautiful-woman", "TEENXY·Big Beautiful Woman"),
+        ("teenxy|bdsm", "TEENXY·Bdsm"),
+        ("teenxy|babe", "TEENXY·Babe"),
+        ("teenxy|bathroom", "TEENXY·Bathroom"),
+        ("teenxy|beach", "TEENXY·Beach"),
+        ("teenxy|best-friend", "TEENXY·Best Friend"),
+        ("teenxy|big-ass", "TEENXY·Big Ass"),
+        ("teenxy|big-black-cock", "TEENXY·Big Black Cock"),
+        ("teenxy|big-cock", "TEENXY·Big Cock"),
+        ("teenxy|bigtits", "TEENXY·Bigtits"),
+        ("teenxy|big-white-cock", "TEENXY·Big White Cock"),
+        ("teenxy|black-porn", "TEENXY·Black Porn"),
+        ("teenxy|blonde-with-big-tits", "TEENXY·Blonde With Big Tits"),
+        ("teenxy|bondage", "TEENXY·Bondage"),
+        ("teenxy|brazil-porno", "TEENXY·Brazil Porno"),
+        ("teenxy|british-porn", "TEENXY·British Porn"),
+        ("teenxy|brunette-with-big-tits", "TEENXY·Brunette With Big Tits"),
+        ("teenxy|brutal", "TEENXY·Brutal"),
+        ("teenxy|bustygirls", "TEENXY·Bustygirls"),
+        ("teenxy|fuck-in-car", "TEENXY·Fuck In Car"),
+        ("teenxy|casting", "TEENXY·Casting"),
+        ("teenxy|chubby", "TEENXY·Chubby"),
+        ("teenxy|close-up", "TEENXY·Close Up"),
+        ("teenxy|clothed", "TEENXY·Clothed"),
+        ("teenxy|compilation", "TEENXY·Compilation"),
+        ("teenxy|cosplay", "TEENXY·Cosplay"),
+        ("teenxy|cougar", "TEENXY·Cougar"),
+        ("teenxy|creampie", "TEENXY·Creampie"),
+        ("teenxy|cuckold", "TEENXY·Cuckold"),
+        ("teenxy|doggystyle", "TEENXY·Doggystyle"),
+        ("teenxy|ebony", "TEENXY·Ebony"),
+        ("teenxy|fetish", "TEENXY·Fetish"),
+        ("teenxy|fingering", "TEENXY·Fingering"),
+        ("teenxy|gangbang", "TEENXY·Gangbang"),
+        ("teenxy|interracial", "TEENXY·Interracial"),
+        ("teenxy|japanese-porn", "TEENXY·Japanese Porn"),
+        ("teenxy|lingerie", "TEENXY·Lingerie"),
+        ("teenxy|massage", "TEENXY·Massage"),
+        ("teenxy|milf", "TEENXY·Milf"),
+        ("teenxy|orgasm", "TEENXY·Orgasm"),
+        ("teenxy|outdoor", "TEENXY·Outdoor"),
+        ("teenxy|petite", "TEENXY·Petite"),
+        ("teenxy|pov", "TEENXY·Pov"),
+        ("teenxy|public", "TEENXY·Public"),
+        ("teenxy|redhead", "TEENXY·Redhead"),
+        ("teenxy|shower", "TEENXY·Shower"),
+        ("teenxy|stockings", "TEENXY·Stockings"),
+        ("teenxy|threesome", "TEENXY·Threesome"),
+        ("teenxy|uniform", "TEENXY·Uniform"),
+        ("teenxy|voyeur", "TEENXY·Voyeur"),
+        ("teenxy|wife", "TEENXY·Wife"),
+        ("teenxy|pussy-licking", "TEENXY·Pussy Licking"),
+        ("teenxy|indian-porn", "TEENXY·Indian Porn"),
+        ("teenxy|hard", "TEENXY·Hard"),
+        ("teenxy|female-masturbation", "TEENXY·Female Masturbation"),
+        ("teenxy|solo-girls", "TEENXY·Solo Girls"),
+        ("teenxy|bald-pussies", "TEENXY·Bald Pussies"),
+        ("teenxy|handjobs", "TEENXY·Handjobs"),
+        ("xnxx|all", "XNXX·全部最新"),
+        ("ph|new", "Pornhub·最新"),
+        ("youporn|new", "YouPorn·全部最新"),
+        ("youporn|asian", "YouPorn·亚洲"),
+        ("redtube|new", "RedTube·全部最新"),
+        ("redtube|asian", "RedTube·亚洲"),
+        ("tube8|new", "Tube8·全部最新"),
+        ("tube8|asian", "Tube8·亚洲"),
+        ("eporner|new", "Eporner·全部最新"),
+        ("eporner|asian", "Eporner·亚洲"),
+        ("pornone|new", "PornOne·全部最新"),
+        ("pornone|asian", "PornOne·亚洲"),
+        ("xhamster|new", "xHamster·全部最新"),
+        ("xhamster|asian", "xHamster·亚洲"),
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
 
@@ -250,7 +321,7 @@ class Spider(BaseSpider):
         items, seen = [], set()
         blocks = re.findall(r'<p class="item[^"]*">(.*?)</p>', page_html or "", re.S) or [page_html or ""]
         for block in blocks:
-            m = re.search(r'href="(/videos/\d+/[^"]+/)"', block)
+            m = re.search(r'href="(?:https://teenxy\.com)?(/videos/\d+/[^"]+/)"', block)
             if not m or m.group(1) in seen:
                 continue
             path = m.group(1)
@@ -316,7 +387,10 @@ class Spider(BaseSpider):
                 vids = self._parse_xv(self._fetch_url(url, "https://www.xvideos.com/"), "https://www.xvideos.com", "XVideos")
                 pagecount = 999
             elif site == "xnxx":
-                if path == "home":
+                if path == "all":
+                    # XNXX 首页/最新页是 JS 空壳抓不到，用宽搜索翻页代替全部
+                    url = "https://www.xnxx.com/search/a/%d" % (page - 1)
+                elif path == "home":
                     url = "https://www.xnxx.com/best/2026-12" if page <= 1 else "https://www.xnxx.com/search/asian/%d" % (page - 1)
                 else:
                     url = "https://www.xnxx.com/search/%s/%d" % (quote(path), page - 1)
@@ -328,13 +402,21 @@ class Spider(BaseSpider):
                 vids = self._parse_porntrex(self._fetch_url(url, "https://www.porntrex.com/"))
                 pagecount = 999
             elif site == "ph":
-                if path == "asian":
+                if path == "new":
+                    url = "https://www.pornhub.com/video?o=cm&page=%d" % page
+                elif path == "asian":
                     url = "https://www.pornhub.com/video?c=1&page=%d" % page
                 elif path == "nikia":
                     url = "https://www.pornhub.com/video/search?search=Nikia&page=%d" % page
                 else:
                     url = "https://www.pornhub.com/video?o=mv&page=%d" % page
                 vids = self._parse_ph(self._fetch_ph(url))
+                pagecount = 999
+            elif site in self.TUBE:
+                if path == "asian":
+                    vids = self._tube_list(site, page, key="asian")
+                else:
+                    vids = self._tube_list(site, page)
                 pagecount = 999
             else:
                 path = (path or "search/Nikia").strip("/")
@@ -380,24 +462,31 @@ class Spider(BaseSpider):
         key = (key or "").strip()
         if not key:
             return {"list": [], "page": 1, "pagecount": 1, "limit": 60, "total": 0}
+        try:
+            spage = max(1, int(pg))
+        except Exception:
+            spage = 1
         def job_teenxy():
-            t = self._parse_list(self._fetch_text("%s/search/%s/" % (self.HOST, quote(key))))
+            url = "%s/search/%s/" % (self.HOST, quote(key))
+            if spage > 1:
+                url += "%d/" % spage
+            t = self._parse_list(self._fetch_text(url))
             for v in t:
                 v["vod_remarks"] = ("TEENXY " + v.get("vod_remarks", "")).strip()
             return t
         jobs = [
             job_teenxy,
-            lambda: self._parse_xv(self._fetch_url("https://www.xvideos.com/?k=%s" % quote(key), "https://www.xvideos.com/"),
+            lambda: self._parse_xv(self._fetch_url("https://www.xvideos.com/?k=%s&p=%d" % (quote(key), spage - 1), "https://www.xvideos.com/"),
                                    "https://www.xvideos.com", "XVideos"),
-            lambda: self._parse_xv(self._fetch_url("https://www.xnxx.com/search/%s" % quote(key), "https://www.xnxx.com/"),
+            lambda: self._parse_xv(self._fetch_url("https://www.xnxx.com/search/%s/%d" % (quote(key), spage - 1), "https://www.xnxx.com/"),
                                    "https://www.xnxx.com", "XNXX"),
-            lambda: self._parse_porntrex(self._fetch_url("https://www.porntrex.com/search/%s/" % quote(key), "https://www.porntrex.com/")),
-            lambda: self._parse_ph(self._fetch_ph("https://www.pornhub.com/video/search?search=%s" % quote(key))),
-        ]
+            lambda: self._parse_porntrex(self._fetch_url("https://www.porntrex.com/search/%s/%s" % (quote(key), ("%d/" % spage) if spage > 1 else ""), "https://www.porntrex.com/")),
+            lambda: self._parse_ph(self._fetch_ph("https://www.pornhub.com/video/search?search=%s&page=%d" % (quote(key), spage))),
+        ] + [(lambda s=site: self._tube_list(s, spage, key=key)) for site in self.TUBE]
         results = [[] for _ in jobs]
         try:
             from concurrent.futures import ThreadPoolExecutor
-            with ThreadPoolExecutor(max_workers=5) as ex:
+            with ThreadPoolExecutor(max_workers=11) as ex:
                 futs = [ex.submit(j) for j in jobs]
                 for i, f in enumerate(futs):
                     try:
@@ -417,7 +506,7 @@ class Spider(BaseSpider):
                     continue
                 seen.add(v.get("vod_id"))
                 vids.append(v)
-        return {"list": vids, "page": 1, "pagecount": 1, "limit": 200, "total": len(vids)}
+        return {"list": vids, "page": spage, "pagecount": 999 if vids else spage, "limit": 200, "total": len(vids)}
 
     def _direct_url(self, page_url):
         if self.isVideoFormat(page_url):
@@ -529,6 +618,79 @@ class Spider(BaseSpider):
             return getattr(rsp, "text", "") or ""
         except Exception:
             return ""
+
+
+    # 真站：直接去各站官网抓列表（不是在 XVideos 里搜关键词）
+    TUBE = {
+        "youporn": ("YouPorn", "https://www.youporn.com",
+                    "https://www.youporn.com/?page={page}",
+                    "https://www.youporn.com/search/?query={key}&page={page}",
+                    r'href="(/watch/\d+/[^"]*)"'),
+        "redtube": ("RedTube", "https://www.redtube.com",
+                    "https://www.redtube.com/newest?page={page}",
+                    "https://www.redtube.com/?search={key}&page={page}",
+                    r'href="(/\d+)"'),
+        "tube8": ("Tube8", "https://www.tube8.com",
+                  "https://www.tube8.com/newest/page/{page}/",
+                  "https://www.tube8.com/searches.html?q={key}&page={page}",
+                  r'href="(/porn-video/\d+/)"'),
+        "eporner": ("Eporner", "https://www.eporner.com",
+                    "https://www.eporner.com/{page}/",
+                    "https://www.eporner.com/search/{key}/{page}/",
+                    r'href="(/video-[A-Za-z0-9]+/[^"]+/)"'),
+        "pornone": ("PornOne", "https://pornone.com",
+                    "https://pornone.com/{page}/",
+                    "https://pornone.com/search/?q={key}&page={page}",
+                    r'href="(https://pornone\.com/[^/"]+/[^/"]+/\d+/)"'),
+        "xhamster": ("xHamster", "https://xhamster.com",
+                     "https://xhamster.com/newest?page={page}",
+                     "https://xhamster.com/search/{key}?page={page}",
+                     r'(https://xhamster\.com/videos/[a-z0-9-]+)'),
+    }
+
+    def _parse_tube(self, page_html, site):
+        name, host, _l, _s, pat = self.TUBE[site]
+        items, seen = [], set()
+        text = (page_html or "").replace("\\/", "/")
+        for m in re.finditer(pat, text):
+            path = m.group(1)
+            url = path if path.startswith("http") else host + path
+            if url in seen:
+                continue
+            seg = text[max(0, m.start() - 600):m.start() + 900]
+            junk = {"quality", "duration", "rating", "views", "uploader", "add to", "hd video", "xh"}
+            cands = []
+            for attr in ("aria-label", "title", "alt"):
+                for v in re.findall(attr + r'="([^"]{4,160})"', seg):
+                    v = self._clean(v)
+                    if v and v.lower() not in junk and not v.isdigit():
+                        cands.append(v)
+            title = max(cands, key=len) if cands else ""
+            if len(title) < 8:
+                parts = [x for x in url.rstrip("/").split("/") if x and not x.isdigit()]
+                slug = parts[-1] if parts else ""
+                if slug and not re.fullmatch(r"video-[A-Za-z0-9]+", slug):
+                    title = slug.replace("-", " ").strip().title() or title
+            if not title:
+                title = name + "视频"
+            if any(w in title.lower() for w in self.BLOCK_WORDS):
+                continue
+            pm = re.search(r'(?:data-poster|data-srcset|data-path|data-src|src)=["\'](https?://[^"\' ]+)', text[m.start():m.start() + 2200])
+            seen.add(url)
+            items.append({"vod_id": url, "vod_name": title,
+                          "vod_pic": pm.group(1).replace("&amp;", "&") if pm else "",
+                          "vod_remarks": name})
+            if len(items) >= 60:
+                break
+        return items
+
+    def _tube_list(self, site, page, key=None):
+        name, host, list_t, search_t, _p = self.TUBE[site]
+        if key:
+            url = search_t.format(key=quote(key), page=page)
+        else:
+            url = list_t.format(page=page)
+        return self._parse_tube(self._fetch_url(url, host + "/"), site)
 
     def _parse_xv(self, page_html, host, site_name):
         items, seen = [], set()
