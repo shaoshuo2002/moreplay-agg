@@ -1,7 +1,8 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 # TVBox / 影视壳子 Python 源：鲍鱼影视tv129
-# 麻豆免费：官网madou.me直连被断不冒充，6站麻豆免费搜索分类（标题过滤保对版、剔预告短片）；
+# 麻豆/天美/糖心等传媒免费：官网直连被断/无网页片单不冒充，爱交真接传媒分类+6站麻豆免费搜索+
+# 天美/糖心Vlog/玩偶姐姐搜索(标题过滤保对版、剔预告短片)，饼干姐姐/探花/按摩店/日本综艺放后面；
 # 海报加载提速：MG系海报加@Referer破403黑屏、小而清尺寸、海报优先排序；画质不动1080/720对版。
 # 真站直抓：分类名=站名·类型，搜索类标搜索，直播类标直播；播放取完整正片直链，画质线路按实测档命名。
 import base64
@@ -38,13 +39,15 @@ except Exception:
 
 
 def _sort_cats(cats):
-    asian = ("亚洲", "中国", "韩国", "日本", "泰国", "越南", "台湾", "香港", "菲律宾", "印尼", "马来西亚", "探花", "糖心", "天美", "蜜桃", "91制片厂", "麻豆")
+    asian = ("亚洲", "中国", "韩国", "日本", "泰国", "越南", "台湾", "香港", "菲律宾", "印尼", "马来西亚", "探花", "糖心", "天美", "蜜桃", "91制片厂", "麻豆", "饼干姐姐", "玩偶姐姐", "传媒")
     beauty = ("WOWGIRLS", "MetArt", "SexArt", "Hegre", "Femjoy", "Playboy", "Vixen", "X-Art",
               "Joymii", "高画质", "美女", "精选", "女神", "粉", "馒头", "大长腿", "身材", "白虎", "特写")
-    a = [c for c in cats if any(k in c[1] for k in asian)]
-    b = [c for c in cats if c not in a and any(k in c[1] for k in beauty)]
-    rest = [c for c in cats if c not in a and c not in b]
-    return [("nikia|recommend", "Nikia·推荐")] + a + b + rest
+    variety = [c for c in cats if "综艺" in c[1]]  # 成人综艺/日本综艺放最后
+    pool = [c for c in cats if c not in variety]
+    a = [c for c in pool if any(k in c[1] for k in asian)]
+    b = [c for c in pool if c not in a and any(k in c[1] for k in beauty)]
+    rest = [c for c in pool if c not in a and c not in b]
+    return [("nikia|recommend", "Nikia·推荐")] + a + b + rest + variety
 
 
 class Spider(BaseSpider):
@@ -55,6 +58,23 @@ class Spider(BaseSpider):
            "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
     HEADERS = {"User-Agent": UA, "Referer": "https://teenxy.com/"}
     CATS = [
+        ('aijiao|madouchuanmei', '爱交·麻豆传媒免费'),
+        ('aijiao|tianmeichuanmei', '爱交·天美传媒免费'),
+        ('aijiao|tangxin', '爱交·糖心Vlog免费'),
+        ('aijiao|bingganjiejie', '爱交·饼干姐姐免费'),
+        ('aijiao|hongkongdoll', '爱交·玩偶姐姐免费'),
+        ('aijiao|guodongchuanmei', '爱交·果冻传媒免费'),
+        ('aijiao|xingkongchuanmei', '爱交·星空传媒免费'),
+        ('aijiao|jingdong', '爱交·精东传媒免费'),
+        ('aijiao|91zhipianchang', '爱交·91制片厂免费'),
+        ('aijiao|tag:探花', '爱交·探花免费'),
+        ('aijiao|tag:按摩', '爱交·按摩免费'),
+        ('xv|chinese massage', 'XVideos·按摩店搜索'),
+        ('aijiao|tag:自拍', '爱交·自拍免费'),
+        ('xv|asian selfie masturbation', 'XVideos·自拍搜索'),
+        ('xnxx|Jelly Media', 'XNXX·天美免费搜索'),
+        ('eporner|糖心', 'Eporner·糖心Vlog免费搜索'),
+        ('eporner|玩偶姐姐', 'Eporner·玩偶姐姐免费搜索'),
         ('xv|麻豆', 'XVideos·麻豆免费搜索'),
         ('xnxx|madou', 'XNXX·麻豆免费搜索'),
         ('txxx|madou', 'TXXX·麻豆免费搜索'),
@@ -64,7 +84,7 @@ class Spider(BaseSpider):
         ('xv|chinese webcam', 'XVideos·中国网红搜索'),
         ('xv|tanhua chinese', 'XVideos·探花搜索'),
         ('xv|chinese couple', 'XVideos·糖心搜索'),
-        ('xv|chinese media', 'XVideos·天美搜索'),
+        ('xv|Jelly Media', 'XVideos·天美免费搜索'),
         ('xv|chinese pink', 'XVideos·蜜桃搜索'),
         ('xv|91CM', 'XVideos·91制片厂搜索'),
         ('teenxy|asian-porn', 'TEENXY·亚洲'),
@@ -184,6 +204,7 @@ class Spider(BaseSpider):
         ('xv|blacked raw', 'XVideos·BlackedRaw搜索'),
         ('xv|tushy raw', 'XVideos·TushyRaw搜索'),
         ('xv|adult game show', 'XVideos·成人综艺搜索'),
+        ('xv|japanese game show', 'XVideos·日本综艺搜索'),
         ('xv|naked news', 'XVideos·裸体新闻搜索'),
         ('xv|strip game show', 'XVideos·脱衣综艺搜索'),
         ('xv|mutual masturbation', 'XVideos·互相自慰搜索'),
@@ -680,7 +701,7 @@ class Spider(BaseSpider):
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
     # 中国类（XVideos搜索，厂牌词在该站搜不到供给，名里保留字样并标搜索，标题过滤保中国对版）
     CN_TIDS = {"xv|chinese webcam", "xv|tanhua chinese", "xv|chinese couple",
-               "xv|chinese media", "xv|chinese pink", "xv|91CM"}
+               "xv|chinese pink", "xv|91CM"}
     KEEP_CN = re.compile(
         r"chinese|china|mainland|domestic|jelly media|model\s?media|maitreya|中文|国产|探花|糖心|天美|蜜桃|网红|主播|华人|国模|91\s?cm|tangxin|tianmei|mitao|tanhua|madou|麻豆|beijing|shanghai|guangzhou|shenzhen|\bMD-\d|\bMDCM\b|\bGDCM\b|\bMLCM\b|[一-鿿]",
         re.I)
@@ -875,7 +896,8 @@ class Spider(BaseSpider):
     # 615个分类全塞顶层标签栏会让壳子滑动卡：收进27个顶层分组，
     # 分组内用筛选(filters)选具体分类，615类一条不少、名字明确。
     _ASIAN_K = ("亚洲", "中国", "韩国", "日本", "泰国", "越南", "台湾", "香港", "菲律宾",
-                "印尼", "马来西亚", "探花", "糖心", "天美", "蜜桃", "91制片厂", "麻豆")
+                "印尼", "马来西亚", "探花", "糖心", "天美", "蜜桃", "91制片厂", "麻豆",
+                "饼干姐姐", "玩偶姐姐", "传媒", "按摩店")
     _BEAUTY_K = ("WOWGIRLS", "MetArt", "SexArt", "Hegre", "Femjoy", "Playboy", "Vixen",
                  "X-Art", "Joymii", "高画质", "美女", "精选", "女神", "粉", "馒头",
                  "大长腿", "身材", "白虎", "特写")
@@ -884,9 +906,10 @@ class Spider(BaseSpider):
         if Spider._groups_cache is not None:
             return Spider._groups_cache
         asian = [(t, n) for t, n in self.CATS if t != "nikia|recommend"
-                 and any(k in n for k in self._ASIAN_K)]
+                 and "综艺" not in n and any(k in n for k in self._ASIAN_K)]
         beauty = [(t, n) for t, n in self.CATS if (t, n) not in asian
-                  and t != "nikia|recommend" and any(k in n for k in self._BEAUTY_K)]
+                  and t != "nikia|recommend" and "综艺" not in n
+                  and any(k in n for k in self._BEAUTY_K)]
         sites, order = {}, []
         for t, n in self.CATS:
             pre = t.split("|")[0]
@@ -910,7 +933,7 @@ class Spider(BaseSpider):
         asian.sort(key=prio)
         beauty.sort(key=prio)
         # 筛选排整齐：亚洲/颜值组按站序+名字；站内按最新→亚洲国家→类型→模特频道→搜索
-        _site_rank = {"teenxy": 0, "elitebabes": 1, "beeg": 2, "porntrex": 3,
+        _site_rank = {"aijiao": -1, "teenxy": 0, "elitebabes": 1, "beeg": 2, "porntrex": 3,
                       "xv": 4, "ph": 5, "xnxx": 6, "youporn": 7, "xhamster": 8,
                       "txxx": 9, "hclips": 10, "upornia": 11, "hdzog": 12,
                       "pornzog": 13, "redtube": 14, "tube8": 15, "thumbzilla": 16,
@@ -931,7 +954,7 @@ class Spider(BaseSpider):
             return 2
         for _pre in sites:
             sites[_pre].sort(key=lambda c: (_type_rank(c), c[1]))
-        site_order = ["teenxy", "elitebabes", "beeg", "porntrex", "xv", "ph",
+        site_order = ["aijiao", "teenxy", "elitebabes", "beeg", "porntrex", "xv", "ph",
                       "xnxx", "youporn", "xhamster", "txxx", "hclips", "upornia",
                       "hdzog", "pornzog", "redtube", "tube8", "thumbzilla",
                       "eporner", "pornone", "empflix", "sunporno", "rule34",
@@ -942,10 +965,10 @@ class Spider(BaseSpider):
             asian.sort(key=lambda c, pref=pref: 0 if c[0] == pref else 1)
         # Nikia后亚洲分类顶层直达（不用点筛选），顶层总数控制在40内防滑动卡
         catmap = dict(self.CATS)
-        direct_asian = ["xv|麻豆", "teenxy|asian-porn", "xv|asian model", "xnxx|asian",
-                        "ph|asian", "porntrex|categories/asian", "beeg|asian",
-                        "xv|chinese webcam", "xv|korean girl", "xv|japanese",
-                        "xv|thai", "teenxy|japanese-porn", "elitebabes|asian"]
+        direct_asian = ["aijiao|madouchuanmei", "aijiao|tianmeichuanmei",
+                        "aijiao|tangxin", "aijiao|bingganjiejie", "aijiao|hongkongdoll",
+                        "xv|麻豆", "teenxy|asian-porn", "xv|asian model", "xnxx|asian",
+                        "ph|asian", "xv|chinese webcam", "xv|korean girl", "xv|japanese"]
         groups = [("nikia|recommend", "Nikia·推荐", None)]
         groups += [(t, catmap[t], None) for t in direct_asian if t in catmap]
         groups += [("group|asian", "亚洲·分类", asian),
@@ -1246,9 +1269,17 @@ class Spider(BaseSpider):
     KEEP_MADOU = re.compile(
         r"madou|model\s?media|麻豆|\bMD[-WP]|\bMDCM\b|\bMDX[- ]|\bMDSR\b|\bMKY[- ]|\bMDHT\b|\bMAD[- ]\d|\bBLX[- ]\d",
         re.I)
+    # 传媒/厂牌免费搜索：标题对版才留（天美/糖心Vlog/玩偶姐姐）
+    BRAND_KEEP = {
+        "xv|Jelly Media": re.compile(r"jelly\s?media|天美", re.I),
+        "xnxx|Jelly Media": re.compile(r"jelly\s?media|天美", re.I),
+        "eporner|糖心": re.compile(r"糖心", re.I),
+        "eporner|玩偶姐姐": re.compile(r"玩偶姐姐|hong\s?kong\s?doll", re.I),
+    }
 
     def _apply_filters(self, tid, site, path, vids):
-        if tid in self.MADOU_TIDS:
+        if tid in self.MADOU_TIDS or tid in self.BRAND_KEEP:
+            _keep = self.KEEP_MADOU if tid in self.MADOU_TIDS else self.BRAND_KEEP[tid]
             def _dur_ok(v):
                 r = v.get("vod_remarks") or ""
                 mm = re.search(r"(\d+)\s*min", r)
@@ -1260,7 +1291,7 @@ class Spider(BaseSpider):
                         if mm.group(3) else int(mm.group(1)) * 60 + int(mm.group(2))
                     return sec >= 240
                 return True
-            return [v for v in vids if self.KEEP_MADOU.search(v["vod_name"])
+            return [v for v in vids if _keep.search(v["vod_name"])
                     and "trailer" not in v["vod_name"].lower()
                     and "预告" not in v["vod_name"] and _dur_ok(v)]
         if tid in self.CN_TIDS:
@@ -1278,6 +1309,142 @@ class Spider(BaseSpider):
         if tid == "xv|black stockings":
             return [v for v in vids if "blacked" not in v["vod_name"].lower()]
         return vids
+
+    # ---------- 爱交（国产传媒免费真接：麻豆/天美/糖心/饼干姐姐/玩偶姐姐等） ----------
+    def _aijiao_list(self, page, path):
+        # path=category slug 或 tag:关键词；JSON-LD VideoObject 解析，海报原图不降质
+        if (path or "").startswith("tag:"):
+            base = "https://aijiaox.com/tag/%s/" % quote(path[4:])
+        else:
+            base = "https://aijiaox.com/category/%s/" % quote(path or "madouchuanmei")
+        url = base if page <= 1 else base + "%d/" % page
+        text = self._fetch(url, "https://aijiaox.com/", timeout=8, minlen=5000)
+        # 卡片海报(pic.* AES加密图)与JSON-LD同序；thumbnailUrl域名直连空不用
+        pics = re.findall(r'<img[^>]+(?:data-src|src)="(https://pic\.[^"]+)"', text or "")
+        out = []
+        for i, (name, wurl, pic, dh, dm, ds) in enumerate(re.findall(
+                r'"@type":\s*"VideoObject".*?"name":\s*"([^"]+)".*?"url":\s*"(https://aijiaox\.com/watch/[^"]+)".*?"thumbnailUrl":\s*"([^"]+)".*?"duration":\s*"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?"',
+                text or "", re.S)):
+            sec = int(dh or 0) * 3600 + int(dm or 0) * 60 + int(ds or 0)
+            raw_pic = (pics[i] if i < len(pics) else pic).replace("&amp;", "&")
+            out.append({"vod_id": wurl, "vod_name": self._clean(name),
+                        "vod_pic": self._aijiao_pic(raw_pic),
+                        "vod_remarks": "爱交 %d:%02d" % (sec // 60, sec % 60) if sec else "爱交"})
+        return out
+
+    def _aijiao_pic(self, url):
+        # 海报AES加密，壳子直加载是乱码黑屏：走localProxy解密出原图(320x180实测30KB，画质不动)
+        if hasattr(self, "getProxyUrl"):
+            try:
+                proxy = self.getProxyUrl()
+                if proxy:
+                    sep = "&" if "?" in proxy else "?"
+                    return "%s%surl=%s&type=img" % (
+                        proxy, sep, quote(base64.b64encode(url.encode()).decode()))
+            except Exception:
+                pass
+        return url
+
+    @staticmethod
+    def _aes_cbc_decrypt(data, key=b"f5d965df75336270", iv=b"97b60394abc2fbe1"):
+        # 纯Python AES-128-CBC NoPadding解密(爱交海报)，不依赖Crypto库
+        sbox = list(bytes.fromhex(
+            "637c777bf26b6fc53001672bfed7ab76ca82c97dfa5947f0add4a2af9ca472c0"
+            "b7fd9326363ff7cc34a5e5f171d8311504c723c31896059a071280e2eb27b275"
+            "09832c1a1b6e5aa0523bd6b329e32f8453d100ed20fcb15b6acbbe394a4c58cf"
+            "d0efaafb434d338545f9027f503c9fa851a3408f929d38f5bcb6da2110fff3d2"
+            "cd0c13ec5f974417c4a77e3d645d197360814fdc222a908846eeb814de5e0bdb"
+            "e0323a0a4906245cc2d3ac629195e479e7c8376d8dd54ea96c56f4ea657aae08"
+            "ba78252e1ca6b4c6e8dd741f4bbd8b8a703eb5664803f60e613557b986c11d9e"
+            "e1f8981169d98e949b1e87e9ce5528df8ca1890dbfe6426841992d0fb054bb16"))
+        inv = [0] * 256
+        for i, v in enumerate(sbox):
+            inv[v] = i
+        # key expansion
+        w = list(key)
+        rcon = 1
+        while len(w) < 176:
+            t = w[-4:]
+            if len(w) % 16 == 0:
+                t = [sbox[t[1]] ^ rcon, sbox[t[2]], sbox[t[3]], sbox[t[0]]]
+                rcon = ((rcon << 1) ^ (0x1B if rcon & 0x80 else 0)) & 0xFF
+            for b in t:
+                w.append(w[-16] ^ b)
+        def _mul_table(b):
+            tab = []
+            for a in range(256):
+                r, x, y = 0, a, b
+                while y:
+                    if y & 1:
+                        r ^= x
+                    x = ((x << 1) ^ (0x1B if x & 0x80 else 0)) & 0xFF
+                    y >>= 1
+                tab.append(r)
+            return tab
+        m9, m11, m13, m14 = (_mul_table(b) for b in (9, 11, 13, 14))
+        out = bytearray()
+        prev = list(iv)
+        for off in range(0, len(data) - 15, 16):
+            st = list(data[off:off + 16])
+            for rnd in range(10, 0, -1):
+                rk = w[rnd * 16:rnd * 16 + 16]
+                st = [st[i] ^ rk[i] for i in range(16)]
+                if rnd < 10:  # inv mix columns
+                    for c in range(4):
+                        a0, a1, a2, a3 = st[c * 4:c * 4 + 4]
+                        st[c * 4:c * 4 + 4] = [
+                            m14[a0] ^ m11[a1] ^ m13[a2] ^ m9[a3],
+                            m9[a0] ^ m14[a1] ^ m11[a2] ^ m13[a3],
+                            m13[a0] ^ m9[a1] ^ m14[a2] ^ m11[a3],
+                            m11[a0] ^ m13[a1] ^ m9[a2] ^ m14[a3]]
+                st = [st[((i // 4 - i % 4) % 4) * 4 + i % 4] for i in range(16)]  # inv shift rows
+                st = [inv[b] for b in st]
+            st = [st[i] ^ w[i] ^ prev[i] for i in range(16)]
+            out += bytes(st)
+            prev = list(data[off:off + 16])
+        return bytes(out)
+
+    def _aijiao_play(self, page):
+        # embed小页取video_id(10KB快)，POST playback取签名m3u8；失败重试一次
+        slug = page.rstrip("/").split("/")[-1]
+        text = self._fetch("https://aijiaox.com/embed/%s/" % slug,
+                           "https://aijiaox.com/", timeout=8, minlen=500)
+        mm = re.search(r'data-video_id="(\d+)"', text or "")
+        if not mm:
+            text = self._fetch(page, "https://aijiaox.com/", timeout=8, minlen=5000)
+            mm = re.search(r'data-video_id="(\d+)"', text or "")
+        if not mm:
+            return ""
+        # playback接口慢且偶发断连：3路并发竞速，先成功者胜(详情预解析再提前跑)
+        def _post():
+            sess = self._session(new=True)
+            r = sess.post("https://aijiaox.com/videos/%s/playback" % mm.group(1),
+                          headers={"User-Agent": self.UA, "Referer": page,
+                                   "Content-Type": "application/json",
+                                   "Accept": "application/json",
+                                   "Origin": "https://aijiaox.com"},
+                          data="{}", timeout=(3, 15))
+            data = (r.json() or {}).get("data") or {}
+            return (data.get("streams") or {}).get("main") or ""
+        try:
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+            ex = ThreadPoolExecutor(max_workers=3)
+            futs = [ex.submit(_post) for _ in range(3)]
+            try:
+                for f in as_completed(futs, timeout=16):
+                    try:
+                        url = f.result()
+                    except Exception:
+                        url = ""
+                    if url:
+                        ex.shutdown(wait=False, cancel_futures=True)
+                        return url
+            except Exception:
+                pass
+            ex.shutdown(wait=False, cancel_futures=True)
+        except Exception:
+            pass
+        return ""
 
     def _category_once(self, tid, page):
         tid = tid or "teenxy|search/Nikia"
@@ -1369,6 +1536,8 @@ class Spider(BaseSpider):
                     vids = self._txxx_list(page, asian=True, host=h, label=label)
                 else:
                     vids = self._txxx_list(page, key=path, host=h, label=label)
+            elif site == "aijiao":
+                vids = self._aijiao_list(page, path)
             elif site == "beeg":
                 vids = self._beeg_list(page, path or "index")
             elif site == "cb":
@@ -1470,6 +1639,8 @@ class Spider(BaseSpider):
             if text and "custom=1" in text:
                 return [("高清", "720")]
             return [("720P", "720"), ("流畅360P", "360")]
+        if "aijiaox.com" in p:
+            return [("正片", "720")]  # 爱交单档正片，不虚标分辨率
         if any(h in p for h in ("pornhub.com", "porntrex.com", "youporn.com", "tube8.com",
                                 "pornone.com", "empflix.com", "rule34video.com",
                                 "xvideos.com", "xnxx.com", "xhamster.com")) \
@@ -1527,7 +1698,7 @@ class Spider(BaseSpider):
                 pass
         lines = self._quality_lines(page, page_text)
         _site = ""
-        for _h, _n in (("teenxy.com", "TEENXY"), ("xvideos.com", "XVideos"),
+        for _h, _n in (("aijiaox.com", "爱交"), ("teenxy.com", "TEENXY"), ("xvideos.com", "XVideos"),
                        ("xnxx.com", "XNXX"), ("pornhub.com", "Pornhub"),
                        ("porntrex.com", "Porntrex"), ("youporn.com", "YouPorn"),
                        ("redtube.com", "RedTube"), ("tube8.com", "Tube8"),
@@ -1600,6 +1771,7 @@ class Spider(BaseSpider):
             return self._parse_teenxy(text)
 
         jobs = [
+            lambda: self._aijiao_list(spage, "tag:" + key),
             job_teenxy,
             lambda: self._parse_xv(self._fetch(
                 "https://www.xvideos.com/?k=%s&p=%d" % (quote(key), spage - 1),
@@ -1844,6 +2016,10 @@ class Spider(BaseSpider):
                 u = self._teenxy_play(page, quality)
                 if u:
                     return ok(u)
+            elif "aijiaox.com" in page:
+                u = self._aijiao_play(page)
+                if u:
+                    return ok(u, {"User-Agent": self.UA, "Referer": "https://aijiaox.com/"})
         except Exception:
             pass
         if page.startswith(("beeg|", "cb|", "sc|")):
@@ -2514,6 +2690,16 @@ class Spider(BaseSpider):
                 param = {k: v[0] for k, v in parse_qs(param).items()}
             param = param or {}
             url = base64.b64decode(param.get("url") or "").decode()
+            if param.get("type") == "img":  # 爱交海报AES解密出原图
+                sess = self._session()
+                r = sess.get(url, headers={"User-Agent": self.UA,
+                                           "Referer": "https://aijiaox.com/"}, timeout=10)
+                plain = self._aes_cbc_decrypt(r.content)
+                if plain[:2] == b"\xff\xd8":
+                    return [200, "image/jpeg", plain]
+                if plain[:4] == b"RIFF":
+                    return [200, "image/webp", plain]
+                return [502, "text/plain", "img decrypt fail"]
             pkey = param.get("pkey") or ""
             pdkey = self.SC_KEY_MAP.get(pkey)
             if not url or not pdkey:
@@ -2632,8 +2818,10 @@ class Spider(BaseSpider):
             # 不再先热身抓首页(白等一跳)，小页也解析
             text = self._fetch(url, host + "/", ua=self.UA, tries=2, minlen=3000)
             items = self._parse_tube(text, site)
-            if not items and key and not key.startswith(("tag:", "cat:")):
-                text = self._fetch("https://www.eporner.com/search/%s/%d/" % (quote(key), page),
+            if not items:
+                # 年龄墙/限流时tag/cat/首页路径空：换search路径兜底(实测search能出片)
+                kw = (key or "new").split(":", 1)[-1]
+                text = self._fetch("https://www.eporner.com/search/%s/%d/" % (quote(kw), page),
                                    host + "/", ua=self.UA, tries=2, minlen=3000)
                 items = self._parse_tube(text, site)
             return items
