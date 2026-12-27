@@ -1,6 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-# TVBox / 影视壳子 Python 源：鲍鱼tv3.0（tvbox136）
+# TVBox / 影视壳子 Python 源：鲍鱼tv3.0（tvbox137）
+# tv137: 顶层排序改Nikia·推荐/TEENXY/亚洲·分类(老板定)，左边分类明确；xHamster无m3u8时mp4回退取最高档不拿144p冒充。
 # tv136: TEENXY站顶层靠前显示(Nikia·推荐/亚洲·分类/TEENXY/颜值高/爱交/其余站)，其他不动。
 # tv134: 亚洲筛选按老板图里顺序排(121类逐个核对都在，爱交传媒等25类排后面)，TEENXY国家不动。
 # tv133: 顶层改ReelFlow式少标签(Nikia·推荐/亚洲·分类/颜值高+25站名)，点筛选出全名分类小标签；TEENXY国家带国旗在TEENXY筛选最前面顺序不动。
@@ -1127,10 +1128,10 @@ class Spider(BaseSpider):
         # ReelFlow式顶层少标签：Nikia·推荐/亚洲·分类/颜值高 + 25个站名；
         # 具体分类全在筛选小标签里，顶层不再塞95个长列表，滑动不卡。
         # 亚洲筛选分类都加上：各站亚洲/日本/韩国/中国/泰国等146类全进筛选小标签
-        # 老板要求TEENXY站上面显示：Nikia·推荐/亚洲·分类/TEENXY靠前，颜值高/爱交随后，其余站顺序不动
+        # 老板排序：Nikia·推荐/TEENXY/亚洲·分类，颜值高/爱交随后，其余站顺序不动；左边小窗分类明确
         groups = [("nikia|recommend", "Nikia·推荐", None),
-                  ("group|asian", "亚洲·分类", asian),
                   ("group|site:teenxy", sites["teenxy"][0][1].split("·")[0], sites["teenxy"]),
+                  ("group|asian", "亚洲·分类", asian),
                   ("group|beauty", "颜值高·粉嫩身材好", beauty),
                   ("group|site:aijiao", sites["aijiao"][0][1].split("·")[0], sites["aijiao"])]
         for pre in order:
@@ -1847,9 +1848,8 @@ class Spider(BaseSpider):
             if "mp4_sd" in text or "mp4_low" in text:
                 return [("标清", "480")]
         if text and "xhamster.com" in p:
-            _mm = re.search(r"multi=([^\"']+)", text.replace("\\/", "/"))
-            hs = [int(x) for x in re.findall(r":(\d+)p", _mm.group(1))] if _mm else \
-                [int(x) for x in re.findall(r":(\d+)p:", text)]
+            _multis = re.findall(r"multi=([^\"]+)", text.replace("\\/", "/"))
+            hs = [int(x) for _mm in _multis for x in re.findall(r":(\d+)p", _mm)]  # 只认本片multi档，不扫推荐区虚标1080
             if hs:
                 lines = [("%dP" % h, str(h)) for h in sorted(set(hs), reverse=True)
                          if h in (1080, 720, 480, 360)]
@@ -2353,7 +2353,20 @@ class Spider(BaseSpider):
             return master
         mp4 = re.findall(r"https://video[^\"']*\.xhcdn\.com/[^\"']+\.mp4[^\"']*", text)
         mp4 = [u for u in mp4 if "trailer" not in u.lower() and "thumb" not in u.lower()]
-        return mp4[0] if mp4 else ""
+        if not mp4:
+            return ""
+        def _h(u):
+            mm = re.search(r"(\d+)p\.h264\.mp4|/(\d+)p\.mp4", u)
+            return int(mm.group(1) or mm.group(2)) if mm else 0
+        mp4 = sorted(set(mp4), key=_h, reverse=True)  # 回退取最高档，不拿144p冒充1080
+        try:
+            want = int(quality)
+        except Exception:
+            want = 1080
+        for u in mp4:
+            if _h(u) <= want:
+                return u
+        return mp4[-1]
 
 
     def _resolve_getfile(self, page, extract):
