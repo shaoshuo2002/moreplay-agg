@@ -1,4 +1,4 @@
-# 鲍鱼tv4.0 tvbox146
+# 鲍鱼tv4.0 tvbox147
 import base64
 import hashlib
 import html as html_lib
@@ -2831,14 +2831,19 @@ class Spider(BaseSpider):
         return master
     def _cb_list(self, page, kind):
         def _rooms(params):
-            raw = self._fetch("https://chaturbate.com/api/ts/roomlist/room-list/?" + params,
-                              "https://chaturbate.com/", tries=1, timeout=3, headers={
-                                  "Accept": "application/json",
-                                  "X-Requested-With": "XMLHttpRequest"})
-            try:
-                return json.loads(raw).get("rooms") or []
-            except Exception:
-                return []
+            # tv147: chaturbate.com列表403(Cloudflare),镜像zh/global/cb.xxx实测200出rooms,顺序兜底
+            for _host in ("zh.chaturbate.com", "chaturbate.global", "cb.xxx", "chaturbate.com"):
+                raw = self._fetch("https://%s/api/ts/roomlist/room-list/?" % _host + params,
+                                  "https://%s/" % _host, tries=1, timeout=4, headers={
+                                      "Accept": "application/json",
+                                      "X-Requested-With": "XMLHttpRequest"})
+                try:
+                    _r = json.loads(raw).get("rooms") or []
+                except Exception:
+                    _r = []
+                if _r:
+                    return _r
+            return []
         if kind == "chinese" and page > 1:
             return []
         if kind == "chinese":
@@ -2904,7 +2909,16 @@ class Spider(BaseSpider):
         try:
             data = json.loads(raw)
         except Exception:
-            return ""
+            data = {}
+        if not data.get("url"):
+            raw = self._fetch("https://chaturbate.global/get_edge_hls_url_ajax/",
+                              "https://chaturbate.global/%s/" % user, tries=1, timeout=8,
+                              data={"room_slug": user},
+                              headers={"X-Requested-With": "XMLHttpRequest"})
+            try:
+                data = json.loads(raw)
+            except Exception:
+                return ""
         master = data.get("url") or ""
         if master and ".m3u8" in master:
             mtext = self._fetch(master, "https://chaturbate.com/", timeout=3)
