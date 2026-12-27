@@ -1,0 +1,14 @@
+{
+  "spider": "",
+  "sites": [
+    {
+      "key": "baoyu",
+      "name": "鲍鱼影视tv128",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@fe0ea419f2c7074c227d7d527c73581d42a39f17/%E9%B2%8D%E9%B1%BC%E5%BD%B1%E8%A7%86.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    }
+  ]
+}
