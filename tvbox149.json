@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "api": "https://cdn.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@a8632c67a18c0e3000325e369f3a0bd87a12a92e/%E9%B2%8D%E9%B1%BC%E5%BD%B1%E8%A7%86.py",
+      "filterable": 1,
+      "key": "baoyu",
+      "name": "鲍鱼tv4.0",
+      "quickSearch": 1,
+      "searchable": 1,
+      "type": 3
+    }
+  ],
+  "spider": ""
+}
