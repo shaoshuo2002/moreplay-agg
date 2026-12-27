@@ -34,6 +34,11 @@ class Spider(BaseSpider):
         "Referer": "https://teenxy.com/",
     }
     CATS = [
+        ("xv|chinese camgirl", "糖心"),
+        ("xv|chinese model", "天美"),
+        ("xv|chinese model pink", "蜜桃"),
+        ("xv|chinese camgirl", "星空"),
+        ("xv|chinese", "91制片厂"),
         ("teenxy|search/Nikia", "TEENXY·Nikia"),
         ("teenxy|asian-porn", "TEENXY·亚洲"),
         ("teenxy|russian-porno", "TEENXY·俄罗斯"),
@@ -170,7 +175,6 @@ class Spider(BaseSpider):
         ("xv|mutual masturbation", "XVideos·互相自慰"),
         ("xv|chaturbate", "XVideos·Chaturbate直播回放"),
         ("xv|asian camgirl goddess", "XVideos·亚洲主播女神"),
-        ("xv|chinese camgirl", "糖心"),
         ("xv|chinese model pink", "XVideos·苏畅主播"),
         ("xv|stripchat asian goddess", "Stripchat"),
         ("xv|puffy pink pussy hd", "XVideos·馒头"),
@@ -190,10 +194,6 @@ class Spider(BaseSpider):
         ("porntrex|categories/shemale", "Porntrex·人妖"),
         ("ph|mv", "Pornhub·热门漂亮"),
         ("ph|asian", "Pornhub·亚洲"),
-        ("xv|chinese model", "天美"),
-        ("xv|chinese model pink", "蜜桃"),
-        ("xv|chinese camgirl", "星空"),
-        ("xv|chinese", "91制片厂"),
 
     ]
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
