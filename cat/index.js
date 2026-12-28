@@ -69,7 +69,7 @@ function reqRaw(url,opt,redirects){
           reqOpts.hostname=pu.hostname; reqOpts.port=+pu.port||3128; reqOpts.path=u.toString();
           if(pu.username) headers['Proxy-Authorization']='Basic '+Buffer.from(decodeURIComponent(pu.username)+':'+decodeURIComponent(pu.password||'')).toString('base64');
         } else {
-          reqOpts.agent=new https.Agent({keepAlive:false});
+          reqOpts.agent=globalThis.__baoyuAgent||(globalThis.__baoyuAgent=new https.Agent({keepAlive:true,maxSockets:8}));  // tv165猫源:连接复用同出口IP,KVS令牌绑IP防403
           reqOpts.agent.createConnection=(o,cb)=>{
             let done=false;
             const sock=require('node:net').connect(+pu.port||3128,pu.hostname,()=>{
@@ -1568,11 +1568,11 @@ async function txxxDirect(page){
   return embedDirect(hm[1],m[1]);
 }
 async function porntrexPlay(page,quality){
-  for(let t=0;t<2;t++){
-    const jar=newJar();
+  for(let t=0;t<1;t++){
+    const jar='main';  // tv165猫源:与fetchRace同main jar,令牌绑session
     try{
       let text;
-      if(t===0) text=await fetchRace(page,'https://www.porntrex.com/',{marker:'get_file',minlen:2000,n:2});
+      if(t===0){ const _pr=await reqRaw(page,{referer:'https://www.porntrex.com/',jar,timeout:4}); text=_pr.text||''; if(!text.includes('get_file')) text=await fetchRace(page,'https://www.porntrex.com/',{marker:'get_file',minlen:2000,n:2}); }  // tv165猫源:同jar防403
       else { const r=await reqRaw(page,{referer:'https://www.porntrex.com/',jar,timeout:4}); text=r.text||''; }
       text=String(text||'').replace(/\\\//g,'/').replace(/&amp;/g,'&');
       const mp4=[...text.matchAll(/https?:\/\/[^\s"'<>]+\.mp4[^\s"'<>]*/g)].map(m=>m[0].split(' ')[0].replace(/^["']|["']$/g,'')).filter(u=>!u.toLowerCase().includes('preview')&&u.includes('get_file'));
@@ -1582,24 +1582,21 @@ async function porntrexPlay(page,quality){
       if(!pick) pick=mp4[mp4.length-1];
       const rr=await reqRaw(pick,{referer:page,jar,timeout:4,headers:{Range:'bytes=0-1023'}});
       if((rr.status===200||rr.status===206)&&rr.url.startsWith('http')) return rr.url;
+      return pick;  // tv165猫源:验证跳链失败也给get_file,播放器带header跟跳,不等21秒parse1
     }catch(e){}
   }
   return '';
 }
 async function teenxyPlay(page){
-  const headers={'User-Agent':UA,Referer:page,'Accept-Language':'zh-CN,zh;q=0.9,en;q=0.8'};
   for(let t=0;t<2;t++){
-    const jar=newJar();
     try{
-      let text=String(await fetchRace(page,page,{marker:'get_file',timeout:3})||'').replace(/\\\//g,'/').replace(/&amp;/g,'&');
+      const _pr=await reqRaw(page,{referer:page,jar:'main',timeout:4});
+      let text=String(_pr.text||'');
+      if(!text.includes('get_file')) text=String(await fetchRace(page,page,{marker:'get_file',timeout:3})||'');
+      text=text.split('\\/').join('/').replace(/&amp;/g,'&');
       const cands=[...text.matchAll(/["']([^"']*get_file[^"']*)["']/g)].map(m=>new URL(m[1],HOST+'/').toString()).filter(u=>!u.toLowerCase().includes('preview'));
       if(!cands.length) continue;
-      const mr=await reqRaw(cands[0],{headers,jar,timeout:3});
-      if((mr.text||'').includes('#EXTM3U')){
-        if(mr.text.includes('#EXT-X-STREAM-INF')) cachePut('master|'+mr.url,mr.text);
-        return mr.url;
-      }
-      if(mr.url.includes('.mp4')) return mr.url;
+      return proxyUrl('hls',cands[0],'&ref='+encodeURIComponent(b64e(page)));
     }catch(e){}
   }
   return '';
@@ -1844,7 +1841,7 @@ async function playerContent(flag,id){
     else if(page.startsWith('http')) url=await directUrl(page,quality);
   }catch(e){ url=''; }
   if(url){
-    const out={parse:0,url,header:{'User-Agent':ua,Referer:referer}};
+    const _fmt=(url.includes('.m3u8')||url.includes('media=hls')||url.includes('get_file')||url.includes('/proxy/hls'))?'application/vnd.apple.mpegurl':(url.includes('.mp4')?'video/mp4':undefined); const out={parse:0,url,header:{'User-Agent':ua,Referer:referer},format:_fmt};  // tv165猫源:HLS伪装mp4后缀须标format否则播放器当mp4播不了
     cachePut(ck,out); return out;
   }
   if(page.startsWith('http'))
@@ -1882,6 +1879,24 @@ async function handleProxy(kind,params,res){
     const ct=await picFetch(url,kind==='img');
     if(ct&&ct.status===200){ res.writeHead(200,{'Content-Type':ct.type,'Content-Length':ct.buffer.length,'Cache-Control':'public, max-age=604800','Access-Control-Allow-Origin':'*'}); return res.end(ct.buffer); }
     res.writeHead(302,{Location:url}); return res.end();
+  }
+  if(kind==='hls'){
+    let ref=''; try{ ref=Buffer.from(params.get('ref')||'','base64').toString('utf8'); }catch(e){}
+    let mr=await reqRaw(url,{referer:ref||url,jar:'main',timeout:6});
+    if(!(mr.text||'').includes('#EXTM3U')&&ref){
+      const pr=await reqRaw(ref,{referer:ref,jar:'main',timeout:4});
+      const pt=String(pr.text||'').split('\\/').join('/');
+      const cands=[...pt.matchAll(/["']([^"']*get_file[^"']*)["']/g)].map(m=>new URL(m[1],'https://teenxy.com/').toString()).filter(u=>!u.toLowerCase().includes('preview'));
+      if(cands.length) mr=await reqRaw(cands[0],{referer:ref,jar:'main',timeout:6});
+    }
+    const text=mr.text||'';
+    if(text.includes('#EXTM3U')){
+      const body=Buffer.from(text,'utf8');
+      res.writeHead(200,{'Content-Type':'application/vnd.apple.mpegurl','Content-Length':body.length,'Access-Control-Allow-Origin':'*'});
+      return res.end(body);
+    }
+    if(mr.url&&mr.url!==url){ res.writeHead(302,{Location:mr.url}); return res.end(); }
+    res.writeHead(mr.status||502); return res.end();
   }
   if(kind==='cb'){
     const q=params.get('q')||'720';
