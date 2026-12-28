@@ -1062,6 +1062,11 @@ class Spider(BaseSpider):
                 _nvids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2], "vod_remarks": i[3]} for i in list(_nikia)]
                 if _nvids:
                     self._shrink_list(_nvids, prio=1)
+                # tv165切换秒加载:首页齐后后台预抓全部顶层分组预置海报(34组x8),切换时已缓存整页秒出
+                for _gi, (_gid, _gitems) in enumerate((_preset.get("groups") or {}).items()):
+                    _gvids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2], "vod_remarks": i[3]} for i in list(_gitems or [])]
+                    if _gvids:
+                        self._shrink_list(_gvids, prio=1 if _gi < 10 else 2)  # tv165:前10组优先,余下低优先不抢起播带宽
                 import threading as _t
                 _t.Event().wait(2.5)  # 首页海报独占带宽先齐,后台刷新/预热延后
                 self._home_list(); self._prefetch_top()
@@ -1151,7 +1156,7 @@ class Spider(BaseSpider):
             or any(h in vid for h in ("hclips.com", "upornia.com", "hdzog.com", "empflix.com",
                                       "pornzog.com", "porndig.com", "txxx.com", "teenxy.com",
                                       "sexvid.xxx"))
-    def _preset_items(self, items, wait=2.2, full=False):
+    def _preset_items(self, items, wait=1.6, full=False):  # tv165切换:预算1.6秒,预热命中秒出
         vids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2],
                  "vod_remarks": "EliteBabes 预览4分钟" if "elitebabes.com" in str(i[0]) else i[3]} for i in (items or [])]  # tv158:预置Elite标预览
         vids = [v for v in vids if not self._is_short(v)]  # tv163:预置首屏也剔短片/封顶(首页预置无短片不受影响)
@@ -1483,7 +1488,7 @@ class Spider(BaseSpider):
                 else j in Spider._pic_bytes)]
             if _miss:  # tv156:没齐的缺图最高优先重排再等一轮,首页整页齐
                 self._pic_enqueue(_miss, prio=0)
-                self._pic_wait(_miss, 2.5 if full else 1.2, full=full)  # tv165:首页缺图再等一轮全齐
+                self._pic_wait(_miss, 2.5 if full else 0.8, full=full)  # tv165:首页缺图再等一轮全齐
         return out
     def _clean(self, s):
         return html_lib.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
