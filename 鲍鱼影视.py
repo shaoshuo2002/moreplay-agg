@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# tv160加站javtiful+123av:老板选加两站粉嫩日本女优正片。实测javtiful分类/女优/搜索页23-24条/页、海报512x288、POST /video/id/playback带ticket换720p单档mp4(302跳R2,ffprobe1280x720/7439秒正片);123av分类/女优/搜索12条/页、海报icdn s720档720x484、详情embed换/stream?id=出m3u8单档1280x720(分片总时长10518秒正片,播放须带embed Referer否则CF拦)。两站分类排现有688后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组+筛选跟前面站一样,画质720单档如实标,搜索并入全站搜索。现有资源/排序/首页秒进不动。
 # tv159泰国补量+薄分类:老板截图问TEENXY泰国就这点视频吗。实测官网search/thai只有1页39条、标题含Thai过滤27条,第2页404;20个多关键词(thailand/thai girl/babe/beauty/may thai等)全是27子集零新增,官网泰国真总量就27。补:TEENXY泰国搜索改跨站泰国合并池(TEENXY27优先+XV/XNXX/PH/Beeg/Eporner/PornOne/TXXX/HClips/Upornia/HDZog/YouPorn/RedTube/Tube8/Thumbzilla/SunPorno/EmpFlix泰国搜索各1-3页,标题必须含thai/thailand/泰文才收不混其他国家,同名去重,备注标站名)。全688分类扫薄(低并发重扫假空):真一页薄=TEENXY冷门国家合并池1-15条(哈萨克/斯里兰卡/白俄/斯洛伐克/丹麦/阿富汗各1,土耳其/瑞典/古巴/爱尔兰/南非/波多黎各各2,菲律宾/越南/澳大利亚各3等,官网扩词实测零增益如实),精选搜索扩词补量:泰国精选12->23/中国精选12->16/英国精选11->22/日本精选25->48/俄罗斯精选16->37(加girl/model/amateur/may thai等词)。分类688左边排序/三档线/正片时长/海报整页齐/首页秒进不动。
 # tv158假片换正片:老板反馈部分视频就4分钟+截图EliteBabes总时长4:00带SEXART水印。全站逐个抽样3条ffprobe实测:EliteBabes全237-241秒=官网4分钟预览(正片MetArt/SexArt付费,改档403攻不破)如实标预览4分钟不冒充;HClips/Upornia/HDZog最新池95%恰7:59-8:00封顶短片(官网API实测)换most-commented正片池+剔封顶条,亚洲/搜索剔封顶留正片;EmpFlix/PornZog个别8:00封顶剔除;2分钟内短上传剔除(Rule34/直播保留);时长备注截断12字改24字。其他站实测正片:TEENXY9:59-17:35/爱交25-46分/Porntrex24-46分/XV10-16分/XNXX13-23分/PH9-25分/YP12-15分/RedTube13-17分/Beeg25-34分/Eporner8-45分/SunPorno23-28分/PornOne8-30分/TXXX5-19分真时长/xHamster6-8分官网短上传。分类688左边排序/三档线/海报整页齐/首页秒进不动。
 # tv157画质线路显示+Nikia海报单攻:老板真机156没看见画质选择(截图Nikia TEENXY只有720P一条,官网最高720单线本对)+Nikia海报慢。实测详情多线站格式在(Pornhub/Beeg/EmpFlix三线$$$),修:线路名简化纯720P/1080P/480P(去站名前缀·,防壳子不认),TEENXY加360P省流线(master360/720真档)、XVideos/XNXX加360P省流(最高480),详情remarks/content标明可选线路;单线站如实:KVS正片单档720/SunPorno480单档/爱交正片单档。Nikia慢因实锤:_preset_refresh后台28路抓合并池抢带宽/连接,海报预取饿死(冷测3.44秒0/8缓存,关刷新1.29秒8/8);修刷新延后4秒+降后台优先级,init同时预取首页+Nikia预置海报,海报首抓超时放宽(2,3)。分类688左边排序/资源/海报画质不动。
@@ -742,6 +743,64 @@ class Spider(BaseSpider):
         ('redtube|model/eva+elfie', 'RedTube·模特·Eva Elfie'),
         ('pornzog|model/eva-elfie', 'PornZog·模特·Eva Elfie'),
         ('eporner|eva elfie', 'Eporner·Eva Elfie搜索'),
+        # tv160新站javtiful(粉嫩日本女优,排现有688后面)
+        ('javtiful|videos', 'Javtiful·日本全部最新'),
+        ('javtiful|videos?sort=most_viewed', 'Javtiful·日本热门'),
+        ('javtiful|videos?sort=most_liked', 'Javtiful·日本精选'),
+        ('javtiful|category/beautiful-girl', 'Javtiful·日本美女粉嫩'),
+        ('javtiful|category/big-tits', 'Javtiful·日本大胸'),
+        ('javtiful|category/chinese-av', 'Javtiful·中国'),
+        ('javtiful|category/cosplay', 'Javtiful·日本Cosplay'),
+        ('javtiful|category/amateur', 'Javtiful·日本素人'),
+        ('javtiful|category/office-lady', 'Javtiful·日本OL'),
+        ('javtiful|category/nurse', 'Javtiful·日本护士'),
+        ('javtiful|category/drama', 'Javtiful·日本剧情'),
+        ('javtiful|category/affair', 'Javtiful·日本出轨'),
+        ('javtiful|category/married-woman', 'Javtiful·日本人妻'),
+        ('javtiful|category/milf', 'Javtiful·日本熟女'),
+        ('javtiful|category/female-boss', 'Javtiful·日本女上司'),
+        ('javtiful|category/mature-woman', 'Javtiful·日本成熟女人'),
+        ('javtiful|actress/hatano-yui', 'Javtiful·女优·波多野结衣'),
+        ('javtiful|actress/iioka-kanako', 'Javtiful·女优·饭冈加奈子'),
+        ('javtiful|actress/misono-waka', 'Javtiful·女优·美园和花'),
+        ('javtiful|actress/yayoi-mizuki', 'Javtiful·女优·弥生美月'),
+        ('javtiful|actress/minatsuki-hikaru', 'Javtiful·女优·皆月光'),
+        ('javtiful|actress/hanazawa-himari', 'Javtiful·女优·花泽日葵'),
+        ('javtiful|actress/tenma-yui', 'Javtiful·女优·天马唯'),
+        ('javtiful|actress/kitano-mina', 'Javtiful·女优·北野未奈'),
+        ('javtiful|actress/kuramoto-sumire', 'Javtiful·女优·仓本菫'),
+        ('javtiful|actress/shinoda-yuu', 'Javtiful·女优·筱田优'),
+        ('javtiful|actress/julia', 'Javtiful·女优·Julia'),
+        ('javtiful|actress/hamasaki-mao', 'Javtiful·女优·滨崎真绪'),
+        # tv160新站123av(粉嫩日本女优,排javtiful后面)
+        ('av123|all', '123AV·日本全部最新'),
+        ('av123|hot', '123AV·日本热门'),
+        ('av123|all?sort=week', '123AV·日本周榜'),
+        ('av123|genres/beautiful-girl', '123AV·日本美女粉嫩'),
+        ('av123|genres/slender', '123AV·日本身材苗条'),
+        ('av123|genres/shaved-pussy', '123AV·日本白虎粉嫩'),
+        ('av123|genres/big-tits', '123AV·日本大胸'),
+        ('av123|genres/beautiful-breasts', '123AV·日本美乳'),
+        ('av123|genres/big-ass', '123AV·日本美臀'),
+        ('av123|genres/solowork', '123AV·日本自慰单人'),
+        ('av123|genres/squirting', '123AV·日本喷水'),
+        ('av123|genres/creampie', '123AV·日本中出'),
+        ('av123|genres/amateur', '123AV·日本素人'),
+        ('av123|genres/high-vision', '123AV·日本高画质'),
+        ('av123|genres/drama', '123AV·日本剧情'),
+        ('av123|genres/older-sister', '123AV·日本姐姐'),
+        ('av123|makers/s-cute', '123AV·日本S-Cute粉嫩'),
+        ('av123|actresses/yua-mikami', '123AV·女优·三上悠亚'),
+        ('av123|actresses/yui-hatano', '123AV·女优·波多野结衣'),
+        ('av123|actresses/shinoda-yu', '123AV·女优·筱田优'),
+        ('av123|actresses/hibiki-ohtsuki', '123AV·女优·大槻响'),
+        ('av123|actresses/hamazaki-mao', '123AV·女优·滨崎真绪'),
+        ('av123|actresses/ichika-matsumoto', '123AV·女优·松本一香'),
+        ('av123|actresses/aika', '123AV·女优·Aika'),
+        ('av123|actresses/kaede-karen', '123AV·女优·枫可怜'),
+        ('av123|actresses/mina-kitano', '123AV·女优·北野未奈'),
+        ('av123|actresses/miu-shiramine', '123AV·女优·白峰美羽'),
+        ('av123|actresses/nagi-hikaru', '123AV·女优·凪光'),
     ]
     CATS = _sort_cats(CATS)
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
@@ -1020,7 +1079,8 @@ class Spider(BaseSpider):
                 ("elitebabes", "https://www.elitebabes.com/"), ("externulls", "https://beeg.com/"),
                 ("xhcdn", "https://xhamster.com/"), ("xvideos-cdn", "https://www.xvideos.com/"),
                 ("xnxx-cdn", "https://www.xnxx.com/"), ("strpst", "https://stripchat.com/"),
-                ("rule34video", "https://rule34video.com/"))
+                ("rule34video", "https://rule34video.com/"), ("javtiful.com", "https://javtiful.com/"),
+                ("123av.me", "https://123av.com/"), ("123av.com", "https://123av.com/"))
         for _h, _r in _map:
             if _h in url:
                 if _r:
@@ -1391,7 +1451,7 @@ class Spider(BaseSpider):
                       "txxx": 9, "hclips": 10, "upornia": 11, "hdzog": 12,
                       "pornzog": 13, "redtube": 14, "tube8": 15, "thumbzilla": 16,
                       "eporner": 17, "pornone": 18, "empflix": 19, "sunporno": 20,
-                      "rule34": 21, "cb": 22, "sc": 23}
+                      "rule34": 21, "cb": 22, "sc": 23, "javtiful": 24, "av123": 25}
         _asian_order = ['XVideos·亚洲大长腿', 'XVideos·亚洲特写搜索', 'XVideos·亚洲主播女神搜索', 'TEENXY·亚洲', 'TEENXY·日本', 'TEENXY·中国搜索', 'TEENXY·泰国搜索', 'TEENXY·韩国搜索', 'EliteBabes·亚洲搜索', 'EliteBabes·韩国搜索', 'EliteBabes·中国搜索', 'Beeg·亚洲', 'Beeg·日本', 'Beeg·韩国', 'Beeg·中国', 'Beeg·泰国', 'Porntrex·亚洲', 'Porntrex·日本', 'XVideos·中国网红搜索', 'XVideos·探花搜索', 'XVideos·糖心搜索', 'XVideos·天美免费搜索', 'XVideos·蜜桃搜索', 'XVideos·91制片厂搜索', 'XVideos·韩国', 'XVideos·日本', 'XVideos·泰国', 'XVideos·越南', 'XVideos·菲律宾', 'XVideos·印尼', 'XVideos·马来西亚', 'XVideos·台湾', 'XVideos·香港', 'XVideos·亚洲', 'Pornhub·亚洲', 'Pornhub·日本', 'Pornhub·韩国', 'Pornhub·中国', 'Pornhub·泰国', 'XNXX·亚洲', 'XNXX·日本', 'XNXX·韩国', 'XNXX·中国', 'XNXX·泰国', 'YouPorn·亚洲', 'RedTube·亚洲', 'Tube8·亚洲', 'Eporner·亚洲', 'PornOne·亚洲', 'xHamster·亚洲', 'TXXX·亚洲', 'SunPorno·亚洲', 'PornZog·亚洲', 'Rule34Video·亚洲', 'HClips·亚洲', 'Upornia·亚洲', 'HDZog·亚洲', 'YouPorn·日本', 'YouPorn·韩国', 'RedTube·日本', 'RedTube·韩国', 'Tube8·日本', 'Tube8·韩国', 'Eporner·日本', 'Eporner·韩国', 'PornOne·日本', 'PornOne·韩国', 'xHamster·日本', 'xHamster·韩国', 'TXXX·日本', 'TXXX·韩国', 'PornZog·日本', 'PornZog·韩国', 'Rule34Video·日本', 'Rule34Video·韩国', 'HClips·日本', 'HClips·韩国', 'Upornia·日本', 'Upornia·韩国', 'HDZog·日本', 'HDZog·韩国', 'Thumbzilla·亚洲', 'Thumbzilla·日本', 'Thumbzilla·韩国', 'SunPorno·日本', 'SunPorno·韩国', 'EmpFlix·亚洲', 'EmpFlix·日本', 'EmpFlix·韩国', 'Chaturbate·直播·亚洲', 'Chaturbate·直播·亚洲女', 'Chaturbate·直播·中国', 'Stripchat·直播·中国', 'Stripchat·直播·亚洲', 'YouPorn·泰国', 'RedTube·中国', 'RedTube·泰国', 'Tube8·中国', 'Tube8·泰国', 'Thumbzilla·中国', 'Thumbzilla·泰国', 'Eporner·中国', 'Eporner·泰国', 'Eporner·菲律宾', 'PornOne·中国', 'PornOne·泰国', 'xHamster·中国', 'SunPorno·中国', 'SunPorno·泰国', 'EmpFlix·中国', 'EmpFlix·泰国', 'PornZog·中国', 'PornZog·泰国', 'TXXX·中国', 'TXXX·泰国', 'HClips·中国', 'HClips·泰国', 'Upornia·中国', 'Upornia·泰国', 'HDZog·中国', 'HDZog·泰国']
         def _norm_name(n):
             return re.sub(r'[\U0001F1E6-\U0001F1FF]{2}|🌏|🌎|🌍|🌙', '', n)
@@ -1436,7 +1496,7 @@ class Spider(BaseSpider):
                       "xnxx", "youporn", "xhamster", "txxx", "hclips", "upornia",
                       "hdzog", "pornzog", "redtube", "tube8", "thumbzilla",
                       "eporner", "pornone", "empflix", "sunporno", "rule34",
-                      "cb", "sc"]
+                      "cb", "sc", "javtiful", "av123"]
         order.sort(key=lambda pre: site_order.index(pre) if pre in site_order else 99)
         groups = [("nikia|recommend", "Nikia·推荐", None),
                   ("group|site:teenxy", sites["teenxy"][0][1].split("·")[0], sites["teenxy"]),
@@ -2276,6 +2336,10 @@ class Spider(BaseSpider):
                     vids = self._tube_list(site, page)
                 else:
                     vids = self._tube_list(site, page, key=path)
+            elif site == "javtiful":
+                vids = self._javtiful_list(page, path)
+            elif site == "av123":
+                vids = self._av123_list(page, path)
             elif tid == "teenxy|search/thai":
                 # tv159:官网泰国搜索只有1页27条(多关键词零新增),跨站合并泰国真内容补量。
                 # 标题必须含thai/thailand/泰文才收,不混其他国家;TEENXY优先,备注标站名。
@@ -2418,6 +2482,8 @@ class Spider(BaseSpider):
             return [("720P", "720"), ("360P省流", "360")]  # TEENXY官网master实测360/720,最高720无1080/480
         if "elitebabes.com" in p:
             return [("720P预览4分钟", "720"), ("360P预览", "360")]  # tv158:官网全4分钟预览(正片付费)如实标
+        if "javtiful.com" in p or "123av.com" in p:
+            return [("720P", "720")]  # tv160:两站官网实测720单档正片,无1080/480不虚标
         if "eporner.com" in p:
             return [("720P", "720"), ("480P", "480")]  # 官网labels最高720p
         if "porntrex.com" in p:
@@ -2479,7 +2545,8 @@ class Spider(BaseSpider):
                        ("sunporno.com", "SunPorno"), ("pornzog.com", "PornZog"),
                        ("rule34video.com", "Rule34"), ("txxx.com", "TXXX"),
                        ("hclips.com", "HClips"), ("upornia.com", "Upornia"),
-                       ("hdzog.com", "HDZog")):
+                       ("hdzog.com", "HDZog"), ("javtiful.com", "Javtiful"),
+                       ("123av.com", "123AV")):
             if _h in page:
                 _site = _n
                 break
@@ -2596,6 +2663,8 @@ class Spider(BaseSpider):
             lambda: self._beeg_list(1, re.sub(r"\s+", "-", ekey.lower())),
             lambda: self._cb_list(1, "search:" + ekey),
             lambda: self._sc_list(1, "search:" + ekey),
+            lambda: self._javtiful_list(1, "search?q=" + quote(ekey)),
+            lambda: self._av123_list(1, "search?keyword=" + quote(ekey)),
         ] + [(lambda s=site: job_tube(s)) for site in self.TUBE] \
             + [(lambda h=h, l=l: job_txxx(h, l))
                for h, l in (("txxx.com", "TXXX"), ("hclips.com", "HClips"),
@@ -2839,6 +2908,14 @@ class Spider(BaseSpider):
                 u = self._txxx_direct(page)
                 if u:
                     return ok(u, {"User-Agent": self.UA})
+            elif "javtiful.com" in page:
+                u = self._javtiful_play(page)
+                if u:
+                    return ok(u, {"User-Agent": self.DUA, "Referer": "https://javtiful.com/"})
+            elif "123av.com" in page:
+                u, _ref = self._av123_play(page)
+                if u:
+                    return ok(u, {"User-Agent": self.DUA, "Referer": _ref})
             elif "teenxy.com" in page:
                 u = self._teenxy_play(page, quality)
                 if u:
@@ -3928,6 +4005,119 @@ class Spider(BaseSpider):
             if len(items) >= 60:
                 break
         return items
+    # tv160新站javtiful+123av:粉嫩日本女优正片,720单档如实
+    def _javtiful_list(self, page, path):
+        path = (path or "videos").strip("/")
+        url = "https://javtiful.com/" + path
+        if page > 1:
+            url += ("&" if "?" in url else "?") + "page=%d" % page
+        text = self._fetch(url, "https://javtiful.com/", ua=self.DUA, timeout=5,
+                           marker="video-card", tries=2)
+        return self._parse_javtiful(text)
+    def _parse_javtiful(self, page_html):
+        items, seen = [], set()
+        for block in re.findall(r'<article class="video-card".*?</article>',
+                                page_html or "", re.S):
+            m = re.search(r'href="(/video/\d+/[^"]+)"', block)
+            if not m or m.group(1) in seen:
+                continue
+            seen.add(m.group(1))
+            alt = re.search(r'alt="Thumbnail for ([^"]+)"', block) or \
+                re.search(r'class="video-card__title" title="([^"]+)"', block)
+            title = self._clean(alt.group(1)) if alt else \
+                m.group(1).rstrip("/").split("/")[-1].replace("-", " ")
+            if any(w in title.lower() for w in self.BLOCK_WORDS):
+                continue
+            pic_m = re.search(r'data-front-lazy-src="([^"]+)"', block)
+            pic = pic_m.group(1) if pic_m else ""
+            if pic.startswith("/"):
+                pic = "https://javtiful.com" + pic
+            dur = re.search(r'video-card__details"><strong>[^<]*</strong>\s*([\d:]+)', block)
+            items.append({"vod_id": "https://javtiful.com" + m.group(1),
+                          "vod_name": title, "vod_pic": pic,
+                          "vod_remarks": ("Javtiful " + (dur.group(1) if dur else "")).strip()})
+            if len(items) >= 60:
+                break
+        return items
+    def _javtiful_play(self, page):
+        m = re.search(r"/video/(\d+)/", page or "")
+        if not m:
+            return ""
+        vid = m.group(1)
+        text = self._fetch(page, "https://javtiful.com/", ua=self.DUA, timeout=5,
+                           marker="ticket", tries=2)
+        tm = re.search(r'"playback":\{"ticket":"([^"]+)"', text or "")
+        if not tm:
+            return ""
+        raw = self._fetch("https://javtiful.com/video/%s/playback" % vid, page,
+                          ua=self.DUA, timeout=5, data={"ticket": tm.group(1)},
+                          headers={"X-Requested-With": "XMLHttpRequest",
+                                   "Accept": "application/json"})
+        try:
+            src = (json.loads(raw).get("sources") or [{}])[0].get("src") or ""
+        except Exception:
+            return ""
+        if not src:
+            return ""
+        url = src if src.startswith("http") else "https://javtiful.com" + src
+        try:  # 302跳R2直链,解析出最终地址给播放器少一跳
+            r = self._session().head(url, headers={"User-Agent": self.DUA,
+                                     "Referer": page}, timeout=(2, 4),
+                                     allow_redirects=False)
+            loc = r.headers.get("Location") or ""
+            if loc.startswith("http"):
+                return loc
+        except Exception:
+            pass
+        return url
+    def _av123_list(self, page, path):
+        path = (path or "all").strip("/")
+        url = "https://123av.com/en/" + path
+        if page > 1:
+            url += ("&" if "?" in url else "?") + "page=%d" % page
+        text = self._fetch(url, "https://123av.com/en", ua=self.DUA, timeout=5,
+                           marker="card__", tries=2)
+        return self._parse_av123(text)
+    def _parse_av123(self, page_html):
+        items, seen = [], set()
+        for block in re.split(r'<div class="card"', page_html or "")[1:]:
+            block = block[:5000]
+            m = re.search(r'href="(/en/v/[^"]+)"', block)
+            if not m or m.group(1) in seen:
+                continue
+            seen.add(m.group(1))
+            tm = re.search(r'card__link" href="[^"]+">(.*?)</a>', block, re.S)
+            title = self._clean(tm.group(1)) if tm else \
+                m.group(1).rstrip("/").split("/")[-1].upper()
+            if any(w in title.lower() for w in self.BLOCK_WORDS):
+                continue
+            pic_m = re.search(r'(https://icdn\.123av\.me/img2/s\d+/[^"]+\.jpg[^"]*)', block)
+            pic = pic_m.group(1).replace("&amp;", "&") if pic_m else ""
+            pic = re.sub(r"/img2/s\d+/", "/img2/s720/", pic)  # tv160:s720=720x484大图实测
+            dur = re.search(r'card__dur">\s*([\d:]+)', block)
+            items.append({"vod_id": "https://123av.com" + m.group(1),
+                          "vod_name": title, "vod_pic": pic,
+                          "vod_remarks": ("123AV " + (dur.group(1) if dur else "")).strip()})
+            if len(items) >= 60:
+                break
+        return items
+    def _av123_play(self, page):
+        text = self._fetch(page, "https://123av.com/en", ua=self.DUA, timeout=5,
+                           marker="episodes", tries=2)
+        text = (text or "").replace("\\\\/", "/").replace("\\/", "/").replace("\\u0022", '"')
+        m = re.search(r'"url":"(https://[^"]+/e/[A-Za-z0-9_]+)[^"]*"', text)
+        if not m:
+            return "", "https://123av.com/"
+        embed = m.group(1)
+        origin = re.match(r"(https://[^/]+)", embed).group(1)
+        code = embed.rstrip("/").split("/")[-1]
+        raw = self._fetch("%s/stream?id=%s" % (origin, code), embed,
+                          ua=self.DUA, timeout=5)
+        try:
+            stream = (json.loads(raw).get("media") or {}).get("stream") or ""
+        except Exception:
+            stream = ""
+        return stream, embed  # 播放须带embed Referer,否则CDN被CF拦(实测)
     def _parse_teenxy(self, page_html):
         items, seen, seen_pic = [], set(), set()
         text = page_html or ""
