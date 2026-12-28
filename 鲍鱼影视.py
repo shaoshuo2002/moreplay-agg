@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# tv165首页海报一口气整页全出:老板真机164首页海报逐张蹦。查因:首页10条8条TEENXY preview_360p大图70-102KB/张+1条Porntrex preview原图143KB,本地并行1.77秒全齐但真机网慢时等海报预算2.2+1.2秒到期先出列表、9/10齐0.9秒提前放行,缺图壳子串行等代理逐张蹦;init预热还同抓Nikia分组8张抢带宽。修:首页(预置+现抓两路)等10张全齐才出列表(预算7秒封顶防死等)、取消首页9/10提前放行、init先只抓首页10张全齐再抓Nikia分组。分类856/32站/排序/资源/画质线不动。
 # tv164首页换Nikia正片:老板选首页换成Nikia正片。只改首页/推荐:预置首屏10条全Nikia正片(9条TEENXY Nikia 12:27-16:32+Porntrex Nikia ffprobe实测3610秒720,小图靠前),首页池6路全Nikia源(TEENXY Nikia三搜+XVideos Nikia两搜+Porntrex Nikia),只收标题含Nikia/时长已知>120秒/非8:00封顶/非EliteBabes预览/非PROMO,小海报优先补满10条。856分类/32站/左边排序Nikia·推荐→TEENXY→亚洲/首页秒加载/切换秒加载/海报秒出/播放/起播预解析代码不动。付费不攻。
 # tv163短片/封顶/直播声音/画质虚标/首页预览大修:老板定只修这些其他不动,首页秒加载/播放速度/切换海报秒出全保住。修:XVideos sec格式短片漏过滤+Rule34取消豁免,全站≤120秒剔除补正片;8:00封顶站(HClips/Upornia/HDZog/EmpFlix/PornZog/PornDig/TXXX/TEENXY/Nikia/Sexvid)ffprobe验流真720约8分钟非造假但按封顶短片剔除补长正片;Nikia池化页空因28路并发连接饱和,降8路+早出复测8/8/6;TEENXY冷门国家薄分类跨站补同国家正片标题含国家词不混;预置首屏短片/封顶换正片。直播:Chaturbate音频单独EXT-X-MEDIA轨旧版只给视频轨=没声音,改代理过滤master带音频轨ffprobe实测aac双声道+720;Stripchat流实测含AAC双声道。画质ffprobe逐站验虚标:Beeg master带错Referer被拦回自适应假档已修真720/1080/480;xHamster variant全av1被排除回master,换h264同档真720/480,1080部分片才有标有才真;EmpFlix官网单文件480x268/480x360旧三线同流虚标改官网单档;TEENXY 360线与720同流删假省流改正片单档;PornOne 720线=720x406官网档/1080部分片有标有才真。EliteBabes预览混首页推荐点开嗅探超时无法播放:首页预置+首页池移除Elite预览补TEENXY正片,分类里预览提取失败重试+嗅探失败结果不缓存防毒死420秒,实测分类预览parse0直出mp4;正片付费不攻如实标预览4分钟。起播再提速:预置首屏/首页前4条预解析(旧版预置首屏没预解析点开现抓),预解析延后1秒改0.4秒2路并行,TEENXY已抓master入缓存选档不重复抓,详情缓存命中也预解析默认线,实测预解析后点播0.0秒命中;首页/切换/海报速度不动。分类856左边排序/资源不动。
 # tv162加站koreanpornmovie+porndig:老板选韩国站+porndig都加。实测韩国站WordPress结构首页75条/页海报1222x660大图、详情直出koreanporn.stream mp4真1280x720正片60-75分钟720单档、站内?s=搜索空故搜索绕tag/标题过滤、起播重试;porndig频道36条/页海报升640x360、详情二跳player页抽h264多档(360/540/720/1080,官网有哪档给哪档不虚标480)、搜索走/videos/s=kw。两站各28分类排现有800后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组筛选跟前面一样,韩国粉嫩/亚洲粉嫩优先。现有资源/排序/首页/滑动不动。
@@ -1074,9 +1075,12 @@ class Spider(BaseSpider):
                 _preset = self._preset()
                 _home = (_preset.get("home") or [])  # tv156极速:init即预取首页海报,打开整页齐
                 _nikia = ((_preset.get("groups") or {}).get("nikia|recommend") or [])  # tv157:Nikia第一分组海报一并预取,点开即齐
-                _vids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2], "vod_remarks": i[3]} for i in list(_home) + list(_nikia)]
+                _vids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2], "vod_remarks": i[3]} for i in list(_home)]
                 if _vids:
-                    self._shrink_list(_vids, prio=0)
+                    self._shrink_list(_vids, prio=0, wait=7, full=True)  # tv165:init先只抓首页10张全齐,不与Nikia分组抢带宽
+                _nvids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2], "vod_remarks": i[3]} for i in list(_nikia)]
+                if _nvids:
+                    self._shrink_list(_nvids, prio=1)
                 import threading as _t
                 _t.Event().wait(2.5)  # 首页海报独占带宽先齐,后台刷新/预热延后
                 self._home_list(); self._prefetch_top()
@@ -1166,11 +1170,11 @@ class Spider(BaseSpider):
             or any(h in vid for h in ("hclips.com", "upornia.com", "hdzog.com", "empflix.com",
                                       "pornzog.com", "porndig.com", "txxx.com", "teenxy.com",
                                       "sexvid.xxx"))
-    def _preset_items(self, items):
+    def _preset_items(self, items, wait=2.2, full=False):
         vids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2],
                  "vod_remarks": "EliteBabes 预览4分钟" if "elitebabes.com" in str(i[0]) else i[3]} for i in (items or [])]  # tv158:预置Elite标预览
         vids = [v for v in vids if not self._is_short(v)]  # tv163:预置首屏也剔短片/封顶(首页预置无短片不受影响)
-        return self._shrink_list(vids, prio=0, wait=2.2)  # tv156:首页/切换海报全齐再出,整页齐不逐张蹦
+        return self._shrink_list(vids, prio=0, wait=wait, full=full)  # tv165:首页full等全齐才出
     def _preset_refresh(self, key, tid):
         import threading as _t
         now = time.time()
@@ -1342,7 +1346,7 @@ class Spider(BaseSpider):
                 heapq.heappush(Spider._pic_queue, (prio, Spider._pic_seq, job))
                 Spider._pic_queued[job] = prio
             cond.notify_all()
-    def _pic_wait(self, jobs, budget):
+    def _pic_wait(self, jobs, budget, full=False):
         # tv152:当前页海报并行抓,齐了(或预算到)再出列表,壳子拿到全是缓存秒出;
         # 旧版列表先出,壳子串行请求首图要等预取1-2.7秒,后面才陆续出。
         deadline = time.time() + budget
@@ -1358,7 +1362,7 @@ class Spider(BaseSpider):
                     done += 1
             if done >= len(want):
                 break
-            if len(want) >= 8 and done >= len(want) - 1 and time.time() - _t0 > 0.9:
+            if not full and len(want) >= 8 and done >= len(want) - 1 and time.time() - _t0 > 0.9:  # tv165:首页full不提前放行
                 break  # tv161滑动:7/8齐且等满0.9秒先出列表,缺1张代理在飞壳子加入不重抓,不为慢图卡整页
             # tv155:一页海报一次性整齐出,等全齐才出列表(预算封顶防骨架屏干等),不再够一半就出逐张蹦
             time.sleep(0.03)
@@ -1482,7 +1486,7 @@ class Spider(BaseSpider):
             # tv155:KVS系preview.jpg是官网大图原图(实测640x360-1920x1080),旧版小档240-360宽糊
             return m.group(1) + "/preview.jpg"
         return u
-    def _shrink_list(self, vids, prio=0, wait=0):
+    def _shrink_list(self, vids, prio=0, wait=0, full=False):
         out = []
         for v in vids or []:
             pic = self._shrink_pic(v.get("vod_pic") or "")
@@ -1505,13 +1509,13 @@ class Spider(BaseSpider):
         _jobs = [Spider._pic_raw.get(v["vod_pic"], "") for v in out]
         self._pic_prefetch(_jobs, prio=prio)  # tv152:优先级调度预取
         if wait:
-            self._pic_wait(_jobs, wait)
+            self._pic_wait(_jobs, wait, full=full)
             _miss = [j for j in dict.fromkeys(_jobs) if j and not (
                 j[4:] in getattr(Spider, "_img_cache", {}) if j.startswith("img:")
                 else j in Spider._pic_bytes)]
             if _miss:  # tv156:没齐的缺图最高优先重排再等一轮,首页整页齐
                 self._pic_enqueue(_miss, prio=0)
-                self._pic_wait(_miss, 1.2)
+                self._pic_wait(_miss, 2.5 if full else 1.2, full=full)  # tv165:首页缺图再等一轮全齐
         return out
     def _clean(self, s):
         return html_lib.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
@@ -1784,7 +1788,7 @@ class Spider(BaseSpider):
                 _t.Thread(target=_later, daemon=True).start()
             except Exception:
                 pass
-            return {"list": self._preset_items(_items)}
+            return {"list": self._preset_items(_items, wait=7, full=True)}  # tv165:首页海报一口气整页全出
         return {"list": self._home_list()}
     def _home_list(self):
         def build():
@@ -1896,7 +1900,7 @@ class Spider(BaseSpider):
                     threading.Thread(target=_rb, daemon=True).start()
                 except Exception:
                     pass
-            return self._shrink_list(hit[1], prio=0, wait=2.0)
+            return self._shrink_list(hit[1], prio=0, wait=6, full=True)  # tv165:首页现抓路也等全齐
         import threading as _th
         _ev = _th.Event(); Spider._home_building = _ev
         try:
@@ -1905,7 +1909,7 @@ class Spider(BaseSpider):
             Spider._home_building = None; _ev.set()
         if val:
             self._cache_put("home", val)
-        return self._shrink_list(val, prio=0, wait=2.0)
+        return self._shrink_list(val, prio=0, wait=6, full=True)  # tv165:首页现抓路也等全齐
     def _resolve_tid(self, tid, extend):
         if not (tid or "").startswith("group|"):
             return tid
