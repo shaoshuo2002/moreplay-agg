@@ -1,19 +1,6 @@
 # -*- coding: utf-8 -*-
+# tv165滑动丝滑:老板补充滑动还慢。实测TEENXY分组第1页3.41秒海报3/8、第2页10.99秒(上游补页串行1页页抓+后台预取不走inflight去重重复抓),亚洲页0.12-0.78秒。修:分类补页3路上游并行抓合并、后台预取改走_cat_upstream缓存/inflight去重且剩<12页提前备下3上游页、下页海报预取通道8->12、分类预解析延后2.5秒不抢滑动带宽。资源/分类/排序不动。
 # tv165首页海报一口气整页全出:老板真机164首页海报逐张蹦。查因:首页10条8条TEENXY preview_360p大图70-102KB/张+1条Porntrex preview原图143KB,本地并行1.77秒全齐但真机网慢时等海报预算2.2+1.2秒到期先出列表、9/10齐0.9秒提前放行,缺图壳子串行等代理逐张蹦;init预热还同抓Nikia分组8张抢带宽。修:首页(预置+现抓两路)等10张全齐才出列表(预算7秒封顶防死等)、取消首页9/10提前放行、init先只抓首页10张全齐再抓Nikia分组。分类856/32站/排序/资源/画质线不动。
-# tv164首页换Nikia正片:老板选首页换成Nikia正片。只改首页/推荐:预置首屏10条全Nikia正片(9条TEENXY Nikia 12:27-16:32+Porntrex Nikia ffprobe实测3610秒720,小图靠前),首页池6路全Nikia源(TEENXY Nikia三搜+XVideos Nikia两搜+Porntrex Nikia),只收标题含Nikia/时长已知>120秒/非8:00封顶/非EliteBabes预览/非PROMO,小海报优先补满10条。856分类/32站/左边排序Nikia·推荐→TEENXY→亚洲/首页秒加载/切换秒加载/海报秒出/播放/起播预解析代码不动。付费不攻。
-# tv163短片/封顶/直播声音/画质虚标/首页预览大修:老板定只修这些其他不动,首页秒加载/播放速度/切换海报秒出全保住。修:XVideos sec格式短片漏过滤+Rule34取消豁免,全站≤120秒剔除补正片;8:00封顶站(HClips/Upornia/HDZog/EmpFlix/PornZog/PornDig/TXXX/TEENXY/Nikia/Sexvid)ffprobe验流真720约8分钟非造假但按封顶短片剔除补长正片;Nikia池化页空因28路并发连接饱和,降8路+早出复测8/8/6;TEENXY冷门国家薄分类跨站补同国家正片标题含国家词不混;预置首屏短片/封顶换正片。直播:Chaturbate音频单独EXT-X-MEDIA轨旧版只给视频轨=没声音,改代理过滤master带音频轨ffprobe实测aac双声道+720;Stripchat流实测含AAC双声道。画质ffprobe逐站验虚标:Beeg master带错Referer被拦回自适应假档已修真720/1080/480;xHamster variant全av1被排除回master,换h264同档真720/480,1080部分片才有标有才真;EmpFlix官网单文件480x268/480x360旧三线同流虚标改官网单档;TEENXY 360线与720同流删假省流改正片单档;PornOne 720线=720x406官网档/1080部分片有标有才真。EliteBabes预览混首页推荐点开嗅探超时无法播放:首页预置+首页池移除Elite预览补TEENXY正片,分类里预览提取失败重试+嗅探失败结果不缓存防毒死420秒,实测分类预览parse0直出mp4;正片付费不攻如实标预览4分钟。起播再提速:预置首屏/首页前4条预解析(旧版预置首屏没预解析点开现抓),预解析延后1秒改0.4秒2路并行,TEENXY已抓master入缓存选档不重复抓,详情缓存命中也预解析默认线,实测预解析后点播0.0秒命中;首页/切换/海报速度不动。分类856左边排序/资源不动。
-# tv162加站koreanpornmovie+porndig:老板选韩国站+porndig都加。实测韩国站WordPress结构首页75条/页海报1222x660大图、详情直出koreanporn.stream mp4真1280x720正片60-75分钟720单档、站内?s=搜索空故搜索绕tag/标题过滤、起播重试;porndig频道36条/页海报升640x360、详情二跳player页抽h264多档(360/540/720/1080,官网有哪档给哪档不虚标480)、搜索走/videos/s=kw。两站各28分类排现有800后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组筛选跟前面一样,韩国粉嫩/亚洲粉嫩优先。现有资源/排序/首页/滑动不动。
-# tv161加站sexvid+zbporn+滑动优化:老板让剩下两个加上。实测sexvid分类40条/页海报428x241、get_file带v-acctoken分720p/480p真档(tkhd1280x720/853x480,mvhd时长对备注),官网多8分钟短片故分类走duration最长排序池(亚洲12-15分钟/日本9-12分钟起)时长备注如实;zbporn分类48条/页搜索60条/页海报396x297、get_file主档新片真1280x720老日本片源424x238如实、360p省流档。两站各28分类排现有744后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组筛选跟前面一样,搜索并入全站。滑动优化:海报缓存1500->2500/标题图缓存600->1200/分类池缓存60->90类不淘汰、下一页预取2页->3页且预取通道6->8路、补上游阈值剩6页->8页提前备货、列表等海报2.0秒封顶改7/8齐且等满0.9秒先出(缺图代理在飞加入不重抓不逐张蹦)、sexvid/zbporn海报不走KVS preview大图转换(sexvid preview实测700KB一张会拖滑动,保留428x241/396x297源图)。现有资源/排序/首页不动。
-# tv160加站javtiful+123av:老板选加两站粉嫩日本女优正片。实测javtiful分类/女优/搜索页23-24条/页、海报512x288、POST /video/id/playback带ticket换720p单档mp4(302跳R2,ffprobe1280x720/7439秒正片);123av分类/女优/搜索12条/页、海报icdn s720档720x484、详情embed换/stream?id=出m3u8单档1280x720(分片总时长10518秒正片,播放须带embed Referer否则CF拦)。两站分类排现有688后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组+筛选跟前面站一样,画质720单档如实标,搜索并入全站搜索。现有资源/排序/首页秒进不动。
-# tv159泰国补量+薄分类:老板截图问TEENXY泰国就这点视频吗。实测官网search/thai只有1页39条、标题含Thai过滤27条,第2页404;20个多关键词(thailand/thai girl/babe/beauty/may thai等)全是27子集零新增,官网泰国真总量就27。补:TEENXY泰国搜索改跨站泰国合并池(TEENXY27优先+XV/XNXX/PH/Beeg/Eporner/PornOne/TXXX/HClips/Upornia/HDZog/YouPorn/RedTube/Tube8/Thumbzilla/SunPorno/EmpFlix泰国搜索各1-3页,标题必须含thai/thailand/泰文才收不混其他国家,同名去重,备注标站名)。全688分类扫薄(低并发重扫假空):真一页薄=TEENXY冷门国家合并池1-15条(哈萨克/斯里兰卡/白俄/斯洛伐克/丹麦/阿富汗各1,土耳其/瑞典/古巴/爱尔兰/南非/波多黎各各2,菲律宾/越南/澳大利亚各3等,官网扩词实测零增益如实),精选搜索扩词补量:泰国精选12->23/中国精选12->16/英国精选11->22/日本精选25->48/俄罗斯精选16->37(加girl/model/amateur/may thai等词)。分类688左边排序/三档线/正片时长/海报整页齐/首页秒进不动。
-# tv158假片换正片:老板反馈部分视频就4分钟+截图EliteBabes总时长4:00带SEXART水印。全站逐个抽样3条ffprobe实测:EliteBabes全237-241秒=官网4分钟预览(正片MetArt/SexArt付费,改档403攻不破)如实标预览4分钟不冒充;HClips/Upornia/HDZog最新池95%恰7:59-8:00封顶短片(官网API实测)换most-commented正片池+剔封顶条,亚洲/搜索剔封顶留正片;EmpFlix/PornZog个别8:00封顶剔除;2分钟内短上传剔除(Rule34/直播保留);时长备注截断12字改24字。其他站实测正片:TEENXY9:59-17:35/爱交25-46分/Porntrex24-46分/XV10-16分/XNXX13-23分/PH9-25分/YP12-15分/RedTube13-17分/Beeg25-34分/Eporner8-45分/SunPorno23-28分/PornOne8-30分/TXXX5-19分真时长/xHamster6-8分官网短上传。分类688左边排序/三档线/海报整页齐/首页秒进不动。
-# tv157画质线路显示+Nikia海报单攻:老板真机156没看见画质选择(截图Nikia TEENXY只有720P一条,官网最高720单线本对)+Nikia海报慢。实测详情多线站格式在(Pornhub/Beeg/EmpFlix三线$$$),修:线路名简化纯720P/1080P/480P(去站名前缀·,防壳子不认),TEENXY加360P省流线(master360/720真档)、XVideos/XNXX加360P省流(最高480),详情remarks/content标明可选线路;单线站如实:KVS正片单档720/SunPorno480单档/爱交正片单档。Nikia慢因实锤:_preset_refresh后台28路抓合并池抢带宽/连接,海报预取饿死(冷测3.44秒0/8缓存,关刷新1.29秒8/8);修刷新延后4秒+降后台优先级,init同时预取首页+Nikia预置海报,海报首抓超时放宽(2,3)。分类688左边排序/资源/海报画质不动。
-# tv156三档画质+海报大图+首页整齐:老板定下1080/720/480可选(默认720)。逐站官网实测档位:真1080有Pornhub/YouPorn/RedTube/Tube8/Thumbzilla/xHamster/Beeg/EmpFlix/Porntrex/Rule34/PornOne(1920x1080实测);Eporner最高720有480;TEENXY最高720(360/720 master);EliteBabes720/360;KVS系(TXXX/HClips/Upornia/HDZog/PornZog)正片单档真720;XVideos/XNXX最高480;SunPorno480单档;爱交正片单档;直播CB/SC按房间档选720/1080/480。没有的档不给线不虚标,选档中央解析+预解析720后顺带预解析1080。海报:xHamster改官网imageURL1280x720(旧thumbURL526x298签名改尺寸403)、EliteBabes masonry_800x450(旧600);PH320/MG384-416签名小图改尺寸403、TEENXY300/XV368源图上限如实。首页/预置等海报全齐再出(预算加长+缺图重排),整页齐不逐张蹦。分类688左边排序/资源不动。
-# tv155画质深修:老板真机反馈模糊+定下播放固定720。慢因/糊因=tv153起播少一跳把master直给播放器自适应,壳子从最低档(240/360)起播显得像假720。改全站固定选720档(没有720选最高不超过720的真实档并如实标注480/单档,不虚标),master中央选档解析(小文件快抓+缓存,预解析照常),起播保持快。海报原图不动,分类688左边排序/打开立马出不动。
-# tv154海报再深修:真机Nikia/颜值高海报单张86-118KB大图无小档(实测_1.jpg404),切换列表等海报1.3秒=骨架屏等gh-proxy1-2秒+黑占位逐张出;改列表等海报上限0.65秒够半数0.35秒就出(预取已最高优先在飞,壳子请求加入在飞不重抓),海报24路并行当前页独占/下页6/后台1,进站后台预热暂停20秒不抢带宽,前3分组(Nikia/TEENXY/颜值)启动即预热大图,图片超时放宽单次(1.2,3)防真机失败重试翻倍,海报缓存600扩1500/映射4000不清零,下两页海报一并预取。画质/分类688/排序/资源不动。
-# tv153海报+起播深修:实测直连海报单张中位约1.5秒/一页墙钟1-4.9秒且tv152直连图根本没预取,壳子切换分类冷启动逐张等CDN=慢主因;改全站海报走本地代理16路并行预取(当前页>下页>后台),当前页等齐/等够6张再出列表壳子拿缓存秒出,原图字节不变画质不动。播放去掉选档多抓一跳直接给master播放器自适应,预解析延后4秒改1秒,播放缓存180改420秒。分类688左边排序/资源不动。
-# tv152海报深修:优先级调度(当前页>下页>后台预热,旧预取无优先级+排满直接丢弃=下滑海报冷串行等)+当前页海报并行齐了再出列表(预算1.1秒,旧列表先出壳子串行首图等1-2.7秒)+爱交海报纳入预取解密(旧没预取串行6.16秒)+进站后台预热只暂停6秒后低优先续跑预热所有站海报(旧永久取消切换站海报全冷)+Referer补全fi1-ph/ei-ph等漏网CDN+403不重试。翻页不卡死/分类688左边排序/海报画质不动。
-# tv151翻页海报大修:分组默认定死首选分类翻页(旧3分类竞速3.5秒封顶返回空页=下滑卡死,中间后面MG站全中招)+上游空页不标结束自动重试/跳页补货+池子剩<4页提前预取下上游页+同分类翻页加锁防并发串池;海报全走本地代理16路并行预取本页+下页(壳子串行拿缓存秒出,画质同源图不动)。分类688左边排序不动。
 import base64
 import hashlib
 import html as html_lib
@@ -748,7 +735,6 @@ class Spider(BaseSpider):
         ('redtube|model/eva+elfie', 'RedTube·模特·Eva Elfie'),
         ('pornzog|model/eva-elfie', 'PornZog·模特·Eva Elfie'),
         ('eporner|eva elfie', 'Eporner·Eva Elfie搜索'),
-        # tv160新站javtiful(粉嫩日本女优,排现有688后面)
         ('javtiful|videos', 'Javtiful·日本全部最新'),
         ('javtiful|videos?sort=most_viewed', 'Javtiful·日本热门'),
         ('javtiful|videos?sort=most_liked', 'Javtiful·日本精选'),
@@ -777,7 +763,6 @@ class Spider(BaseSpider):
         ('javtiful|actress/shinoda-yuu', 'Javtiful·女优·筱田优'),
         ('javtiful|actress/julia', 'Javtiful·女优·Julia'),
         ('javtiful|actress/hamasaki-mao', 'Javtiful·女优·滨崎真绪'),
-        # tv160新站123av(粉嫩日本女优,排javtiful后面)
         ('av123|all', '123AV·日本全部最新'),
         ('av123|hot', '123AV·日本热门'),
         ('av123|all?sort=week', '123AV·日本周榜'),
@@ -806,7 +791,6 @@ class Spider(BaseSpider):
         ('av123|actresses/mina-kitano', '123AV·女优·北野未奈'),
         ('av123|actresses/miu-shiramine', '123AV·女优·白峰美羽'),
         ('av123|actresses/nagi-hikaru', '123AV·女优·凪光'),
-        # tv161新站sexvid(亚洲/日本粉嫩,排现有744后面;duration最长排序避8分钟短片池)
         ('sexvid|home', 'Sexvid·全部热门'),
         ('sexvid|c/asian/duration', 'Sexvid·亚洲粉嫩'),
         ('sexvid|c/japanese/duration', 'Sexvid·日本粉嫩'),
@@ -835,7 +819,6 @@ class Spider(BaseSpider):
         ('sexvid|c/russian/duration', 'Sexvid·俄罗斯'),
         ('sexvid|c/indian/duration', 'Sexvid·印度'),
         ('sexvid|c/old-young/duration', 'Sexvid·熟女'),
-        # tv161新站zbporn(亚洲/日本,排sexvid后面)
         ('zbporn|latest-updates', 'ZBPorn·全部最新'),
         ('zbporn|most-popular', 'ZBPorn·全部热门'),
         ('zbporn|categories/asian', 'ZBPorn·亚洲粉嫩'),
@@ -864,7 +847,6 @@ class Spider(BaseSpider):
         ('zbporn|categories/shemales', 'ZBPorn·变性'),
         ('zbporn|categories/milfs', 'ZBPorn·熟女'),
         ('zbporn|categories/russian', 'ZBPorn·俄罗斯'),
-        # tv162新站koreanpornmovie(韩国粉嫩电影正片,排现有800后面)
         ('korean|home', '韩国粉嫩·全部最新'),
         ('korean|category/korean', '韩国粉嫩·韩国电影'),
         ('korean|tag/korean-erotic', '韩国粉嫩·韩国情色粉嫩'),
@@ -893,7 +875,6 @@ class Spider(BaseSpider):
         ('korean|tag/threesome', '韩国粉嫩·三人'),
         ('korean|tag/hd', '韩国粉嫩·高画质'),
         ('korean|tag/korean-adult-movies', '韩国粉嫩·韩国成人电影'),
-        # tv162新站porndig(亚洲频道多档,排韩国站后面)
         ('porndig|home', 'PornDig·全部热门'),
         ('porndig|channels/38/asian', 'PornDig·亚洲粉嫩'),
         ('porndig|videos/s=thai', 'PornDig·泰国搜索'),
@@ -1206,8 +1187,6 @@ class Spider(BaseSpider):
             return _hit
         _raw = Spider._shrink_pic_once(url)
         _out = _raw
-        # tv151:海报全走本地代理+并行预取。150分流直连后中间后面站海报慢:壳子串行加载
-        # 直连CDN一张张等;代理这边16路并行先抓进缓存,壳子串行拿本地秒出。原图字节不变画质不动。
         if "type=img" in _raw:  # tv152:爱交加密海报登记原图,纳入并行预取解密
             try:
                 from urllib.parse import parse_qs as _pq, urlparse as _up
@@ -1277,9 +1256,6 @@ class Spider(BaseSpider):
     _pic_workers_on = False
     _bg_pause_until = 0
     def _pic_dispatcher(self):
-        # tv152:单调度器8路,优先级 当前页0>下页1>后台预热2;同图去重,已排队可升优先级,
-        # 新当前页进来时未开跑的旧下页/后台任务让路(旧版各预取各开线程池+信号量无序抢,
-        # 当前页海报排在下页/后台后面,排满>28直接丢弃预取,下滑就冷串行等)。
         import threading, heapq
         if Spider._pic_queue is None:
             Spider._pic_queue = []
@@ -1291,10 +1267,8 @@ class Spider(BaseSpider):
         return Spider._pic_cond
     _pic_running = {0: 0, 1: 0, 2: 0}
     def _pic_worker(self):
-        # tv152:后台预热最多2路、下页最多6路同时跑,当前页永远有空通道插队;
-        # 不限流时后台224张预热占满8路,当前页反而排队更慢(实测Elite/Stripchat中招)。
         cond = Spider._pic_cond
-        caps = {0: 24, 1: 8, 2: 1}  # tv161滑动:下页预取通道6->8路  # tv154:当前页24路独占,下页6,后台只1路不抢真机带宽
+        caps = {0: 24, 1: 12, 2: 1}  # tv165滑动:下页海报预取12路  # tv161滑动:下页预取通道6->8路  # tv154:当前页24路独占,下页6,后台只1路不抢真机带宽
         while True:
             with cond:
                 job = None; prio = 0
@@ -1347,8 +1321,6 @@ class Spider(BaseSpider):
                 Spider._pic_queued[job] = prio
             cond.notify_all()
     def _pic_wait(self, jobs, budget, full=False):
-        # tv152:当前页海报并行抓,齐了(或预算到)再出列表,壳子拿到全是缓存秒出;
-        # 旧版列表先出,壳子串行请求首图要等预取1-2.7秒,后面才陆续出。
         deadline = time.time() + budget
         _t0 = time.time()
         want = [j for j in dict.fromkeys(jobs) if j]
@@ -1364,7 +1336,6 @@ class Spider(BaseSpider):
                 break
             if not full and len(want) >= 8 and done >= len(want) - 1 and time.time() - _t0 > 0.9:  # tv165:首页full不提前放行
                 break  # tv161滑动:7/8齐且等满0.9秒先出列表,缺1张代理在飞壳子加入不重抓,不为慢图卡整页
-            # tv155:一页海报一次性整齐出,等全齐才出列表(预算封顶防骨架屏干等),不再够一半就出逐张蹦
             time.sleep(0.03)
     def _pic_fetch_now(self, url):
         import threading
@@ -1406,7 +1377,6 @@ class Spider(BaseSpider):
             Spider._pic_inflight.pop(url, None)
             _ev.set()
     def _img_fetch(self, url):
-        # tv152:爱交加密海报统一抓取+解密+在飞合并,预取和壳子请求共用一份
         import threading
         cache = getattr(Spider, "_img_cache", None)
         if cache is None:
@@ -1448,7 +1418,6 @@ class Spider(BaseSpider):
             Spider._pic_inflight.pop("img:" + url, None)
             _ev.set()
     def _pic_fetch(self, url):
-        # 壳子串行请求入口:没缓存就插队到最高优先级等结果,不排在后台预热后面
         if url in Spider._pic_bytes:
             return Spider._pic_bytes[url]
         self._pic_enqueue([url], prio=0)
@@ -1483,7 +1452,6 @@ class Spider(BaseSpider):
             return u  # tv161:两站保留428x241/396x297源图,preview大图sexvid实测700KB拖滑动
         m = re.match(r"(https?://([^/]+)/contents/videos_screenshots/\d+/\d+)/(?:preview|\d{3,4}x\d{3,4}/\d+)\.jpg", u)
         if m:
-            # tv155:KVS系preview.jpg是官网大图原图(实测640x360-1920x1080),旧版小档240-360宽糊
             return m.group(1) + "/preview.jpg"
         return u
     def _shrink_list(self, vids, prio=0, wait=0, full=False):
@@ -1718,7 +1686,6 @@ class Spider(BaseSpider):
         return {"class": classes, "filters": filters, "list": lst}
     _bg_warm_on = False
     def _prefetch_top(self):
-        # tv152:后台3路低优先预热所有顶层站列表+需代理海报;进站暂停6秒,当前页永远优先。
         if Spider._bg_warm_on:
             return
         Spider._bg_warm_on = True
@@ -1983,10 +1950,6 @@ class Spider(BaseSpider):
                     if gid == tid:
                         cats = gcats or []
                         break
-                # tv151:分组默认定死一个分类翻页。旧版3分类竞速3.5秒封顶,中间后面站
-                # 上游补页>3.5秒就返回无页码空页,壳子下滑卡死在加载中;且每页竞速赢家
-                # 不同会串分类重复。现在首选分类等它出货(预取/池缓存命中时秒出),
-                # 真空了才顺序换下一个分类兜底,记住赢家后续页跟它走。
                 _try = cats[:2] if tid in ("group|site:cb", "group|site:sc") else cats[:4]
                 if tid == "group|asian":  # 默认出快站TEENXY亚洲，筛选顺序照图不动
                     _try = [c for c in cats if c[0] == "teenxy|asian-porn"] + _try
@@ -2034,7 +1997,6 @@ class Spider(BaseSpider):
             pass
         return self._category_page(tid, pg, filter, extend)
     def _category_page(self, tid, pg, filter, extend):
-        # tv151:同分类翻页串行锁,壳子连滑并发请求不再串池/重复/丢页
         import threading as _th
         _tid = self._resolve_tid(tid, extend)
         _lock = Spider._pool_locks.get(_tid)
@@ -2065,12 +2027,25 @@ class Spider(BaseSpider):
         _empty_streak = 0
         _did_force = False
         while not exhausted and len(pool) <= start + PAGE and upstream <= 80:
-            r = self._cat_upstream(tid, upstream)
+            _ups = [upstream] if tid.startswith(("nikia|", "cb|", "sc|")) or "search/" in tid and tid.startswith("teenxy|") and upstream == 1 else [upstream, upstream + 1, upstream + 2]  # tv165:Nikia合并池本身28路,禁止再并行叠加
+            try:
+                from concurrent.futures import ThreadPoolExecutor as _TPE2
+                with _TPE2(max_workers=3) as _ex2:
+                    _rs = list(_ex2.map(lambda _u: self._cat_upstream(tid, _u), _ups))
+            except Exception:
+                _rs = [self._cat_upstream(tid, upstream)]
+            _merged, _seen_ids = [], set()
+            for _r in _rs:
+                for _v in (_r.get("list") or []):
+                    if _v.get("vod_id") not in _seen_ids:
+                        _seen_ids.add(_v.get("vod_id")); _merged.append(_v)
+            r = {"list": _merged, "pagecount": max([(_r.get("pagecount") or 999) for _r in _rs] or [999]),
+                 "_end": all(_r.get("_end") for _r in _rs) if _rs else False}
+            upstream += len(_rs) - 1  # 下面统一+1,合计跳过已并行抓的3页
             lst = r.get("list") or []
             if not lst and not _did_force and time.time() - _t_start < 5 \
                     and (not r.get("_end") or (not pool and page == 1)):
                 _did_force = True
-                # tv151:上游空页多半年龄墙/限流假空,当场强制重试一次,不再标结束锁死下滑
                 r = self._cat_upstream(tid, upstream, force=True)
                 lst = r.get("list") or []
             _added = 0
@@ -2119,9 +2094,9 @@ class Spider(BaseSpider):
         sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=1.6)  # tv161滑动:等海报封顶2.0->1.6秒  # tv155:等一页海报全齐再出(上限1.6秒),一次性整齐不逐张蹦,不再骨架屏1-2秒;海报最高优先在飞壳子加入不重抓
         if len(pool) > start + PAGE:
             self._shrink_list(pool[start + PAGE:start + PAGE * 4], prio=1)  # tv161滑动:下三页海报一并预取,下滑不黑屏
-        if not exhausted and len(pool) - (start + PAGE) < PAGE * 8:  # tv161滑动:剩8页就备下上游  # tv152:剩<6页就备下上游,下滑不撞补页等待
-            # tv151:池子剩不到4页就提前抓下上游页,滑到补页点时货已在缓存
-            self._bg_refresh("cat|%s|%s" % (tid, upstream), tid, upstream)
+        if not exhausted and len(pool) - (start + PAGE) < PAGE * 12:  # tv165滑动:剩<12页提前备下3上游页,下滑不撞补页等待
+            for _du in range(3):
+                self._bg_refresh("cat|%s|%s" % (tid, upstream + _du), tid, upstream + _du)
         pagecount = max(1, (len(pool) + PAGE - 1) // PAGE) if exhausted else 999
         if page == 1:
             self._preparse_first(sub)
@@ -2157,16 +2132,15 @@ class Spider(BaseSpider):
     def _bg_refresh(self, key, tid, upstream):
         if getattr(Spider, "_refreshing", None) is None:
             Spider._refreshing = set()
-        if key in Spider._refreshing or len(Spider._refreshing) >= 4:  # tv151:下页预取4路
+        if key in Spider._refreshing or len(Spider._refreshing) >= 6:  # tv165滑动:下页预取6路
             return
         Spider._refreshing.add(key)
         def run():
             try:
                 import threading as _t
                 pass  # tv152:立刻预取下上游页,不等0.2秒
-                r = self._category_once(tid, upstream)
+                r = self._cat_upstream(tid, upstream)  # tv165滑动:走缓存/inflight去重,不与当前页重复抓同一上游
                 if r.get("list"):
-                    self._cache_put(key, r)
                     self._shrink_list(r["list"][:16], prio=1)  # tv152:下批两页海报一并预热
             except Exception:
                 pass
@@ -2539,9 +2513,6 @@ class Spider(BaseSpider):
             elif site == "porndig":
                 vids = self._porndig_list(page, path)
             elif tid in self.TEENXY_COLD_MERGE:
-                # tv159泰国/tv163冷门国家:官网搜索真薄(1-7条),跨站合并同国家真内容补量。
-                # 标题必须含国家词才收,不混其他国家;TEENXY优先,备注标站名。
-                # tv163:直抓轻量job不递归竞速(递归16路连接打爆全空),TEENXY扩词兜底不倒退。
                 _term, _pat = self.TEENXY_COLD_MERGE[tid]
                 _end = True
                 if page > 1:
@@ -2684,7 +2655,6 @@ class Spider(BaseSpider):
         return {"list": vids, "page": page, "pagecount": pagecount, "_end": _end,
                 "limit": 60, "total": 999999 if vids else 0}
     def _quality_lines(self, page, text=""):
-        # tv156:1080/720/480三档可选,默认720第一线。逐站官网实测有哪档给哪档,没有不虚标。
         p = page or ""
         if p.startswith(("cb|", "sc|")):
             return [("720P", "720"), ("1080P", "1080"), ("480P", "480")]  # 直播按房间实际档选
@@ -2793,7 +2763,6 @@ class Spider(BaseSpider):
                 break
         if page.startswith("beeg|"):
             _site = "Beeg"
-        # tv157:线路名纯画质(720P/1080P/480P),去站名前缀·防壳子不认/看不见选择;站名进remarks
         _line_names = "/".join(n for n, _q in lines)
         _res = {"list": [{
             "vod_id": page, "vod_name": title[:80],
@@ -3014,7 +2983,6 @@ class Spider(BaseSpider):
                     u = lines[j].strip()
                     if u and not u.startswith("#"):
                         if "h265" not in u.lower() and "hevc" not in u.lower():
-                            # tv163:xHamster variant全av1旧版全排除回master自适应假档;换h264同档真播
                             u = re.sub(r"\.av1\.", ".h264.", u, flags=re.I)
                             variants.append((height, urljoin(master_url, u)))
                         break
@@ -3071,7 +3039,6 @@ class Spider(BaseSpider):
             quality = "720"  # tv156:三档可选默认720,线路id带档位
         headers = {"User-Agent": self.UA, "Referer": page if page.startswith("http") else self.HOST + "/"}
         def ok(url, hdr=None):
-            # tv156:master中央选所选档,不直给播放器自适应从低档起播(假720糊因)
             if url and (".m3u8" in url or "_TPL_" in url or "media=hls" in url) and not page.startswith(("cb|", "sc|")):  # tv163:Beeg master无.m3u8后缀漏选档  # tv157:TEENXY_TPL_模板master无.m3u8后缀,旧版漏选档播放器自适应360假720
                 try:
                     _mk = "master|" + url
@@ -3772,8 +3739,6 @@ class Spider(BaseSpider):
                 return ""
         master = data.get("url") or ""
         if master and ".m3u8" in master:
-            # tv163:CB音频是单独EXT-X-MEDIA轨,旧版只给视频variant=没声音。
-            # 走本地代理过滤master:只留所选档视频+音频轨,起播跳数不变(代理抓master替旧版选档抓)
             proxy = self._proxy_base()
             sep = "&" if "?" in proxy else "?"
             return "%s%surl=%s&type=cb&quality=%s" % (
@@ -3781,7 +3746,6 @@ class Spider(BaseSpider):
                 quality if quality in ("1080", "720", "480") else "720")
         return master
     def _cb_filter_master(self, master_url, text, quality):
-        # 只留所选档variant+全部音频MEDIA轨,URI补全绝对地址,播放器拿到带声音的master
         lines = (text or "").splitlines()
         variants = []
         for i, line in enumerate(lines):
@@ -4319,7 +4283,6 @@ class Spider(BaseSpider):
             if len(items) >= 60:
                 break
         return items
-    # tv160新站javtiful+123av:粉嫩日本女优正片,720单档如实
     def _javtiful_list(self, page, path):
         path = (path or "videos").strip("/")
         url = "https://javtiful.com/" + path
@@ -4432,7 +4395,6 @@ class Spider(BaseSpider):
         except Exception:
             stream = ""
         return stream, embed  # 播放须带embed Referer,否则CDN被CF拦(实测)
-    # tv161新站sexvid+zbporn:KVS结构,亚洲/日本粉嫩优先,画质如实
     def _parse_kvs(self, page_html, site):
         items, seen = [], set()
         if site == "sexvid":
@@ -4483,7 +4445,6 @@ class Spider(BaseSpider):
                                 ua=self.DUA, n=2, timeout=4)
         return self._parse_kvs(text, "zbporn")
     def _kvs_play(self, page, quality, home):
-        # get_file带v-acctoken令牌现抽,跟302到CDN终址给播放器少一跳;Referer带详情页
         text = self._fetch_race(page, home, marker="get_file", ua=self.DUA, n=2, timeout=4)
         text = (text or "").replace("\\/", "/").replace("&amp;", "&")
         files = sorted(set(re.findall(
@@ -4517,7 +4478,6 @@ class Spider(BaseSpider):
         except Exception:
             pass
         return pick
-    # tv162新站koreanpornmovie+porndig:韩国粉嫩正片720单档/porndig亚洲多档
     def _parse_korean(self, page_html):
         items, seen = [], set()
         for block in re.findall(r'<article[^>]*>.*?</article>', page_html or "", re.S):
@@ -4550,7 +4510,6 @@ class Spider(BaseSpider):
                            timeout=5, marker="thumb-block", tries=2)
         return self._parse_korean(text)
     def _korean_search(self, key):
-        # tv162:站内?s=搜索实测空,绕tag slug+标题过滤
         slug = re.sub(r"[^a-z0-9]+", "-", (key or "").lower()).strip("-")
         _map = {"korean": "korean-erotic", "asian": "asian-erotic", "wife": "wife",
                 "sister": "sister", "mother": "mother", "milf": "milf",
@@ -4625,7 +4584,6 @@ class Spider(BaseSpider):
                                 marker="video_item", ua=self.DUA, n=2, timeout=5)
         return self._parse_porndig(text)
     def _porndig_play(self, page, quality):
-        # tv162:详情二跳player页,抽h264 srcSet真档(av1壳子兼容差避开)
         text = self._fetch_race(page, "https://www.porndig.com/",
                                 marker="videos.porndig.com/player", ua=self.DUA, n=2, timeout=5)
         m = re.search(r'(https://videos\.porndig\.com/player/index/[^"\' ]+)', text or "")
