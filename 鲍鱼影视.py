@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# tv163短片/封顶/直播声音/画质虚标/首页预览大修:老板定只修这些其他不动,首页秒加载/播放速度/切换海报秒出全保住。修:XVideos sec格式短片漏过滤+Rule34取消豁免,全站≤120秒剔除补正片;8:00封顶站(HClips/Upornia/HDZog/EmpFlix/PornZog/PornDig/TXXX/TEENXY/Nikia/Sexvid)ffprobe验流真720约8分钟非造假但按封顶短片剔除补长正片;Nikia池化页空因28路并发连接饱和,降8路+早出复测8/8/6;TEENXY冷门国家薄分类跨站补同国家正片标题含国家词不混;预置首屏短片/封顶换正片。直播:Chaturbate音频单独EXT-X-MEDIA轨旧版只给视频轨=没声音,改代理过滤master带音频轨ffprobe实测aac双声道+720;Stripchat流实测含AAC双声道。画质ffprobe逐站验虚标:Beeg master带错Referer被拦回自适应假档已修真720/1080/480;xHamster variant全av1被排除回master,换h264同档真720/480,1080部分片才有标有才真;EmpFlix官网单文件480x268/480x360旧三线同流虚标改官网单档;TEENXY 360线与720同流删假省流改正片单档;PornOne 720线=720x406官网档/1080部分片有标有才真。EliteBabes预览混首页推荐点开嗅探超时无法播放:首页预置+首页池移除Elite预览补TEENXY正片,分类里预览提取失败重试+嗅探失败结果不缓存防毒死420秒,实测分类预览parse0直出mp4;正片付费不攻如实标预览4分钟。分类856左边排序/资源/首页播放切换速度不动。
+# tv163短片/封顶/直播声音/画质虚标/首页预览大修:老板定只修这些其他不动,首页秒加载/播放速度/切换海报秒出全保住。修:XVideos sec格式短片漏过滤+Rule34取消豁免,全站≤120秒剔除补正片;8:00封顶站(HClips/Upornia/HDZog/EmpFlix/PornZog/PornDig/TXXX/TEENXY/Nikia/Sexvid)ffprobe验流真720约8分钟非造假但按封顶短片剔除补长正片;Nikia池化页空因28路并发连接饱和,降8路+早出复测8/8/6;TEENXY冷门国家薄分类跨站补同国家正片标题含国家词不混;预置首屏短片/封顶换正片。直播:Chaturbate音频单独EXT-X-MEDIA轨旧版只给视频轨=没声音,改代理过滤master带音频轨ffprobe实测aac双声道+720;Stripchat流实测含AAC双声道。画质ffprobe逐站验虚标:Beeg master带错Referer被拦回自适应假档已修真720/1080/480;xHamster variant全av1被排除回master,换h264同档真720/480,1080部分片才有标有才真;EmpFlix官网单文件480x268/480x360旧三线同流虚标改官网单档;TEENXY 360线与720同流删假省流改正片单档;PornOne 720线=720x406官网档/1080部分片有标有才真。EliteBabes预览混首页推荐点开嗅探超时无法播放:首页预置+首页池移除Elite预览补TEENXY正片,分类里预览提取失败重试+嗅探失败结果不缓存防毒死420秒,实测分类预览parse0直出mp4;正片付费不攻如实标预览4分钟。起播再提速:预置首屏/首页前4条预解析(旧版预置首屏没预解析点开现抓),预解析延后1秒改0.4秒2路并行,TEENXY已抓master入缓存选档不重复抓,详情缓存命中也预解析默认线,实测预解析后点播0.0秒命中;首页/切换/海报速度不动。分类856左边排序/资源不动。
 # tv162加站koreanpornmovie+porndig:老板选韩国站+porndig都加。实测韩国站WordPress结构首页75条/页海报1222x660大图、详情直出koreanporn.stream mp4真1280x720正片60-75分钟720单档、站内?s=搜索空故搜索绕tag/标题过滤、起播重试;porndig频道36条/页海报升640x360、详情二跳player页抽h264多档(360/540/720/1080,官网有哪档给哪档不虚标480)、搜索走/videos/s=kw。两站各28分类排现有800后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组筛选跟前面一样,韩国粉嫩/亚洲粉嫩优先。现有资源/排序/首页/滑动不动。
 # tv161加站sexvid+zbporn+滑动优化:老板让剩下两个加上。实测sexvid分类40条/页海报428x241、get_file带v-acctoken分720p/480p真档(tkhd1280x720/853x480,mvhd时长对备注),官网多8分钟短片故分类走duration最长排序池(亚洲12-15分钟/日本9-12分钟起)时长备注如实;zbporn分类48条/页搜索60条/页海报396x297、get_file主档新片真1280x720老日本片源424x238如实、360p省流档。两站各28分类排现有744后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组筛选跟前面一样,搜索并入全站。滑动优化:海报缓存1500->2500/标题图缓存600->1200/分类池缓存60->90类不淘汰、下一页预取2页->3页且预取通道6->8路、补上游阈值剩6页->8页提前备货、列表等海报2.0秒封顶改7/8齐且等满0.9秒先出(缺图代理在飞加入不重抓不逐张蹦)、sexvid/zbporn海报不走KVS preview大图转换(sexvid preview实测700KB一张会拖滑动,保留428x241/396x297源图)。现有资源/排序/首页不动。
 # tv160加站javtiful+123av:老板选加两站粉嫩日本女优正片。实测javtiful分类/女优/搜索页23-24条/页、海报512x288、POST /video/id/playback带ticket换720p单档mp4(302跳R2,ffprobe1280x720/7439秒正片);123av分类/女优/搜索12条/页、海报icdn s720档720x484、详情embed换/stream?id=出m3u8单档1280x720(分片总时长10518秒正片,播放须带embed Referer否则CF拦)。两站分类排现有688后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组+筛选跟前面站一样,画质720单档如实标,搜索并入全站搜索。现有资源/排序/首页秒进不动。
@@ -1775,6 +1775,10 @@ class Spider(BaseSpider):
                         self._home_list()
                     except Exception:
                         pass
+                    try:
+                        self._preparse_first([{"vod_id": i[0]} for i in _items[:4]])  # tv163:首页海报齐后预解析前4条,点开秒播不抢首页
+                    except Exception:
+                        pass
                     self._prefetch_top()
                 _t.Thread(target=_later, daemon=True).start()
             except Exception:
@@ -1995,7 +1999,9 @@ class Spider(BaseSpider):
                         _rtid = _pitems[0][4] if len(_pitems[0]) > 4 else (cats[0][0] if cats else tid)
                         Spider._group_pick[tid] = _rtid
                         self._preset_refresh(tid, _rtid)
-                        return {"list": self._preset_items(_pitems), "page": 1,
+                        _lst = self._preset_items(_pitems)
+                        self._preparse_first(_lst)  # tv163:预置首屏也预解析前4条,点开秒播
+                        return {"list": _lst, "page": 1,
                                 "pagecount": 999, "limit": 8, "total": 999999}
                 for _ct, _cn in _try:
                     if time.time() > _deadline:
@@ -2015,7 +2021,9 @@ class Spider(BaseSpider):
                 for _gid, _items in (self._preset().get("groups") or {}).items():
                     if _items and len(_items[0]) > 4 and _items[0][4] == tid:
                         self._preset_refresh(_gid, tid)
-                        return {"list": self._preset_items(_items), "page": 1,
+                        _lst = self._preset_items(_items)
+                        self._preparse_first(_lst)  # tv163:预置首屏也预解析前4条,点开秒播
+                        return {"list": _lst, "page": 1,
                                 "pagecount": 999, "limit": 8, "total": 999999}
         except Exception:
             pass
@@ -2129,10 +2137,11 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(1.0)  # tv153:海报已并行预取,预解析1秒后跑点播命中缓存秒起
-                for vid in targets:
-                    self.detailContent([vid])
-                    _t.Event().wait(0.15)  # tv148:间隔缩短,不抢播放带宽
+                _t.Event().wait(0.4)  # tv163:起播再提速,列表已出海报并行中,预解析0.4秒后跑点开命中播放缓存秒播
+                from concurrent.futures import ThreadPoolExecutor as _TPE
+                _ex = _TPE(max_workers=2)  # tv163:前4条2路并行预解析,点哪条都备好;2路不抢海报带宽
+                list(_ex.map(lambda vid: self.detailContent([vid]), targets))
+                _ex.shutdown(wait=False)
             except Exception:
                 pass
         try:
@@ -2720,6 +2729,15 @@ class Spider(BaseSpider):
         _dk = "detail|" + str(page)
         _hit = Spider._cache.get(_dk)
         if _hit and time.time() - _hit[0] < 1200:
+            if not str(page).startswith(("cb|", "sc|")):
+                try:
+                    import threading as _th
+                    _pp = _hit[1]["list"][0]["vod_play_url"].split("$$$")[0]
+                    _ff = _hit[1]["list"][0]["vod_play_from"].split("$$$")[0]
+                    _th.Thread(target=lambda: self.playerContent(_ff, _pp.split("$", 1)[1], []),
+                               daemon=True).start()  # tv163:详情缓存命中也预解析默认线,点播秒起
+                except Exception:
+                    pass
             return _hit[1]
         title, pic, page_text = "", "", ""
         if page.startswith("beeg|"):
@@ -3596,7 +3614,9 @@ class Spider(BaseSpider):
                 mr = sess.get(cands[0], headers=headers, timeout=3)
                 master_url, master_text = mr.url, mr.text or ""
                 if "#EXTM3U" in master_text:
-                    return master_url  # tv153:master直接给播放器自适应,少一跳
+                    if "#EXT-X-STREAM-INF" in master_text:
+                        self._cache_put("master|" + master_url, master_text)  # tv163:已抓master入缓存,选档不重复抓起播快一跳
+                    return master_url
                 if ".mp4" in master_url:
                     return master_url
             except Exception:
