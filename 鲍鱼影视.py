@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# tv161加站sexvid+zbporn+滑动优化:老板让剩下两个加上。实测sexvid分类40条/页海报428x241、get_file带v-acctoken分720p/480p真档(tkhd1280x720/853x480,mvhd时长对备注),官网多8分钟短片故分类走duration最长排序池(亚洲12-15分钟/日本9-12分钟起)时长备注如实;zbporn分类48条/页搜索60条/页海报396x297、get_file主档新片真1280x720老日本片源424x238如实、360p省流档。两站各28分类排现有744后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组筛选跟前面一样,搜索并入全站。滑动优化:海报缓存1500->2500/标题图缓存600->1200/分类池缓存60->90类不淘汰、下一页预取2页->3页且预取通道6->8路、补上游阈值剩6页->8页提前备货、列表等海报2.0秒封顶改7/8齐且等满0.9秒先出(缺图代理在飞加入不重抓不逐张蹦)、sexvid/zbporn海报不走KVS preview大图转换(sexvid preview实测700KB一张会拖滑动,保留428x241/396x297源图)。现有资源/排序/首页不动。
 # tv160加站javtiful+123av:老板选加两站粉嫩日本女优正片。实测javtiful分类/女优/搜索页23-24条/页、海报512x288、POST /video/id/playback带ticket换720p单档mp4(302跳R2,ffprobe1280x720/7439秒正片);123av分类/女优/搜索12条/页、海报icdn s720档720x484、详情embed换/stream?id=出m3u8单档1280x720(分片总时长10518秒正片,播放须带embed Referer否则CF拦)。两站分类排现有688后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组+筛选跟前面站一样,画质720单档如实标,搜索并入全站搜索。现有资源/排序/首页秒进不动。
 # tv159泰国补量+薄分类:老板截图问TEENXY泰国就这点视频吗。实测官网search/thai只有1页39条、标题含Thai过滤27条,第2页404;20个多关键词(thailand/thai girl/babe/beauty/may thai等)全是27子集零新增,官网泰国真总量就27。补:TEENXY泰国搜索改跨站泰国合并池(TEENXY27优先+XV/XNXX/PH/Beeg/Eporner/PornOne/TXXX/HClips/Upornia/HDZog/YouPorn/RedTube/Tube8/Thumbzilla/SunPorno/EmpFlix泰国搜索各1-3页,标题必须含thai/thailand/泰文才收不混其他国家,同名去重,备注标站名)。全688分类扫薄(低并发重扫假空):真一页薄=TEENXY冷门国家合并池1-15条(哈萨克/斯里兰卡/白俄/斯洛伐克/丹麦/阿富汗各1,土耳其/瑞典/古巴/爱尔兰/南非/波多黎各各2,菲律宾/越南/澳大利亚各3等,官网扩词实测零增益如实),精选搜索扩词补量:泰国精选12->23/中国精选12->16/英国精选11->22/日本精选25->48/俄罗斯精选16->37(加girl/model/amateur/may thai等词)。分类688左边排序/三档线/正片时长/海报整页齐/首页秒进不动。
 # tv158假片换正片:老板反馈部分视频就4分钟+截图EliteBabes总时长4:00带SEXART水印。全站逐个抽样3条ffprobe实测:EliteBabes全237-241秒=官网4分钟预览(正片MetArt/SexArt付费,改档403攻不破)如实标预览4分钟不冒充;HClips/Upornia/HDZog最新池95%恰7:59-8:00封顶短片(官网API实测)换most-commented正片池+剔封顶条,亚洲/搜索剔封顶留正片;EmpFlix/PornZog个别8:00封顶剔除;2分钟内短上传剔除(Rule34/直播保留);时长备注截断12字改24字。其他站实测正片:TEENXY9:59-17:35/爱交25-46分/Porntrex24-46分/XV10-16分/XNXX13-23分/PH9-25分/YP12-15分/RedTube13-17分/Beeg25-34分/Eporner8-45分/SunPorno23-28分/PornOne8-30分/TXXX5-19分真时长/xHamster6-8分官网短上传。分类688左边排序/三档线/海报整页齐/首页秒进不动。
@@ -801,6 +802,64 @@ class Spider(BaseSpider):
         ('av123|actresses/mina-kitano', '123AV·女优·北野未奈'),
         ('av123|actresses/miu-shiramine', '123AV·女优·白峰美羽'),
         ('av123|actresses/nagi-hikaru', '123AV·女优·凪光'),
+        # tv161新站sexvid(亚洲/日本粉嫩,排现有744后面;duration最长排序避8分钟短片池)
+        ('sexvid|home', 'Sexvid·全部热门'),
+        ('sexvid|c/asian/duration', 'Sexvid·亚洲粉嫩'),
+        ('sexvid|c/japanese/duration', 'Sexvid·日本粉嫩'),
+        ('sexvid|c/chinese/duration', 'Sexvid·中国'),
+        ('sexvid|c/thai/duration', 'Sexvid·泰国'),
+        ('sexvid|c/asian/date', 'Sexvid·亚洲最新'),
+        ('sexvid|c/japanese/date', 'Sexvid·日本最新'),
+        ('sexvid|c/babes/duration', 'Sexvid·美女粉嫩'),
+        ('sexvid|c/petite/duration', 'Sexvid·身材苗条'),
+        ('sexvid|c/shaved/duration', 'Sexvid·白虎粉嫩'),
+        ('sexvid|c/masturbation/duration', 'Sexvid·自慰'),
+        ('sexvid|c/solo/duration', 'Sexvid·单人自慰'),
+        ('sexvid|c/squirting/duration', 'Sexvid·喷水'),
+        ('sexvid|c/stockings/duration', 'Sexvid·丝袜'),
+        ('sexvid|c/lingerie/duration', 'Sexvid·内衣'),
+        ('sexvid|c/massage/duration', 'Sexvid·按摩'),
+        ('sexvid|c/amateur/duration', 'Sexvid·素人'),
+        ('sexvid|c/homemade/duration', 'Sexvid·自拍'),
+        ('sexvid|c/pov/duration', 'Sexvid·POV'),
+        ('sexvid|c/big-ass/duration', 'Sexvid·美臀'),
+        ('sexvid|c/tits/duration', 'Sexvid·美乳'),
+        ('sexvid|c/hardcore/duration', 'Sexvid·硬核'),
+        ('sexvid|c/anal/duration', 'Sexvid·肛交'),
+        ('sexvid|c/interracial/duration', 'Sexvid·跨种族'),
+        ('sexvid|c/latina/duration', 'Sexvid·拉丁'),
+        ('sexvid|c/russian/duration', 'Sexvid·俄罗斯'),
+        ('sexvid|c/indian/duration', 'Sexvid·印度'),
+        ('sexvid|c/old-young/duration', 'Sexvid·熟女'),
+        # tv161新站zbporn(亚洲/日本,排sexvid后面)
+        ('zbporn|latest-updates', 'ZBPorn·全部最新'),
+        ('zbporn|most-popular', 'ZBPorn·全部热门'),
+        ('zbporn|categories/asian', 'ZBPorn·亚洲粉嫩'),
+        ('zbporn|categories/japanese', 'ZBPorn·日本粉嫩'),
+        ('zbporn|search/chinese', 'ZBPorn·中国搜索'),
+        ('zbporn|search/thai', 'ZBPorn·泰国搜索'),
+        ('zbporn|search/korean', 'ZBPorn·韩国搜索'),
+        ('zbporn|search/filipina', 'ZBPorn·菲律宾搜索'),
+        ('zbporn|categories/babes', 'ZBPorn·美女粉嫩'),
+        ('zbporn|categories/brunettes', 'ZBPorn·黑发美女'),
+        ('zbporn|categories/blondes', 'ZBPorn·金发美女'),
+        ('zbporn|categories/big-tits', 'ZBPorn·大胸'),
+        ('zbporn|categories/big-asses', 'ZBPorn·美臀'),
+        ('zbporn|categories/tits', 'ZBPorn·美乳'),
+        ('zbporn|categories/close-ups', 'ZBPorn·特写粉嫩'),
+        ('zbporn|categories/solo', 'ZBPorn·单人自慰'),
+        ('zbporn|categories/fingering', 'ZBPorn·扣逼自慰'),
+        ('zbporn|categories/sex-toys', 'ZBPorn·玩具自慰'),
+        ('zbporn|categories/stockings', 'ZBPorn·丝袜'),
+        ('zbporn|categories/massage', 'ZBPorn·按摩'),
+        ('zbporn|categories/amateur', 'ZBPorn·素人'),
+        ('zbporn|categories/webcams', 'ZBPorn·主播'),
+        ('zbporn|categories/pornstars', 'ZBPorn·女优'),
+        ('zbporn|categories/hd-videos', 'ZBPorn·高画质'),
+        ('zbporn|categories/creampie', 'ZBPorn·中出'),
+        ('zbporn|categories/shemales', 'ZBPorn·变性'),
+        ('zbporn|categories/milfs', 'ZBPorn·熟女'),
+        ('zbporn|categories/russian', 'ZBPorn·俄罗斯'),
     ]
     CATS = _sort_cats(CATS)
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
@@ -1080,7 +1139,8 @@ class Spider(BaseSpider):
                 ("xhcdn", "https://xhamster.com/"), ("xvideos-cdn", "https://www.xvideos.com/"),
                 ("xnxx-cdn", "https://www.xnxx.com/"), ("strpst", "https://stripchat.com/"),
                 ("rule34video", "https://rule34video.com/"), ("javtiful.com", "https://javtiful.com/"),
-                ("123av.me", "https://123av.com/"), ("123av.com", "https://123av.com/"))
+                ("123av.me", "https://123av.com/"), ("123av.com", "https://123av.com/"),
+                ("sexvid.xxx", "https://www.sexvid.xxx/"), ("zbporn.com", "https://zbporn.com/"))
         for _h, _r in _map:
             if _h in url:
                 if _r:
@@ -1113,7 +1173,7 @@ class Spider(BaseSpider):
         # tv152:后台预热最多2路、下页最多6路同时跑,当前页永远有空通道插队;
         # 不限流时后台224张预热占满8路,当前页反而排队更慢(实测Elite/Stripchat中招)。
         cond = Spider._pic_cond
-        caps = {0: 24, 1: 6, 2: 1}  # tv154:当前页24路独占,下页6,后台只1路不抢真机带宽
+        caps = {0: 24, 1: 8, 2: 1}  # tv161滑动:下页预取通道6->8路  # tv154:当前页24路独占,下页6,后台只1路不抢真机带宽
         while True:
             with cond:
                 job = None; prio = 0
@@ -1169,6 +1229,7 @@ class Spider(BaseSpider):
         # tv152:当前页海报并行抓,齐了(或预算到)再出列表,壳子拿到全是缓存秒出;
         # 旧版列表先出,壳子串行请求首图要等预取1-2.7秒,后面才陆续出。
         deadline = time.time() + budget
+        _t0 = time.time()
         want = [j for j in dict.fromkeys(jobs) if j]
         while time.time() < deadline:
             done = 0
@@ -1180,6 +1241,8 @@ class Spider(BaseSpider):
                     done += 1
             if done >= len(want):
                 break
+            if len(want) >= 8 and done >= len(want) - 1 and time.time() - _t0 > 0.9:
+                break  # tv161滑动:7/8齐且等满0.9秒先出列表,缺1张代理在飞壳子加入不重抓,不为慢图卡整页
             # tv155:一页海报一次性整齐出,等全齐才出列表(预算封顶防骨架屏干等),不再够一半就出逐张蹦
             time.sleep(0.03)
     def _pic_fetch_now(self, url):
@@ -1213,8 +1276,8 @@ class Spider(BaseSpider):
                 except Exception:
                     pass
             if _out[0] == 200:
-                if len(Spider._pic_bytes) > 1500:
-                    for _k in list(Spider._pic_bytes)[:300]:
+                if len(Spider._pic_bytes) > 2500:  # tv161滑动:海报缓存扩容,来回滑不重抓
+                    for _k in list(Spider._pic_bytes)[:500]:
                         Spider._pic_bytes.pop(_k, None)
                 Spider._pic_bytes[url] = _out
             return _out
@@ -1295,6 +1358,8 @@ class Spider(BaseSpider):
             return u[:-5] + ".jpg"  # TEENXY 300x170源图上限，jpg版10KB比webp5KB锐利不糊(老板截图反馈)
         if "elitebabes.com" in u and "_masonry_" in u:
             return re.sub(r"_masonry_\d+", "_masonry_800", u)  # tv156:Elite官网800x450实测,旧600x338糊
+        if "sexvid.xxx" in u or "zbporn.com" in u:
+            return u  # tv161:两站保留428x241/396x297源图,preview大图sexvid实测700KB拖滑动
         m = re.match(r"(https?://([^/]+)/contents/videos_screenshots/\d+/\d+)/(?:preview|\d{3,4}x\d{3,4}/\d+)\.jpg", u)
         if m:
             # tv155:KVS系preview.jpg是官网大图原图(实测640x360-1920x1080),旧版小档240-360宽糊
@@ -1314,11 +1379,11 @@ class Spider(BaseSpider):
                 "vod_pic": pic,
                 "vod_remarks": (v.get("vod_remarks") or "")[:24],  # tv158:时长备注不截断
             })
-        if len(Spider._pic_cache) > 600:
-            for k in list(Spider._pic_cache)[:200]:
+        if len(Spider._pic_cache) > 1200:  # tv161滑动:详情图缓存扩容
+            for k in list(Spider._pic_cache)[:300]:
                 Spider._pic_cache.pop(k, None)
-        if len(Spider._title_cache) > 600:
-            for k in list(Spider._title_cache)[:200]:
+        if len(Spider._title_cache) > 1200:
+            for k in list(Spider._title_cache)[:300]:
                 Spider._title_cache.pop(k, None)
         _jobs = [Spider._pic_raw.get(v["vod_pic"], "") for v in out]
         self._pic_prefetch(_jobs, prio=prio)  # tv152:优先级调度预取
@@ -1451,7 +1516,8 @@ class Spider(BaseSpider):
                       "txxx": 9, "hclips": 10, "upornia": 11, "hdzog": 12,
                       "pornzog": 13, "redtube": 14, "tube8": 15, "thumbzilla": 16,
                       "eporner": 17, "pornone": 18, "empflix": 19, "sunporno": 20,
-                      "rule34": 21, "cb": 22, "sc": 23, "javtiful": 24, "av123": 25}
+                      "rule34": 21, "cb": 22, "sc": 23, "javtiful": 24, "av123": 25,
+                      "sexvid": 26, "zbporn": 27}
         _asian_order = ['XVideos·亚洲大长腿', 'XVideos·亚洲特写搜索', 'XVideos·亚洲主播女神搜索', 'TEENXY·亚洲', 'TEENXY·日本', 'TEENXY·中国搜索', 'TEENXY·泰国搜索', 'TEENXY·韩国搜索', 'EliteBabes·亚洲搜索', 'EliteBabes·韩国搜索', 'EliteBabes·中国搜索', 'Beeg·亚洲', 'Beeg·日本', 'Beeg·韩国', 'Beeg·中国', 'Beeg·泰国', 'Porntrex·亚洲', 'Porntrex·日本', 'XVideos·中国网红搜索', 'XVideos·探花搜索', 'XVideos·糖心搜索', 'XVideos·天美免费搜索', 'XVideos·蜜桃搜索', 'XVideos·91制片厂搜索', 'XVideos·韩国', 'XVideos·日本', 'XVideos·泰国', 'XVideos·越南', 'XVideos·菲律宾', 'XVideos·印尼', 'XVideos·马来西亚', 'XVideos·台湾', 'XVideos·香港', 'XVideos·亚洲', 'Pornhub·亚洲', 'Pornhub·日本', 'Pornhub·韩国', 'Pornhub·中国', 'Pornhub·泰国', 'XNXX·亚洲', 'XNXX·日本', 'XNXX·韩国', 'XNXX·中国', 'XNXX·泰国', 'YouPorn·亚洲', 'RedTube·亚洲', 'Tube8·亚洲', 'Eporner·亚洲', 'PornOne·亚洲', 'xHamster·亚洲', 'TXXX·亚洲', 'SunPorno·亚洲', 'PornZog·亚洲', 'Rule34Video·亚洲', 'HClips·亚洲', 'Upornia·亚洲', 'HDZog·亚洲', 'YouPorn·日本', 'YouPorn·韩国', 'RedTube·日本', 'RedTube·韩国', 'Tube8·日本', 'Tube8·韩国', 'Eporner·日本', 'Eporner·韩国', 'PornOne·日本', 'PornOne·韩国', 'xHamster·日本', 'xHamster·韩国', 'TXXX·日本', 'TXXX·韩国', 'PornZog·日本', 'PornZog·韩国', 'Rule34Video·日本', 'Rule34Video·韩国', 'HClips·日本', 'HClips·韩国', 'Upornia·日本', 'Upornia·韩国', 'HDZog·日本', 'HDZog·韩国', 'Thumbzilla·亚洲', 'Thumbzilla·日本', 'Thumbzilla·韩国', 'SunPorno·日本', 'SunPorno·韩国', 'EmpFlix·亚洲', 'EmpFlix·日本', 'EmpFlix·韩国', 'Chaturbate·直播·亚洲', 'Chaturbate·直播·亚洲女', 'Chaturbate·直播·中国', 'Stripchat·直播·中国', 'Stripchat·直播·亚洲', 'YouPorn·泰国', 'RedTube·中国', 'RedTube·泰国', 'Tube8·中国', 'Tube8·泰国', 'Thumbzilla·中国', 'Thumbzilla·泰国', 'Eporner·中国', 'Eporner·泰国', 'Eporner·菲律宾', 'PornOne·中国', 'PornOne·泰国', 'xHamster·中国', 'SunPorno·中国', 'SunPorno·泰国', 'EmpFlix·中国', 'EmpFlix·泰国', 'PornZog·中国', 'PornZog·泰国', 'TXXX·中国', 'TXXX·泰国', 'HClips·中国', 'HClips·泰国', 'Upornia·中国', 'Upornia·泰国', 'HDZog·中国', 'HDZog·泰国']
         def _norm_name(n):
             return re.sub(r'[\U0001F1E6-\U0001F1FF]{2}|🌏|🌎|🌍|🌙', '', n)
@@ -1496,7 +1562,7 @@ class Spider(BaseSpider):
                       "xnxx", "youporn", "xhamster", "txxx", "hclips", "upornia",
                       "hdzog", "pornzog", "redtube", "tube8", "thumbzilla",
                       "eporner", "pornone", "empflix", "sunporno", "rule34",
-                      "cb", "sc", "javtiful", "av123"]
+                      "cb", "sc", "javtiful", "av123", "sexvid", "zbporn"]
         order.sort(key=lambda pre: site_order.index(pre) if pre in site_order else 99)
         groups = [("nikia|recommend", "Nikia·推荐", None),
                   ("group|site:teenxy", sites["teenxy"][0][1].split("·")[0], sites["teenxy"]),
@@ -1912,8 +1978,8 @@ class Spider(BaseSpider):
             if time.time() - _t_start > 9 and len(pool) > start:
                 break  # tv151:9秒预算,本页已有货就先出,不让下滑无限转圈
         if not _live and pool:  # tv148:空池子永不缓存
-            if len(_pc) > 60:
-                for _k in list(_pc)[:20]:
+            if len(_pc) > 90:  # tv161滑动:分类池缓存扩到90类,切换来回不重抓
+                for _k in list(_pc)[:30]:
                     _pc.pop(_k, None)
             _pc[tid] = [time.time(), pool, seen, upstream, exhausted]
         pool = list(pool)  # 副本做大海报后置,不污染缓存池顺序
@@ -1929,10 +1995,10 @@ class Spider(BaseSpider):
                         big = 0
                 kept.append(v)
             pool = kept + deferred
-        sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=2.0)  # tv155:等一页海报全齐再出(上限1.6秒),一次性整齐不逐张蹦,不再骨架屏1-2秒;海报最高优先在飞壳子加入不重抓
+        sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=1.6)  # tv161滑动:等海报封顶2.0->1.6秒  # tv155:等一页海报全齐再出(上限1.6秒),一次性整齐不逐张蹦,不再骨架屏1-2秒;海报最高优先在飞壳子加入不重抓
         if len(pool) > start + PAGE:
-            self._shrink_list(pool[start + PAGE:start + PAGE * 3], prio=1)  # tv154:下两页海报一并预取,下滑不黑屏
-        if not exhausted and len(pool) - (start + PAGE) < PAGE * 6:  # tv152:剩<6页就备下上游,下滑不撞补页等待
+            self._shrink_list(pool[start + PAGE:start + PAGE * 4], prio=1)  # tv161滑动:下三页海报一并预取,下滑不黑屏
+        if not exhausted and len(pool) - (start + PAGE) < PAGE * 8:  # tv161滑动:剩8页就备下上游  # tv152:剩<6页就备下上游,下滑不撞补页等待
             # tv151:池子剩不到4页就提前抓下上游页,滑到补页点时货已在缓存
             self._bg_refresh("cat|%s|%s" % (tid, upstream), tid, upstream)
         pagecount = max(1, (len(pool) + PAGE - 1) // PAGE) if exhausted else 999
@@ -2340,6 +2406,10 @@ class Spider(BaseSpider):
                 vids = self._javtiful_list(page, path)
             elif site == "av123":
                 vids = self._av123_list(page, path)
+            elif site == "sexvid":
+                vids = self._sexvid_list(page, path)
+            elif site == "zbporn":
+                vids = self._zbporn_list(page, path)
             elif tid == "teenxy|search/thai":
                 # tv159:官网泰国搜索只有1页27条(多关键词零新增),跨站合并泰国真内容补量。
                 # 标题必须含thai/thailand/泰文才收,不混其他国家;TEENXY优先,备注标站名。
@@ -2484,6 +2554,10 @@ class Spider(BaseSpider):
             return [("720P预览4分钟", "720"), ("360P预览", "360")]  # tv158:官网全4分钟预览(正片付费)如实标
         if "javtiful.com" in p or "123av.com" in p:
             return [("720P", "720")]  # tv160:两站官网实测720单档正片,无1080/480不虚标
+        if "sexvid.xxx" in p:
+            return [("720P", "720"), ("480P", "480")]  # tv161:官网get_file实测720/480真档
+        if "zbporn.com" in p:
+            return [("720P", "720"), ("360P省流", "360")]  # tv161:主档新片真720(老片源低清如实),360省流档
         if "eporner.com" in p:
             return [("720P", "720"), ("480P", "480")]  # 官网labels最高720p
         if "porntrex.com" in p:
@@ -2546,7 +2620,8 @@ class Spider(BaseSpider):
                        ("rule34video.com", "Rule34"), ("txxx.com", "TXXX"),
                        ("hclips.com", "HClips"), ("upornia.com", "Upornia"),
                        ("hdzog.com", "HDZog"), ("javtiful.com", "Javtiful"),
-                       ("123av.com", "123AV")):
+                       ("123av.com", "123AV"), ("sexvid.xxx", "Sexvid"),
+                       ("zbporn.com", "ZBPorn")):
             if _h in page:
                 _site = _n
                 break
@@ -2665,6 +2740,8 @@ class Spider(BaseSpider):
             lambda: self._sc_list(1, "search:" + ekey),
             lambda: self._javtiful_list(1, "search?q=" + quote(ekey)),
             lambda: self._av123_list(1, "search?keyword=" + quote(ekey)),
+            lambda: self._sexvid_list(1, "s/" + quote(ekey)),
+            lambda: self._zbporn_list(1, "search/" + quote(ekey)),
         ] + [(lambda s=site: job_tube(s)) for site in self.TUBE] \
             + [(lambda h=h, l=l: job_txxx(h, l))
                for h, l in (("txxx.com", "TXXX"), ("hclips.com", "HClips"),
@@ -2682,7 +2759,7 @@ class Spider(BaseSpider):
                     except Exception:
                         results[fut_map[f]] = []
                     _done += 1
-                    if _done >= 23 or (_done >= 20 and time.time() - _t0 >= 6):
+                    if _done >= 25 or (_done >= 22 and time.time() - _t0 >= 6):  # tv161:搜索加两站等齐数同步
                         break  # 等齐大半站就出,不等最慢2站拖满8秒
             except Exception:
                 pass
@@ -2916,6 +2993,14 @@ class Spider(BaseSpider):
                 u, _ref = self._av123_play(page)
                 if u:
                     return ok(u, {"User-Agent": self.DUA, "Referer": _ref})
+            elif "sexvid.xxx" in page:
+                u = self._kvs_play(page, quality, "https://www.sexvid.xxx/")
+                if u:
+                    return ok(u, {"User-Agent": self.DUA, "Referer": page})
+            elif "zbporn.com" in page:
+                u = self._kvs_play(page, quality, "https://zbporn.com/")
+                if u:
+                    return ok(u, {"User-Agent": self.DUA, "Referer": page})
             elif "teenxy.com" in page:
                 u = self._teenxy_play(page, quality)
                 if u:
@@ -4118,6 +4203,91 @@ class Spider(BaseSpider):
         except Exception:
             stream = ""
         return stream, embed  # 播放须带embed Referer,否则CDN被CF拦(实测)
+    # tv161新站sexvid+zbporn:KVS结构,亚洲/日本粉嫩优先,画质如实
+    def _parse_kvs(self, page_html, site):
+        items, seen = [], set()
+        if site == "sexvid":
+            pat = r'<a href="(https://www\.sexvid\.xxx/[^"]+\.html)" title="([^"]+)" class="thumb'
+            label = "Sexvid"
+        else:
+            pat = r'<a class="th-image-link" href="(https://zbporn\.com/videos/\d+/[^"]+)" title="([^"]+)"'
+            label = "ZBPorn"
+        matches = list(re.finditer(pat, page_html or ""))
+        for i, m in enumerate(matches):
+            url, title = m.group(1), self._clean(m.group(2))
+            if url in seen or any(w in title.lower() for w in self.BLOCK_WORDS):
+                continue
+            seen.add(url)
+            end = matches[i + 1].start() if i + 1 < len(matches) else m.start() + 3000
+            block = (page_html or "")[m.start():min(end, m.start() + 3000)]
+            pics = re.findall(r'(https://[^" ]+/contents/videos_screenshots/[^" ]+\.jpg)', block)
+            pic = ""
+            if pics:
+                def _w(u):
+                    mm = re.search(r'/(\d+)x\d+/', u)
+                    return int(mm.group(1)) if mm else 0
+                pic = max(pics, key=_w)  # srcset最大档:sexvid428x241/zbporn396x297
+            dur = re.search(r'class="time"><i[^>]*></i><span>([\d:]+)</span>', block) or \
+                re.search(r'class="th-duration">([\d:]+)<', block)
+            items.append({"vod_id": url, "vod_name": title, "vod_pic": pic,
+                          "vod_remarks": (label + " " + (dur.group(1) if dur else "")).strip()})
+            if len(items) >= 60:
+                break
+        return items
+    def _sexvid_list(self, page, path):
+        path = (path or "home").strip("/")
+        if path == "home":
+            url = "https://www.sexvid.xxx/" if page <= 1 else "https://www.sexvid.xxx/%d/" % page
+        else:
+            url = "https://www.sexvid.xxx/%s/" % path
+            if page > 1:
+                url += "%d/" % page
+        text = self._fetch_race(url, "https://www.sexvid.xxx/", marker="thumb th",
+                                ua=self.DUA, n=2, timeout=4)
+        return self._parse_kvs(text, "sexvid")
+    def _zbporn_list(self, page, path):
+        path = (path or "latest-updates").strip("/")
+        url = "https://zbporn.com/%s/" % path
+        if page > 1:
+            url += "%d/" % page
+        text = self._fetch_race(url, "https://zbporn.com/", marker="th-image-link",
+                                ua=self.DUA, n=2, timeout=4)
+        return self._parse_kvs(text, "zbporn")
+    def _kvs_play(self, page, quality, home):
+        # get_file带v-acctoken令牌现抽,跟302到CDN终址给播放器少一跳;Referer带详情页
+        text = self._fetch_race(page, home, marker="get_file", ua=self.DUA, n=2, timeout=4)
+        text = (text or "").replace("\\/", "/").replace("&amp;", "&")
+        files = sorted(set(re.findall(
+            r'https?://[^"\']+/get_file/[^"\']+\.mp4/\?v-acctoken=[^"\']+', text)))
+        if not files:
+            files = sorted(set(re.findall(
+                r'https?://[^"\']+/get_file/[^"\']+\.mp4/[^"\']*', text)))
+        if not files:
+            return ""
+        pick = ""
+        cand = [u for u in files if "_%sp.mp4" % quality in u]
+        if cand:
+            pick = cand[0]
+        if not pick and quality in ("720", "1080"):
+            cand = [u for u in files if not re.search(r'_\d+p\.mp4', u)]
+            pick = cand[0] if cand else ""  # zbporn主档无后缀=720档,优先于360省流
+        if not pick:
+            for want in self._want_order(quality):
+                cand = [u for u in files if "_%sp.mp4" % want in u]
+                if cand:
+                    pick = cand[0]
+                    break
+        pick = pick or files[0]
+        try:
+            r = self._session().get(pick, headers={"User-Agent": self.DUA,
+                                    "Referer": page}, timeout=(2, 4),
+                                    allow_redirects=False)
+            loc = r.headers.get("Location") or ""
+            if loc.startswith("http"):
+                return loc
+        except Exception:
+            pass
+        return pick
     def _parse_teenxy(self, page_html):
         items, seen, seen_pic = [], set(), set()
         text = page_html or ""
