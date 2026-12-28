@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# tv162加站koreanpornmovie+porndig:老板选韩国站+porndig都加。实测韩国站WordPress结构首页75条/页海报1222x660大图、详情直出koreanporn.stream mp4真1280x720正片60-75分钟720单档、站内?s=搜索空故搜索绕tag/标题过滤、起播重试;porndig频道36条/页海报升640x360、详情二跳player页抽h264多档(360/540/720/1080,官网有哪档给哪档不虚标480)、搜索走/videos/s=kw。两站各28分类排现有800后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组筛选跟前面一样,韩国粉嫩/亚洲粉嫩优先。现有资源/排序/首页/滑动不动。
 # tv161加站sexvid+zbporn+滑动优化:老板让剩下两个加上。实测sexvid分类40条/页海报428x241、get_file带v-acctoken分720p/480p真档(tkhd1280x720/853x480,mvhd时长对备注),官网多8分钟短片故分类走duration最长排序池(亚洲12-15分钟/日本9-12分钟起)时长备注如实;zbporn分类48条/页搜索60条/页海报396x297、get_file主档新片真1280x720老日本片源424x238如实、360p省流档。两站各28分类排现有744后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组筛选跟前面一样,搜索并入全站。滑动优化:海报缓存1500->2500/标题图缓存600->1200/分类池缓存60->90类不淘汰、下一页预取2页->3页且预取通道6->8路、补上游阈值剩6页->8页提前备货、列表等海报2.0秒封顶改7/8齐且等满0.9秒先出(缺图代理在飞加入不重抓不逐张蹦)、sexvid/zbporn海报不走KVS preview大图转换(sexvid preview实测700KB一张会拖滑动,保留428x241/396x297源图)。现有资源/排序/首页不动。
 # tv160加站javtiful+123av:老板选加两站粉嫩日本女优正片。实测javtiful分类/女优/搜索页23-24条/页、海报512x288、POST /video/id/playback带ticket换720p单档mp4(302跳R2,ffprobe1280x720/7439秒正片);123av分类/女优/搜索12条/页、海报icdn s720档720x484、详情embed换/stream?id=出m3u8单档1280x720(分片总时长10518秒正片,播放须带embed Referer否则CF拦)。两站分类排现有688后面(站组排最后,亚洲/颜值筛选靠后),左边小窗分组+筛选跟前面站一样,画质720单档如实标,搜索并入全站搜索。现有资源/排序/首页秒进不动。
 # tv159泰国补量+薄分类:老板截图问TEENXY泰国就这点视频吗。实测官网search/thai只有1页39条、标题含Thai过滤27条,第2页404;20个多关键词(thailand/thai girl/babe/beauty/may thai等)全是27子集零新增,官网泰国真总量就27。补:TEENXY泰国搜索改跨站泰国合并池(TEENXY27优先+XV/XNXX/PH/Beeg/Eporner/PornOne/TXXX/HClips/Upornia/HDZog/YouPorn/RedTube/Tube8/Thumbzilla/SunPorno/EmpFlix泰国搜索各1-3页,标题必须含thai/thailand/泰文才收不混其他国家,同名去重,备注标站名)。全688分类扫薄(低并发重扫假空):真一页薄=TEENXY冷门国家合并池1-15条(哈萨克/斯里兰卡/白俄/斯洛伐克/丹麦/阿富汗各1,土耳其/瑞典/古巴/爱尔兰/南非/波多黎各各2,菲律宾/越南/澳大利亚各3等,官网扩词实测零增益如实),精选搜索扩词补量:泰国精选12->23/中国精选12->16/英国精选11->22/日本精选25->48/俄罗斯精选16->37(加girl/model/amateur/may thai等词)。分类688左边排序/三档线/正片时长/海报整页齐/首页秒进不动。
@@ -860,6 +861,64 @@ class Spider(BaseSpider):
         ('zbporn|categories/shemales', 'ZBPorn·变性'),
         ('zbporn|categories/milfs', 'ZBPorn·熟女'),
         ('zbporn|categories/russian', 'ZBPorn·俄罗斯'),
+        # tv162新站koreanpornmovie(韩国粉嫩电影正片,排现有800后面)
+        ('korean|home', '韩国粉嫩·全部最新'),
+        ('korean|category/korean', '韩国粉嫩·韩国电影'),
+        ('korean|tag/korean-erotic', '韩国粉嫩·韩国情色粉嫩'),
+        ('korean|tag/asian-erotic', '韩国粉嫩·亚洲情色'),
+        ('korean|tag/beautiful-girl', '韩国粉嫩·美女粉嫩'),
+        ('korean|tag/actress', '韩国粉嫩·女演员'),
+        ('korean|tag/celebrity-porn-movies', '韩国粉嫩·明星女神'),
+        ('korean|tag/young', '韩国粉嫩·年轻美女'),
+        ('korean|tag/big-tits', '韩国粉嫩·大胸'),
+        ('korean|tag/nude-boobs', '韩国粉嫩·美乳'),
+        ('korean|tag/wife', '韩国粉嫩·人妻'),
+        ('korean|tag/sister', '韩国粉嫩·姐姐'),
+        ('korean|tag/mother', '韩国粉嫩·妈妈'),
+        ('korean|tag/milf', '韩国粉嫩·熟女'),
+        ('korean|tag/amateur', '韩国粉嫩·素人'),
+        ('korean|tag/lesbian', '韩国粉嫩·女同'),
+        ('korean|tag/massage', '韩国粉嫩·按摩'),
+        ('korean|tag/uniform', '韩国粉嫩·制服'),
+        ('korean|tag/nurse', '韩国粉嫩·护士'),
+        ('korean|tag/office', '韩国粉嫩·办公室OL'),
+        ('korean|tag/romance', '韩国粉嫩·浪漫剧情'),
+        ('korean|tag/drama', '韩国粉嫩·剧情'),
+        ('korean|tag/creampie', '韩国粉嫩·中出'),
+        ('korean|tag/korean-sex', '韩国粉嫩·韩国性爱'),
+        ('korean|tag/solo', '韩国粉嫩·单人'),
+        ('korean|tag/threesome', '韩国粉嫩·三人'),
+        ('korean|tag/hd', '韩国粉嫩·高画质'),
+        ('korean|tag/korean-adult-movies', '韩国粉嫩·韩国成人电影'),
+        # tv162新站porndig(亚洲频道多档,排韩国站后面)
+        ('porndig|home', 'PornDig·全部热门'),
+        ('porndig|channels/38/asian', 'PornDig·亚洲粉嫩'),
+        ('porndig|videos/s=thai', 'PornDig·泰国搜索'),
+        ('porndig|studios/42/javhd.html', 'PornDig·日本JAV'),
+        ('porndig|channels/882/full-hd', 'PornDig·全高清1080'),
+        ('porndig|channels/1172/uhd-4k', 'PornDig·超高清4K'),
+        ('porndig|channels/34/young', 'PornDig·年轻美女'),
+        ('porndig|videos/s=petite', 'PornDig·身材苗条搜索'),
+        ('porndig|channels/43/big-boobs', 'PornDig·大胸'),
+        ('porndig|channels/67/small-tits', 'PornDig·小胸粉嫩'),
+        ('porndig|channels/1198/big-ass', 'PornDig·美臀'),
+        ('porndig|channels/68/squirters', 'PornDig·喷水'),
+        ('porndig|channels/47/creampie', 'PornDig·中出'),
+        ('porndig|channels/48/masturbation', 'PornDig·自慰'),
+        ('porndig|channels/1178/solo', 'PornDig·单人自慰'),
+        ('porndig|channels/40/lesbian', 'PornDig·女同'),
+        ('porndig|channels/39/milf', 'PornDig·熟女'),
+        ('porndig|channels/41/mature', 'PornDig·成熟女人'),
+        ('porndig|channels/816/stockings', 'PornDig·丝袜'),
+        ('porndig|channels/74/massage', 'PornDig·按摩'),
+        ('porndig|channels/1233/cosplay', 'PornDig·Cosplay'),
+        ('porndig|channels/1234/nurse', 'PornDig·护士'),
+        ('porndig|channels/1243/erotic', 'PornDig·情色粉嫩'),
+        ('porndig|channels/1117/european', 'PornDig·欧洲'),
+        ('porndig|channels/36/blonde', 'PornDig·金发美女'),
+        ('porndig|channels/33/anal', 'PornDig·肛交'),
+        ('porndig|videos/s=big-tits', 'PornDig·大胸搜索'),
+        ('porndig|videos/s=cosplay', 'PornDig·Cosplay搜索'),
     ]
     CATS = _sort_cats(CATS)
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
@@ -1140,7 +1199,9 @@ class Spider(BaseSpider):
                 ("xnxx-cdn", "https://www.xnxx.com/"), ("strpst", "https://stripchat.com/"),
                 ("rule34video", "https://rule34video.com/"), ("javtiful.com", "https://javtiful.com/"),
                 ("123av.me", "https://123av.com/"), ("123av.com", "https://123av.com/"),
-                ("sexvid.xxx", "https://www.sexvid.xxx/"), ("zbporn.com", "https://zbporn.com/"))
+                ("sexvid.xxx", "https://www.sexvid.xxx/"), ("zbporn.com", "https://zbporn.com/"),
+                ("koreanpornmovie.com", "https://koreanpornmovie.com/"),
+                ("porndig.com", "https://www.porndig.com/"))
         for _h, _r in _map:
             if _h in url:
                 if _r:
@@ -1517,7 +1578,7 @@ class Spider(BaseSpider):
                       "pornzog": 13, "redtube": 14, "tube8": 15, "thumbzilla": 16,
                       "eporner": 17, "pornone": 18, "empflix": 19, "sunporno": 20,
                       "rule34": 21, "cb": 22, "sc": 23, "javtiful": 24, "av123": 25,
-                      "sexvid": 26, "zbporn": 27}
+                      "sexvid": 26, "zbporn": 27, "korean": 28, "porndig": 29}
         _asian_order = ['XVideos·亚洲大长腿', 'XVideos·亚洲特写搜索', 'XVideos·亚洲主播女神搜索', 'TEENXY·亚洲', 'TEENXY·日本', 'TEENXY·中国搜索', 'TEENXY·泰国搜索', 'TEENXY·韩国搜索', 'EliteBabes·亚洲搜索', 'EliteBabes·韩国搜索', 'EliteBabes·中国搜索', 'Beeg·亚洲', 'Beeg·日本', 'Beeg·韩国', 'Beeg·中国', 'Beeg·泰国', 'Porntrex·亚洲', 'Porntrex·日本', 'XVideos·中国网红搜索', 'XVideos·探花搜索', 'XVideos·糖心搜索', 'XVideos·天美免费搜索', 'XVideos·蜜桃搜索', 'XVideos·91制片厂搜索', 'XVideos·韩国', 'XVideos·日本', 'XVideos·泰国', 'XVideos·越南', 'XVideos·菲律宾', 'XVideos·印尼', 'XVideos·马来西亚', 'XVideos·台湾', 'XVideos·香港', 'XVideos·亚洲', 'Pornhub·亚洲', 'Pornhub·日本', 'Pornhub·韩国', 'Pornhub·中国', 'Pornhub·泰国', 'XNXX·亚洲', 'XNXX·日本', 'XNXX·韩国', 'XNXX·中国', 'XNXX·泰国', 'YouPorn·亚洲', 'RedTube·亚洲', 'Tube8·亚洲', 'Eporner·亚洲', 'PornOne·亚洲', 'xHamster·亚洲', 'TXXX·亚洲', 'SunPorno·亚洲', 'PornZog·亚洲', 'Rule34Video·亚洲', 'HClips·亚洲', 'Upornia·亚洲', 'HDZog·亚洲', 'YouPorn·日本', 'YouPorn·韩国', 'RedTube·日本', 'RedTube·韩国', 'Tube8·日本', 'Tube8·韩国', 'Eporner·日本', 'Eporner·韩国', 'PornOne·日本', 'PornOne·韩国', 'xHamster·日本', 'xHamster·韩国', 'TXXX·日本', 'TXXX·韩国', 'PornZog·日本', 'PornZog·韩国', 'Rule34Video·日本', 'Rule34Video·韩国', 'HClips·日本', 'HClips·韩国', 'Upornia·日本', 'Upornia·韩国', 'HDZog·日本', 'HDZog·韩国', 'Thumbzilla·亚洲', 'Thumbzilla·日本', 'Thumbzilla·韩国', 'SunPorno·日本', 'SunPorno·韩国', 'EmpFlix·亚洲', 'EmpFlix·日本', 'EmpFlix·韩国', 'Chaturbate·直播·亚洲', 'Chaturbate·直播·亚洲女', 'Chaturbate·直播·中国', 'Stripchat·直播·中国', 'Stripchat·直播·亚洲', 'YouPorn·泰国', 'RedTube·中国', 'RedTube·泰国', 'Tube8·中国', 'Tube8·泰国', 'Thumbzilla·中国', 'Thumbzilla·泰国', 'Eporner·中国', 'Eporner·泰国', 'Eporner·菲律宾', 'PornOne·中国', 'PornOne·泰国', 'xHamster·中国', 'SunPorno·中国', 'SunPorno·泰国', 'EmpFlix·中国', 'EmpFlix·泰国', 'PornZog·中国', 'PornZog·泰国', 'TXXX·中国', 'TXXX·泰国', 'HClips·中国', 'HClips·泰国', 'Upornia·中国', 'Upornia·泰国', 'HDZog·中国', 'HDZog·泰国']
         def _norm_name(n):
             return re.sub(r'[\U0001F1E6-\U0001F1FF]{2}|🌏|🌎|🌍|🌙', '', n)
@@ -1562,7 +1623,7 @@ class Spider(BaseSpider):
                       "xnxx", "youporn", "xhamster", "txxx", "hclips", "upornia",
                       "hdzog", "pornzog", "redtube", "tube8", "thumbzilla",
                       "eporner", "pornone", "empflix", "sunporno", "rule34",
-                      "cb", "sc", "javtiful", "av123", "sexvid", "zbporn"]
+                      "cb", "sc", "javtiful", "av123", "sexvid", "zbporn", "korean", "porndig"]
         order.sort(key=lambda pre: site_order.index(pre) if pre in site_order else 99)
         groups = [("nikia|recommend", "Nikia·推荐", None),
                   ("group|site:teenxy", sites["teenxy"][0][1].split("·")[0], sites["teenxy"]),
@@ -2410,6 +2471,10 @@ class Spider(BaseSpider):
                 vids = self._sexvid_list(page, path)
             elif site == "zbporn":
                 vids = self._zbporn_list(page, path)
+            elif site == "korean":
+                vids = self._korean_list(page, path)
+            elif site == "porndig":
+                vids = self._porndig_list(page, path)
             elif tid == "teenxy|search/thai":
                 # tv159:官网泰国搜索只有1页27条(多关键词零新增),跨站合并泰国真内容补量。
                 # 标题必须含thai/thailand/泰文才收,不混其他国家;TEENXY优先,备注标站名。
@@ -2558,6 +2623,10 @@ class Spider(BaseSpider):
             return [("720P", "720"), ("480P", "480")]  # tv161:官网get_file实测720/480真档
         if "zbporn.com" in p:
             return [("720P", "720"), ("360P省流", "360")]  # tv161:主档新片真720(老片源低清如实),360省流档
+        if "koreanpornmovie.com" in p:
+            return [("正片单档", "720")]  # tv162:韩国站新片实测真1280x720正片60-75分钟,老片源480/360如实单档不虚标720
+        if "porndig.com" in p:
+            return [("720P", "720"), ("1080P", "1080"), ("540P省流", "540")]  # tv162:player实测360/540/720/1080多档,无480不虚标
         if "eporner.com" in p:
             return [("720P", "720"), ("480P", "480")]  # 官网labels最高720p
         if "porntrex.com" in p:
@@ -2621,7 +2690,8 @@ class Spider(BaseSpider):
                        ("hclips.com", "HClips"), ("upornia.com", "Upornia"),
                        ("hdzog.com", "HDZog"), ("javtiful.com", "Javtiful"),
                        ("123av.com", "123AV"), ("sexvid.xxx", "Sexvid"),
-                       ("zbporn.com", "ZBPorn")):
+                       ("zbporn.com", "ZBPorn"), ("koreanpornmovie.com", "韩国粉嫩"),
+                       ("porndig.com", "PornDig")):
             if _h in page:
                 _site = _n
                 break
@@ -2742,6 +2812,8 @@ class Spider(BaseSpider):
             lambda: self._av123_list(1, "search?keyword=" + quote(ekey)),
             lambda: self._sexvid_list(1, "s/" + quote(ekey)),
             lambda: self._zbporn_list(1, "search/" + quote(ekey)),
+            lambda: self._korean_search(ekey),
+            lambda: self._porndig_list(1, "videos/s=" + quote(ekey)),
         ] + [(lambda s=site: job_tube(s)) for site in self.TUBE] \
             + [(lambda h=h, l=l: job_txxx(h, l))
                for h, l in (("txxx.com", "TXXX"), ("hclips.com", "HClips"),
@@ -2759,7 +2831,7 @@ class Spider(BaseSpider):
                     except Exception:
                         results[fut_map[f]] = []
                     _done += 1
-                    if _done >= 25 or (_done >= 22 and time.time() - _t0 >= 6):  # tv161:搜索加两站等齐数同步
+                    if _done >= 27 or (_done >= 24 and time.time() - _t0 >= 6):  # tv162:搜索加两站等齐数同步
                         break  # 等齐大半站就出,不等最慢2站拖满8秒
             except Exception:
                 pass
@@ -2898,7 +2970,7 @@ class Spider(BaseSpider):
             page, quality = page.rsplit("|", 1)
         elif page.startswith(("beeg|", "cb|", "sc|")) and page.count("|") >= 2:
             page, quality = page.rsplit("|", 1)
-        if quality not in ("1080", "720", "480", "360"):
+        if quality not in ("1080", "720", "540", "480", "360"):
             quality = "720"  # tv156:三档可选默认720,线路id带档位
         headers = {"User-Agent": self.UA, "Referer": page if page.startswith("http") else self.HOST + "/"}
         def ok(url, hdr=None):
@@ -2999,6 +3071,14 @@ class Spider(BaseSpider):
                     return ok(u, {"User-Agent": self.DUA, "Referer": page})
             elif "zbporn.com" in page:
                 u = self._kvs_play(page, quality, "https://zbporn.com/")
+                if u:
+                    return ok(u, {"User-Agent": self.DUA, "Referer": page})
+            elif "koreanpornmovie.com" in page:
+                u = self._korean_play(page)
+                if u:
+                    return ok(u, {"User-Agent": self.DUA, "Referer": page})
+            elif "porndig.com" in page:
+                u = self._porndig_play(page, quality)
                 if u:
                     return ok(u, {"User-Agent": self.DUA, "Referer": page})
             elif "teenxy.com" in page:
@@ -4288,6 +4368,137 @@ class Spider(BaseSpider):
         except Exception:
             pass
         return pick
+    # tv162新站koreanpornmovie+porndig:韩国粉嫩正片720单档/porndig亚洲多档
+    def _parse_korean(self, page_html):
+        items, seen = [], set()
+        for block in re.findall(r'<article[^>]*>.*?</article>', page_html or "", re.S):
+            m = re.search(r'href="(https://koreanpornmovie\.com/(?!(?:tag|category|actors|page)/)[^"]+/)" title="([^"]+)"', block)
+            if not m or m.group(1) in seen:
+                continue
+            title = self._clean(m.group(2))
+            if any(w in title.lower() for w in self.BLOCK_WORDS):
+                continue
+            seen.add(m.group(1))
+            pic_m = re.search(r'data-main-thumb="([^"]+)"', block) or \
+                re.search(r'<img[^>]+src="(https://koreanpornmovie\.com/wp-content/uploads/[^"]+)"', block)
+            pic = (pic_m.group(1).strip() if pic_m else "").replace("&amp;", "&")
+            dur = re.search(r'class="duration">.*?</i>\s*([\d:]+)', block, re.S)
+            items.append({"vod_id": m.group(1), "vod_name": title, "vod_pic": pic,
+                          "vod_remarks": ("韩国粉嫩 " + (dur.group(1) if dur else "")).strip()})
+            if len(items) >= 80:
+                break
+        return items
+    def _korean_list(self, page, path):
+        path = (path or "home").strip("/")
+        if path == "home":
+            url = "https://koreanpornmovie.com/" if page <= 1 else \
+                "https://koreanpornmovie.com/page/%d/" % page
+        else:
+            url = "https://koreanpornmovie.com/%s/" % path
+            if page > 1:
+                url += "page/%d/" % page
+        text = self._fetch(url, "https://koreanpornmovie.com/", ua=self.DUA,
+                           timeout=5, marker="thumb-block", tries=2)
+        return self._parse_korean(text)
+    def _korean_search(self, key):
+        # tv162:站内?s=搜索实测空,绕tag slug+标题过滤
+        slug = re.sub(r"[^a-z0-9]+", "-", (key or "").lower()).strip("-")
+        _map = {"korean": "korean-erotic", "asian": "asian-erotic", "wife": "wife",
+                "sister": "sister", "mother": "mother", "milf": "milf",
+                "lesbian": "lesbian", "massage": "massage", "amateur": "amateur",
+                "young": "young", "actress": "actress", "romance": "romance",
+                "drama": "drama", "nurse": "nurse", "office": "office",
+                "uniform": "uniform", "solo": "solo", "masturbation": "masturbation"}
+        items = self._korean_list(1, "tag/" + _map.get(slug, slug))
+        if items:
+            return items
+        pool = self._korean_list(1, "home") + self._korean_list(1, "category/korean")
+        kw = (key or "").lower()
+        hit = [v for v in pool if kw and kw in (v.get("vod_name") or "").lower()]
+        return hit or pool[:12]
+    def _korean_play(self, page):
+        for _try in range(2):  # tv162:个别直链曾断流,起播重试
+            text = self._fetch(page, "https://koreanpornmovie.com/", ua=self.DUA,
+                               timeout=5, marker="koreanporn.stream", tries=2)
+            text = (text or "").replace("\\/", "/").replace("&amp;", "&").replace("&quot;", '"')
+            cand = [u for u in re.findall(r'https?://koreanporn\.stream/[^"\'<> ]+\.mp4', text)]
+            if cand:
+                return cand[0]
+            cand = [u for u in re.findall(r'https?://[^"\'<> ]+\.mp4', text)
+                    if "videopreview" not in u and "preview" not in u.lower()]
+            if cand:
+                return cand[0]
+        return ""
+    def _parse_porndig(self, page_html):
+        items, seen = [], set()
+        text = page_html or ""
+        for block in re.split(r'<section id="[^"]*_videos?_', text)[1:] + \
+                re.split(r'<section id="search_posts_', text)[1:]:
+            block = block[:6000]
+            m = re.search(r'href="(/videos/\d+/[^"]+\.html)"[^>]*>([^<]{3,})</a>', block) or \
+                re.search(r'href="(/videos/\d+/[^"]+\.html)"[^>]*alt="([^"]+)"', block)
+            if not m:
+                continue
+            url = "https://www.porndig.com" + m.group(1)
+            if url in seen:
+                continue
+            title = self._clean(m.group(2))
+            if any(w in title.lower() for w in self.BLOCK_WORDS):
+                continue
+            seen.add(url)
+            pics = re.findall(r'(https://image-cdn\.porndig\.com/thumbs/[^" ]+/\d+x\d+/[^" ]+\.jpg)', block)
+            pic = re.sub(r"/\d+x\d+/", "/640x360/", pics[0]) if pics else ""  # tv162:640x360大图实测200
+            dur = re.search(r'bubble_duration"><span>([\d:]+)</span>', block)
+            if not dur:
+                ds = re.search(r'data-post_duration="(\d+)"', block)
+                if ds:
+                    sec = int(ds.group(1))
+                    dur_txt = "%d:%02d:%02d" % (sec // 3600, sec % 3600 // 60, sec % 60) if sec >= 3600 else "%d:%02d" % (sec // 60, sec % 60)
+                else:
+                    dur_txt = ""
+            else:
+                dur_txt = dur.group(1)
+            items.append({"vod_id": url, "vod_name": title, "vod_pic": pic,
+                          "vod_remarks": ("PornDig " + dur_txt).strip()})
+            if len(items) >= 60:
+                break
+        return items
+    def _porndig_list(self, page, path):
+        path = (path or "home").strip("/")
+        if path == "home":
+            url = "https://www.porndig.com/" if page <= 1 else \
+                "https://www.porndig.com/page/%d" % page
+        else:
+            url = "https://www.porndig.com/" + path
+            if page > 1:
+                url += "/page/%d" % page
+        text = self._fetch_race(url, "https://www.porndig.com/",
+                                marker="video_item", ua=self.DUA, n=2, timeout=5)
+        return self._parse_porndig(text)
+    def _porndig_play(self, page, quality):
+        # tv162:详情二跳player页,抽h264 srcSet真档(av1壳子兼容差避开)
+        text = self._fetch_race(page, "https://www.porndig.com/",
+                                marker="videos.porndig.com/player", ua=self.DUA, n=2, timeout=5)
+        m = re.search(r'(https://videos\.porndig\.com/player/index/[^"\' ]+)', text or "")
+        if not m:
+            return ""
+        player = m.group(1).replace("&amp;", "&")
+        raw = self._fetch(player, page, ua=self.DUA, timeout=5, tries=2)
+        raw = (raw or "").replace("\\/", "/").replace("&amp;", "&")
+        pairs = re.findall(r'"src":"(https://video-cdn\.porndig\.com/[^"]+\.mp4[^"]*)"[^}]*?"label":"(\d+)p"', raw)
+        if not pairs:
+            pairs = [(u, q) for q, u in re.findall(r'"label":"(\d+)p"[^}]*?"src":"(https://video-cdn\.porndig\.com/[^"]+\.mp4[^"]*)"', raw)]
+        cand = {}
+        for u, q in pairs:
+            if "av1" in u.lower():
+                continue
+            cand.setdefault(q, u)
+        if not cand:
+            return ""
+        for want in self._want_order(quality):
+            if want in cand:
+                return cand[want]
+        return cand[sorted(cand, key=lambda x: int(x))[-1]]
     def _parse_teenxy(self, page_html):
         items, seen, seen_pic = [], set(), set()
         text = page_html or ""
