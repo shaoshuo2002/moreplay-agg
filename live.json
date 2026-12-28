@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "api": "https://gcore.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@bfd5a9244a949167c1b1dcbeab0a82f06d49d9a5/%E8%81%9A%E5%90%88%E7%9B%B4%E6%92%AD.py",
+      "filterable": 1,
+      "key": "juhzb",
+      "name": "聚合直播",
+      "quickSearch": 1,
+      "searchable": 1,
+      "type": 3
+    }
+  ],
+  "spider": ""
+}
