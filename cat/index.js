@@ -1868,8 +1868,7 @@ function preparseFirst(vids){
 // ---- 猫源 HTTP 服务 ----
 const SITE_KEY='baoyu', SITE_NAME='鲍鱼tv4.0';
 function configJson(full){
-  const cfg={video:{sites:[{key:SITE_KEY,name:SITE_NAME,type:3,api:'/spider/'+SITE_KEY+'/3'}],danmuSearchUrl:''}};
-  if(full) cfg.video.sites[0].searchable=1;
+  const cfg={video:{sites:[{key:SITE_KEY,name:SITE_NAME,type:3,api:'/spider/'+SITE_KEY+'/3',searchable:1,quickSearch:1,filterable:1,changeable:0}],danmuSearchUrl:''}};
   return cfg;
 }
 function sendJson(res,obj,status){
@@ -1951,12 +1950,44 @@ async function route(req,res){
   }
 }
 const server=http.createServer((req,res)=>{ route(req,res).catch(()=>{ try{ res.writeHead(500); res.end(); }catch(e){} }); });
-function start(port){
-  PORT=port||PORT;
-  server.once('error',e=>{ if(e.code==='EADDRINUSE'&&PORT<10050) start(PORT+1); });
-  server.listen(PORT,'0.0.0.0',()=>{ try{ console.log('鲍鱼tv4.0猫源 http://127.0.0.1:'+PORT+'/config'); }catch(e){} });
-  return server;
+// CatPaw/猫源标准接口: 客户端 require 本文件后调用 exports.start(config) / exports.stop()
+// config 是 index.config.js 导出的对象(也兼容数字端口/JSON字符串/无参), 端口默认9988。
+let startPromise=null;
+function pickPort(config){
+  if(typeof config==='number'&&config>0) return config;
+  if(typeof config==='string'){ try{ return pickPort(JSON.parse(config)); }catch(e){ const n=parseInt(config); return n>0?n:9988; } }
+  if(config&&typeof config==='object'){
+    const cands=[config.port,config.PORT,config.serverPort,config.listenPort,
+      config.server&&config.server.port,config.http&&config.http.port];
+    for(const c of cands){ const n=parseInt(c); if(n>0&&n<65536) return n; }
+  }
+  return parseInt(process.env.PORT)||9988;
 }
-if(process.env.BAOYU_CAT_NO_AUTOSTART!=='1') start(parseInt(process.env.PORT)||9988);
+async function start(config){
+  if(server.listening) return server;
+  if(startPromise) return startPromise;
+  PORT=pickPort(config);
+  startPromise=new Promise((resolve,reject)=>{
+    const onError=e=>{
+      if(e.code==='EADDRINUSE'&&PORT<10050){ PORT++; server.listen(PORT,'0.0.0.0'); return; }
+      startPromise=null; reject(e);
+    };
+    server.once('error',onError);
+    server.listen(PORT,'0.0.0.0',()=>{
+      server.removeListener('error',onError);
+      try{ console.log('鲍鱼tv4.0猫源 http://127.0.0.1:'+PORT+'/config'); }catch(e){}
+      resolve(server);
+    });
+  });
+  return startPromise;
+}
+async function stop(){
+  startPromise=null;
+  if(!server.listening) return true;
+  return new Promise(resolve=>{ try{ if(server.closeAllConnections) server.closeAllConnections(); server.close(()=>resolve(true)); setTimeout(()=>resolve(true),2000).unref(); }catch(e){ resolve(true); } });
+}
+// 只有直接 node index.js 运行时才自动启动; 被客户端 require 时等 start(config) 调用
+if(typeof require!=='undefined'&&typeof module!=='undefined'&&require.main===module)
+  start(parseInt(process.env.PORT)||9988).catch(e=>{ console.error(e); process.exit(1); });
 if(typeof module!=='undefined'&&module.exports)
-  module.exports={start,server,homeContent,categoryContent,detailContent,playerContent,searchContent,configJson,_setPort:p=>{PORT=p;}};
+  module.exports={start,stop,server,homeContent,categoryContent,detailContent,playerContent,searchContent,configJson,_setPort:p=>{PORT=p;}};
