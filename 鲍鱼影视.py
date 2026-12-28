@@ -1149,7 +1149,7 @@ class Spider(BaseSpider):
             or any(h in vid for h in ("hclips.com", "upornia.com", "hdzog.com", "empflix.com",
                                       "pornzog.com", "porndig.com", "txxx.com", "teenxy.com",
                                       "sexvid.xxx"))
-    def _preset_items(self, items, wait=0.3, full=False):
+    def _preset_items(self, items, wait=2.6, full=True):
         vids = [{"vod_id": i[0], "vod_name": i[1], "vod_pic": i[2],
                  "vod_remarks": "EliteBabes 预览4分钟" if "elitebabes.com" in str(i[0]) else i[3]} for i in (items or [])]
         vids = [v for v in vids if not self._is_short(v)]
@@ -1229,10 +1229,9 @@ class Spider(BaseSpider):
         def run():
             try:
                 import threading as _t
-                _t.Event().wait(3.0)
                 while time.time() < getattr(Spider, "_bg_pause_until", 0):
                     _t.Event().wait(1.0)
-                _url = "https://gcore.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@6a2d636c9a3b9baddc88feca0918bbf8e76545d4/posters166.txt"
+                _url = "https://gcore.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@8a83189ae528aa94e8933108d2775bff66bd8bef/posters167.txt"
                 _r = self._session().get(_url, headers={"User-Agent": self.UA}, timeout=(3, 20))
                 if _r.status_code == 200:
                     for _line in _r.text.splitlines():
@@ -1376,6 +1375,19 @@ class Spider(BaseSpider):
         _hit = Spider._pic_bytes.get(url)
         if _hit:
             return _hit
+        if url in Spider._HOME_PIC_B64:
+            try:
+                _out = [200, "image/jpeg", base64.b64decode(Spider._HOME_PIC_B64[url])]
+                Spider._pic_bytes[url] = _out
+                return _out
+            except Exception:
+                pass
+        if Spider._bundle_bytes:
+            _bh = hashlib.md5(url.encode()).hexdigest()[:16]
+            if _bh in Spider._bundle_bytes:
+                _out = [200, "image/jpeg", Spider._bundle_bytes[_bh]]
+                Spider._pic_bytes[url] = _out
+                return _out
         _ev = Spider._pic_inflight.get(url)
         if _ev is not None:
             _ev.wait(2.5)
@@ -1395,7 +1407,21 @@ class Spider(BaseSpider):
                                              timeout=(2, 3.0) if _try == 0 else (1.5, 3.0))
                     _ct = _r.headers.get("content-type") or ""
                     if _r.status_code == 200 and _ct.startswith("image/") and len(_r.content) > 500:
-                        _out = [200, _ct.split(";")[0], _r.content]
+                        _data = _r.content
+                        if len(_data) > 55000:
+                            try:
+                                from PIL import Image as _Im
+                                import io as _io
+                                _im = _Im.open(_io.BytesIO(_data)).convert("RGB")
+                                if _im.width > 480:
+                                    _im = _im.resize((480, max(1, int(_im.height * 480 / _im.width))))
+                                _buf = _io.BytesIO()
+                                _im.save(_buf, "JPEG", quality=72)
+                                if 500 < _buf.tell() < len(_data):
+                                    _data = _buf.getvalue()
+                            except Exception:
+                                pass
+                        _out = [200, "image/jpeg" if _data[:2] == b"\xff\xd8" else _ct.split(";")[0], _data]
                         break
                     if _r.status_code in (404, 410):
                         break
@@ -1471,21 +1497,25 @@ class Spider(BaseSpider):
         if "externulls.com" in u:
             return re.sub(r"size=\d+x\d+", "size=640x360", u)
         if "empflix" in u:
-            return re.sub(r"q\d+w\d+r", "q85w640r", u)
+            return re.sub(r"q\d+w\d+r", "q82w480r", u)
         if "eporner.com" in u and re.search(r"_\d+\.(jpg|webp)$", u):
             return re.sub(r"_\d+\.(jpg|webp)$", "_360.jpg", u)
         if "thumb.live.mmcdn.com/ri/" in u:
             return u.replace("/ri/", "/riw/")
+        if "THUMBNUM" in u:
+            u = u.replace("THUMBNUM", "1")
         if "-thumb-small" in u:
             return u.replace("-thumb-small", "-thumb-big")
         if "teenxy.com" in u and u.endswith("_1.webp"):
             return u[:-5] + ".jpg"
-        if "elitebabes.com" in u and "_masonry_" in u:
-            return re.sub(r"_masonry_\d+", "_masonry_640", u)
+        if "elitebabes.com" in u:
+            return u
         if "sexvid.xxx" in u or "zbporn.com" in u:
             return u
-        m = re.match(r"(https?://([^/]+)/contents/videos_screenshots/\d+/\d+)/(?:preview|\d{3,4}x\d{3,4}/\d+)\.jpg", u)
+        m = re.match(r"(https?://([^/]+)/contents/videos_screenshots/\d+/\d+)/(?:preview|(\d{3,4})x\d{3,4}/\d+)\.jpg", u)
         if m:
+            if m.group(3) and int(m.group(3)) >= 320:
+                return u
             return m.group(1) + "/preview.jpg"
         return u
     def _shrink_list(self, vids, prio=0, wait=0, full=False):
@@ -1517,7 +1547,7 @@ class Spider(BaseSpider):
                 else j in Spider._pic_bytes)]
             if _miss:
                 self._pic_enqueue(_miss, prio=0)
-                self._pic_wait(_miss, 2.5 if full else 0.8, full=full)
+                self._pic_wait(_miss, 1.2 if full else 0.8, full=full)
         return out
     def _clean(self, s):
         return html_lib.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
@@ -2005,6 +2035,7 @@ class Spider(BaseSpider):
                         self._preset_refresh(tid, _rtid)
                         _lst = self._preset_items(_pitems)
                         self._preparse_first(_lst)
+                        self._prefetch_next(_rtid, 1)
                         return {"list": _lst, "page": 1,
                                 "pagecount": 999, "limit": 8, "total": 999999}
                 for _ct, _cn in _try:
@@ -2027,11 +2058,40 @@ class Spider(BaseSpider):
                         self._preset_refresh(_gid, tid)
                         _lst = self._preset_items(_items)
                         self._preparse_first(_lst)
+                        self._prefetch_next(tid, 1)
                         return {"list": _lst, "page": 1,
                                 "pagecount": 999, "limit": 8, "total": 999999}
         except Exception:
             pass
         return self._category_page(tid, pg, filter, extend)
+    _next_prefetching = set()
+    def _prefetch_next(self, tid, pg):
+        try:
+            pg = int(pg)
+        except Exception:
+            return
+        if not tid or tid.startswith(("cb|", "sc|", "group|")):
+            return
+        key = "%s|%s" % (tid, pg + 1)
+        if key in Spider._next_prefetching:
+            return
+        Spider._next_prefetching.add(key)
+        if len(Spider._next_prefetching) > 200:
+            Spider._next_prefetching = set(list(Spider._next_prefetching)[-80:])
+        def run():
+            try:
+                import threading as _th2
+                _th2.current_thread()._bg_prefetch = True
+                self._category_page(tid, pg + 1, True, {})
+            except Exception:
+                pass
+            finally:
+                Spider._next_prefetching.discard(key)
+        try:
+            import threading
+            threading.Thread(target=run, daemon=True).start()
+        except Exception:
+            Spider._next_prefetching.discard(key)
     def _category_page(self, tid, pg, filter, extend):
         import threading as _th
         _tid = self._resolve_tid(tid, extend)
@@ -2063,7 +2123,7 @@ class Spider(BaseSpider):
         _empty_streak = 0
         _did_force = False
         while not exhausted and len(pool) <= start + PAGE and upstream <= 80:
-            _ups = [upstream] if tid.startswith(("nikia|", "cb|", "sc|")) or "search/" in tid and tid.startswith("teenxy|") and upstream == 1 else [upstream, upstream + 1, upstream + 2]
+            _ups = [upstream]
             try:
                 from concurrent.futures import ThreadPoolExecutor as _TPE2
                 with _TPE2(max_workers=3) as _ex2:
@@ -2118,18 +2178,16 @@ class Spider(BaseSpider):
             _pc[tid] = [time.time(), pool, seen, upstream, exhausted]
         pool = list(pool)
         if any("preview_360p" in (v.get("vod_pic") or "") for v in pool):
-            kept, deferred, big = [], [], 0
+            kept, deferred = [], []
             for v in pool:
                 if "preview_360p" in (v.get("vod_pic") or ""):
-                    if big >= 1 and len(kept) % PAGE < PAGE - 1:
+                    _pg = kept[start:] if len(kept) > start else []
+                    if sum(1 for x in _pg if "preview_360p" in (x.get("vod_pic") or "")) >= 1 and len(_pg) < PAGE:
                         deferred.append(v)
                         continue
-                    big += 1
-                    if len(kept) % PAGE == PAGE - 1:
-                        big = 0
                 kept.append(v)
             pool = kept + deferred
-        sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=0.45)
+        sub = self._shrink_list(pool[start:start + PAGE], prio=0, wait=2.6, full=True)
         if len(pool) > start + PAGE:
             self._shrink_list(pool[start + PAGE:start + PAGE * 4], prio=1)
         if not exhausted and len(pool) - (start + PAGE) < PAGE * 12:
@@ -2138,6 +2196,9 @@ class Spider(BaseSpider):
         pagecount = max(1, (len(pool) + PAGE - 1) // PAGE) if exhausted else 999
         if page == 1:
             self._preparse_first(sub)
+        import threading as _th3
+        if not getattr(_th3.current_thread(), "_bg_prefetch", False):
+            self._prefetch_next(tid, page)
         return {"list": sub, "page": page, "pagecount": pagecount,
                 "limit": PAGE, "total": len(pool) if exhausted else (999999 if pool else 0)}
     _preparsed = set()
