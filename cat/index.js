@@ -1866,7 +1866,7 @@ function preparseFirst(vids){
 // ---- 猫源 HTTP 服务 ----
 const SITE_KEY='baoyu', SITE_NAME='鲍鱼tv4.0';
 function configJson(full){
-  const cfg={video:{sites:[{key:SITE_KEY,name:SITE_NAME,type:3,api:'/spider/'+SITE_KEY+'/3',searchable:1,quickSearch:1,filterable:1,changeable:0}],danmuSearchUrl:''}};
+  const cfg={video:{sites:[{key:SITE_KEY,name:SITE_NAME,type:3,api:'/spider/'+SITE_KEY+'/3',searchable:1,quickSearch:1,filterable:1,changeable:0}],danmuSearchUrl:''},read:{sites:[]},comic:{sites:[]},music:{sites:[]},pan:{sites:[],alist:[]}};
   return cfg;
 }
 function sendJson(res,obj,status){
@@ -1947,7 +1947,8 @@ async function route(req,res){
     return sendJson(res,{error:String(e&&e.message||e)},500);
   }
 }
-const server=http.createServer((req,res)=>{ route(req,res).catch(()=>{ try{ res.writeHead(500); res.end(); }catch(e){} }); });
+const _handler=(req,res)=>{ route(req,res).catch(()=>{ try{ res.writeHead(500); res.end(); }catch(e){} }); };
+const server=(typeof globalThis!=='undefined'&&typeof globalThis.catServerFactory==='function')?globalThis.catServerFactory(_handler):http.createServer(_handler);
 // CatPaw/猫源标准接口: 客户端 require 本文件后调用 exports.start(config) / exports.stop()
 // config 是 index.config.js 导出的对象(也兼容数字端口/JSON字符串/无参), 端口默认9988。
 let startPromise=null;
@@ -1968,11 +1969,11 @@ async function start(config){
   PORT=pickPort(config);
   startPromise=new Promise((resolve,reject)=>{
     const onError=e=>{
-      if(e.code==='EADDRINUSE'&&PORT<10050){ PORT++; server.listen(PORT,'0.0.0.0'); return; }
+      if(e.code==='EADDRINUSE'&&PORT<10050){ PORT++; server.listen(PORT,'127.0.0.1'); return; }
       startPromise=null; reject(e);
     };
     server.once('error',onError);
-    server.listen(PORT,'0.0.0.0',()=>{
+    server.listen(PORT,'127.0.0.1',()=>{
       server.removeListener('error',onError);
       try{ console.log('鲍鱼tv4.0猫源 http://127.0.0.1:'+PORT+'/config'); }catch(e){}
       resolve(server);
