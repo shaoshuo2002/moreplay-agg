@@ -3229,13 +3229,13 @@ class Spider(BaseSpider):
         if "koreanpornmovie.com" in p:
             return [("正片单档", "720")]
         if "7mmtv.sx" in p:
-            return [("720P", "720"), ("1080P有才真", "1080"), ("480P", "480")]  # tv165s4:VH服master三档实测852x480/1280x720/1920x1088真档
+            return [("720P有才真", "720"), ("480P", "480")]  # tv165s5:SP服单档480实测,只有VH服才有720/1080,不标假720默认
         if "pornyteen.com" in p:
             return [("正片单档", "720")]
         if "best18porn.com" in p:
             return [("高清单档", "720")]
         if "youjizz.com" in p:
-            return [("720P", "720"), ("1080P有才真", "1080"), ("480P", "480")]
+            return [("720P", "720"), ("360P省流", "360")]  # tv165s5:官网只有360/720两档,删假480/1080线
         if "porndig.com" in p:
             return [("720P", "720"), ("1080P有才真", "1080"), ("540P省流", "540")]
         if "eporner.com" in p:
@@ -3785,7 +3785,7 @@ class Spider(BaseSpider):
                     return ok(u, {"User-Agent": self.UA, "Referer": "https://aijiaox.com/"})
         except Exception:
             pass
-        if any(h in page for h in ("best18porn.com", "7mmtv.sx", "hentaimama.io")):  # tv165s4:新站解析失败不拿预览/详情页冒充正片
+        if any(h in page for h in ("best18porn.com", "7mmtv.sx", "hentaimama.io", "youjizz.com")):  # tv165s5:YouJizz失败不落通用嗅探耗13秒回详情页  # tv165s4:新站解析失败不拿预览/详情页冒充正片
             return {"parse": 1, "jx": 0, "playUrl": "", "url": "", "header": headers}
         if page.startswith(("beeg|", "cb|", "sc|")):
             return {"parse": 1, "jx": 0, "playUrl": "", "url": "", "header": headers}
@@ -5557,8 +5557,12 @@ class Spider(BaseSpider):
     def _youjizz_play(self, page, quality):
         # tv164s:详情dataEncodings真档mp4(720/480/360,部分片1080),取所选真档直链
         text = self._fetch_race(page, "https://www.youjizz.com/", marker="dataEncodings",
-                                ua=self.DUA, n=2, timeout=3)
+                                ua=self.DUA, n=2, timeout=5)  # tv165s5:抓页超时偶发parse=1,放宽5秒+重试
         m = re.search(r'var dataEncodings = (\[.*?\]);', text or "", re.S)
+        if not m:
+            text = self._fetch(page, "https://www.youjizz.com/", marker="dataEncodings",
+                               ua=self.DUA, timeout=5, tries=2)
+            m = re.search(r'var dataEncodings = (\[.*?\]);', text or "", re.S)
         if not m:
             return ""
         try:
