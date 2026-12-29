@@ -1402,7 +1402,8 @@ class Spider(BaseSpider):
     # 165s7换站: 7MMTV/HentaiMama真机播不了下架, WatchPorn填7MM位/HentaiWorld填Mama位
     CATS = [(t, n) for t, n in CATS if not t.startswith(("7mm|", "mama|"))] + WP_CATS + HW_CATS
     OK_CATS = [('ok|tags/asian','OK.xxx·亚洲'),('ok|tags/japanese','OK.xxx·日本'),('ok|tags/korean','OK.xxx·韩国'),('ok|tags/chinese','OK.xxx·中国'),('ok|tags/thai','OK.xxx·泰国'),('ok|tags/wowgirls','OK.xxx·WOWGIRLS粉嫩'),('ok|tags/sexart','OK.xxx·SexArt唯美'),('ok|tags/petite','OK.xxx·娇小粉嫩'),('ok|tags/lesbian','OK.xxx·女同'),('ok|tags/masturbation','OK.xxx·自慰'),('ok|tags/amateur','OK.xxx·素人'),('ok|tags/blonde','OK.xxx·金发'),('ok|tags/brunette','OK.xxx·黑发'),('ok|tags/big-tits','OK.xxx·大胸'),('ok|tags/anal','OK.xxx·肛交'),('ok|tags/blowjob','OK.xxx·口交'),('ok|tags/creampie','OK.xxx·中出'),('ok|tags/squirt','OK.xxx·喷水'),('ok|tags/milf','OK.xxx·熟女'),('ok|tags/casting','OK.xxx·选角'),('ok|tags/public','OK.xxx·公共'),('ok|tags/threesome','OK.xxx·三人'),('ok|tags/group-sex','OK.xxx·群交'),('ok|tags/interracial','OK.xxx·跨种族'),('ok|tags/ebony','OK.xxx·黑人'),('ok|tags/latina','OK.xxx·拉丁'),('ok|tags/russian','OK.xxx·俄罗斯'),('ok|tags/massage','OK.xxx·按摩')]
-    CATS = CATS + OK_CATS  # 165s11新站排最后
+    XG_CATS = [('xg|categories/asian','XGroovy·亚洲'),('xg|categories/japanese','XGroovy·日本'),('xg|categories/chinese','XGroovy·中国'),('xg|categories/petite','XGroovy·娇小粉嫩'),('xg|categories/beautiful-girl','XGroovy·颜值高'),('xg|categories/lesbians','XGroovy·女同'),('xg|categories/masturbation','XGroovy·自慰'),('xg|categories/amateur','XGroovy·素人'),('xg|categories/blonde','XGroovy·金发'),('xg|categories/big-tits','XGroovy·大胸'),('xg|categories/small-tits','XGroovy·小胸'),('xg|categories/milf','XGroovy·熟女'),('xg|categories/mature','XGroovy·成熟'),('xg|categories/casting','XGroovy·选角'),('xg|categories/public','XGroovy·公共'),('xg|categories/threesome','XGroovy·三人'),('xg|categories/groupsex','XGroovy·群交'),('xg|categories/interracial','XGroovy·跨种族'),('xg|categories/ebony','XGroovy·黑人'),('xg|categories/latina','XGroovy·拉丁'),('xg|categories/russian','XGroovy·俄罗斯'),('xg|categories/massage','XGroovy·按摩'),('xg|categories/anal','XGroovy·肛交'),('xg|categories/blowjob','XGroovy·口交'),('xg|categories/creampie','XGroovy·中出'),('xg|categories/squirt','XGroovy·喷水'),('xg|categories/pov','XGroovy·POV'),('xg|categories/cosplay','XGroovy·Cosplay')]
+    CATS = CATS + OK_CATS + XG_CATS  # 165s12:XGroovy排最后
     BLOCK_WORDS = ("teen", "school", "college", "18 year", "18-year", "young girl", "little girl")
     CN_TIDS = {"xv|chinese webcam", "xv|tanhua chinese", "xv|chinese couple",
                "xv|chinese pink", "xv|91CM"}
@@ -1806,7 +1807,7 @@ class Spider(BaseSpider):
                 ("perfectgirls.xxx", "https://www.perfectgirls.xxx/"), ("watchporn.to", "https://watchporn.to/"),
                 ("cdn.hentaiworld.tv", "https://hentaiworld.tv/"), ("hentaiworld.tv", "https://hentaiworld.tv/"),
                 ("youjizz.com", "https://www.youjizz.com/"), ("pornyteen.com", "https://pornyteen.com/"),
-                ("best18porn.com", "https://www.best18porn.com/"), ("static.ok.xxx", "https://ok.xxx/"), ("ok.xxx", "https://ok.xxx/"))
+                ("best18porn.com", "https://www.best18porn.com/"), ("static.ok.xxx", "https://ok.xxx/"), ("ok.xxx", "https://ok.xxx/"), ("i.xgroovy.com", "https://xgroovy.com/"), ("xgroovy.com", "https://xgroovy.com/"))
         for _h, _r in _map:
             if _h in url:
                 if _r:
@@ -2361,7 +2362,7 @@ class Spider(BaseSpider):
                       "eporner": 17, "pornone": 18, "empflix": 19, "sunporno": 20,
                       "hw": 21, "cb": 22, "sc": 23, "javtiful": 24, "av123": 25,
                       "sexvid": 26, "zbporn": 27, "korean": 28, "porndig": 29,
-                      "wp": 30, "youjizz": 31, "pornyteen": 32, "best18": 33, "ok": 34}
+                      "wp": 30, "youjizz": 31, "pornyteen": 32, "best18": 33, "ok": 34, "xg": 35}
         _asian_order = ['XVideos·亚洲大长腿', 'XVideos·亚洲特写搜索', 'XVideos·亚洲主播女神搜索', 'TEENXY·亚洲', 'TEENXY·日本', 'TEENXY·中国搜索', 'TEENXY·泰国搜索', 'TEENXY·韩国搜索', 'Lesbian8·亚洲女同', 'Lesbian8·韩国女同', 'Lesbian8·中国女同', 'Beeg·亚洲', 'Beeg·日本', 'Beeg·韩国', 'Beeg·中国', 'Beeg·泰国', 'Porntrex·亚洲', 'Porntrex·日本', 'XVideos·中国网红搜索', 'XVideos·探花搜索', 'XVideos·糖心搜索', 'XVideos·天美免费搜索', 'XVideos·蜜桃搜索', 'XVideos·91制片厂搜索', 'XVideos·韩国', 'XVideos·日本', 'XVideos·泰国', 'XVideos·越南', 'XVideos·菲律宾', 'XVideos·印尼', 'XVideos·马来西亚', 'XVideos·台湾', 'XVideos·香港', 'XVideos·亚洲', 'Pornhub·亚洲', 'Pornhub·日本', 'Pornhub·韩国', 'Pornhub·中国', 'Pornhub·泰国', 'XNXX·亚洲', 'XNXX·日本', 'XNXX·韩国', 'XNXX·中国', 'XNXX·泰国', 'YouPorn·亚洲', 'RedTube·亚洲', 'Tube8·亚洲', 'Eporner·亚洲', 'PornOne·亚洲', 'xHamster·亚洲', 'TXXX·亚洲', 'SunPorno·亚洲', 'PornZog·亚洲', 'HClips·亚洲', 'Upornia·亚洲', 'HDZog·亚洲', 'YouPorn·日本', 'YouPorn·韩国', 'RedTube·日本', 'RedTube·韩国', 'Tube8·日本', 'Tube8·韩国', 'Eporner·日本', 'Eporner·韩国', 'PornOne·日本', 'PornOne·韩国', 'xHamster·日本', 'xHamster·韩国', 'TXXX·日本', 'TXXX·韩国', 'PornZog·日本', 'PornZog·韩国', 'HClips·日本', 'HClips·韩国', 'Upornia·日本', 'Upornia·韩国', 'HDZog·日本', 'HDZog·韩国', 'Thumbzilla·亚洲', 'Thumbzilla·日本', 'Thumbzilla·韩国', 'SunPorno·日本', 'SunPorno·韩国', 'EmpFlix·亚洲', 'EmpFlix·日本', 'EmpFlix·韩国', 'Chaturbate·直播·亚洲', 'Chaturbate·直播·亚洲女', 'Chaturbate·直播·中国', 'Stripchat·直播·中国', 'Stripchat·直播·亚洲', 'YouPorn·泰国', 'RedTube·中国', 'RedTube·泰国', 'Tube8·中国', 'Tube8·泰国', 'Thumbzilla·中国', 'Thumbzilla·泰国', 'Eporner·中国', 'Eporner·泰国', 'Eporner·菲律宾', 'PornOne·中国', 'PornOne·泰国', 'xHamster·中国', 'SunPorno·中国', 'SunPorno·泰国', 'EmpFlix·中国', 'EmpFlix·泰国', 'PornZog·中国', 'PornZog·泰国', 'TXXX·中国', 'TXXX·泰国', 'HClips·中国', 'HClips·泰国', 'Upornia·中国', 'Upornia·泰国', 'HDZog·中国', 'HDZog·泰国']
         def _norm_name(n):
             return re.sub(r'[\U0001F1E6-\U0001F1FF]{2}|🌏|🌎|🌍|🌙', '', n)
@@ -2403,7 +2404,7 @@ class Spider(BaseSpider):
             elif _pre == "pornyteen":
                 _pt_order = ["pornyteen|"+_p for _p in ("categories/asian","search/japanese","search/korean","search/thai","search/petite","categories/teen","most-recent","most-viewed","top-rated","categories/amateur","categories/blonde","categories/brunette","categories/redhead","categories/small-tits","categories/big-tits","categories/lesbian","categories/masturbation","categories/casting","categories/milf","categories/anal","categories/blowjob","search/creampie","categories/squirt","categories/threesome","categories/group-sex","categories/public","categories/interracial","categories/ebony")]
                 sites[_pre].sort(key=lambda c: _pt_order.index(c[0]) if c[0] in _pt_order else 99)
-            elif _pre in ("aijiao", "lesbian8", "wp", "hw", "ok"):
+            elif _pre in ("aijiao", "lesbian8", "wp", "hw", "ok", "xg"):
                 sites[_pre].sort(key=lambda c: _cat_order.get(c[0], 999))
             else:
                 _pink = ("asian", "japanese", "korean", "thai", "chinese", "filipina",
@@ -2416,7 +2417,7 @@ class Spider(BaseSpider):
                       "hdzog", "pornzog", "redtube", "tube8", "thumbzilla",
                       "eporner", "pornone", "empflix", "sunporno", "hw",
                       "cb", "sc", "javtiful", "av123", "sexvid", "zbporn", "korean", "porndig",
-                      "wp", "youjizz", "pornyteen", "best18", "ok"]
+                      "wp", "youjizz", "pornyteen", "best18", "ok", "xg"]
         order.sort(key=lambda pre: site_order.index(pre) if pre in site_order else 99)
         groups = [("nikia|recommend", "Nikia·推荐", None),
                   ("group|site:teenxy", sites["teenxy"][0][1].split("·")[0], sites["teenxy"]),
@@ -2461,7 +2462,7 @@ class Spider(BaseSpider):
                 _t.Event().wait(6.0)
                 tids = []
                 for gid, _gname, cats in self._groups():
-                    if gid in ("group|site:wp", "group|site:hw", "group|site:youjizz", "group|site:lesbian8", "group|site:pornyteen", "group|site:best18", "group|site:ok"):  # 165s12:新站懒加载不进后台预热
+                    if gid in ("group|site:wp", "group|site:hw", "group|site:youjizz", "group|site:lesbian8", "group|site:pornyteen", "group|site:best18", "group|site:ok", "group|site:xg"):  # 165s12:新站懒加载不进后台预热
                         continue
                     tid = cats[0][0] if cats else gid
                     if tid not in tids:
@@ -2868,10 +2869,10 @@ class Spider(BaseSpider):
                 kept.append(v)
             pool = kept + deferred
         _is_l8 = tid.startswith("lesbian8|")
-        _is_fast = tid.startswith(("hw|", "wp|", "pornyteen|", "ok|"))  # 165s12:OK候选8张不12张挤图床
+        _is_fast = tid.startswith(("hw|", "wp|", "pornyteen|", "ok|", "xg|"))  # 165s12:OK候选8张不12张挤图床
         _cand_n = PAGE if (_is_l8 or _is_fast or tid == "nikia|recommend") else 12
         _cand = pool[start:start + _cand_n]
-        _cand_sub = self._shrink_list(_cand, prio=(1 if _bg_warm else 0), wait=(0 if _bg_warm else (2.8 if tid.startswith("ok|") else 2.8 if tid.startswith(("wp|", "hw|", "youjizz|")) else 2.4)), target=PAGE)  # 165s12:OK等齐3.4
+        _cand_sub = self._shrink_list(_cand, prio=(1 if _bg_warm else 0), wait=(0 if _bg_warm else (2.8 if tid.startswith(("ok|", "xg|")) else 2.8 if tid.startswith(("wp|", "hw|", "youjizz|")) else 2.4)), target=PAGE)  # 165s12:OK等齐3.4
         _ready = [v for v in _cand_sub if self._pic_ready(v.get("vod_pic"))]
         _unready = [v for v in _cand_sub if not self._pic_ready(v.get("vod_pic"))]
         sub = (_ready + _unready)[:PAGE]
@@ -3410,6 +3411,8 @@ class Spider(BaseSpider):
                 vids = self._best18_list(page, path)
             elif site == "ok":
                 vids = self._ok_list(page, path)
+            elif site == "xg":
+                vids = self._xg_list(page, path)
             elif tid in self.TEENXY_COLD_MERGE:
                 _term, _pat = self.TEENXY_COLD_MERGE[tid]
                 _end = True
@@ -3586,6 +3589,8 @@ class Spider(BaseSpider):
             return [("正片单档", "720")]
         if "ok.xxx" in p:
             return [("720P", "720"), ("480P", "480")]
+        if "xgroovy.com" in p:
+            return [("720P", "720"), ("1080P有才真", "1080"), ("480P", "480")]
         if "best18porn.com" in p:
             return [("高清单档", "720")]
         if "youjizz.com" in p:
@@ -4148,13 +4153,17 @@ class Spider(BaseSpider):
                 u = self._ok_play(page, quality)
                 if u:
                     return ok(u, {"User-Agent": self.DUA, "Referer": page}, fmt="application/x-mpegURL")
+            elif "xgroovy.com" in page:
+                u = self._kvs_play(page, quality, "https://xgroovy.com/")
+                if u:
+                    return ok(u, {"User-Agent": self.DUA, "Referer": page}, fmt="video/mp4")
             elif "aijiaox.com" in page:
                 u = self._aijiao_play(page)
                 if u:
                     return ok(u, {"User-Agent": self.UA, "Referer": "https://aijiaox.com/"})
         except Exception:
             pass
-        if any(h in page for h in ("best18porn.com", "watchporn.to", "hentaiworld.tv", "youjizz.com")):
+        if any(h in page for h in ("best18porn.com", "watchporn.to", "hentaiworld.tv", "youjizz.com", "xgroovy.com")):
             # 165s9:绝不返空地址(壳子报没有返回单一播放地址),交原页嗅探
             return {"parse": 1, "jx": 0, "playUrl": "", "url": page, "header": headers}
         if page.startswith(("beeg|", "cb|", "sc|")):
@@ -4400,7 +4409,7 @@ class Spider(BaseSpider):
                 continue
             pic_m = re.search(r'(?:src|data-original)="(https://www\.lesbian8\.com/contents/videos_screenshots/[^"]+\.jpg)"', block)
             dur_m = re.search(r'class="duration">([\d:]+)</div>', block)
-            items.append({"vod_id": m.group(1), "vod_name": title,
+            items.append({"vod_id": m.group(1) if m.group(1).startswith("http") else "https://xgroovy.com" + m.group(1), "vod_name": title,
                           "vod_pic": pic_m.group(1) if pic_m else "",
                           "vod_remarks": ("Lesbian8 " + (dur_m.group(1) if dur_m else "")).strip()})
             if len(items) >= 60:
@@ -5271,7 +5280,7 @@ class Spider(BaseSpider):
             seen.add(m.group(1))
             pic = re.search(r'src="(https://hentai4k\.com/contents/videos_screenshots/[^"]+\.jpg)"', card)
             dur = re.search(r'class="time">([\d:]+)</div>', card)
-            items.append({"vod_id": m.group(1), "vod_name": title,
+            items.append({"vod_id": m.group(1) if m.group(1).startswith("http") else "https://xgroovy.com" + m.group(1), "vod_name": title,
                           "vod_pic": pic.group(1) if pic else "",
                           "vod_remarks": ("Hentai4K " + dur.group(1)).strip() if dur else "Hentai4K"})
             if len(items) >= 40:
@@ -5681,7 +5690,7 @@ class Spider(BaseSpider):
                 re.search(r'<img[^>]+src="(https://koreanpornmovie\.com/wp-content/uploads/[^"]+)"', block)
             pic = (pic_m.group(1).strip() if pic_m else "").replace("&amp;", "&")
             dur = re.search(r'class="duration">.*?</i>\s*([\d:]+)', block, re.S)
-            items.append({"vod_id": m.group(1), "vod_name": title, "vod_pic": pic,
+            items.append({"vod_id": m.group(1) if m.group(1).startswith("http") else "https://xgroovy.com" + m.group(1), "vod_name": title, "vod_pic": pic,
                           "vod_remarks": ("韩国粉嫩 " + (dur.group(1) if dur else "")).strip()})
             if len(items) >= 80:
                 break
@@ -5951,7 +5960,7 @@ class Spider(BaseSpider):
                 continue
             pic_m = re.search(r'src="(https://cdn\.pornyteen\.com/media/thumbs/[^"]+\.jpg)"', block)
             dur_m = re.search(r'-duration.*?item__stat-label">([\d:]+)<', block, re.S)
-            items.append({"vod_id": m.group(1), "vod_name": title,
+            items.append({"vod_id": m.group(1) if m.group(1).startswith("http") else "https://xgroovy.com" + m.group(1), "vod_name": title,
                           "vod_pic": pic_m.group(1) if pic_m else "",
                           "vod_remarks": ("PornyTeen " + (dur_m.group(1) if dur_m else "")).strip()})
             if len(items) >= 60:
@@ -5995,7 +6004,7 @@ class Spider(BaseSpider):
             title = self._clean(m.group(3))
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
-            items.append({"vod_id": m.group(1), "vod_name": title,
+            items.append({"vod_id": m.group(1) if m.group(1).startswith("http") else "https://xgroovy.com" + m.group(1), "vod_name": title,
                           "vod_pic": m.group(2).replace("&amp;", "&"),
                           "vod_remarks": ("Best18Porn " + m.group(4)).strip()})
             if len(items) >= 80:
@@ -6143,7 +6152,7 @@ class Spider(BaseSpider):
                 re.search(r'<img class="thumb[^"]*" src="(https://watchporn\.to/[^"]+)"', block)
             dur = re.search(r'class="wp-dur">([\d:]+)</span>', block)
             seen.add(m.group(2))
-            items.append({"vod_id": m.group(1), "vod_name": title,
+            items.append({"vod_id": m.group(1) if m.group(1).startswith("http") else "https://xgroovy.com" + m.group(1), "vod_name": title,
                           "vod_pic": (pm.group(1) if pm else "").replace("&amp;", "&"),
                           "vod_remarks": ("WatchPorn " + (dur.group(1) if dur else "")).strip()})
             if len(items) >= 60:
@@ -6182,6 +6191,31 @@ class Spider(BaseSpider):
             return cand[-1] if cand else r.url
         except Exception:
             return pick
+    def _parse_xg(self, page_html):
+        items, seen = [], set()
+        for block in (page_html or "").split('data-video-id="')[1:]:
+            block = block[:4000]
+            m = re.search(r'href="((?:https://xgroovy\.com)?/videos/\d+/[^"]+)"', block)
+            if not m or m.group(1) in seen: continue
+            seen.add(m.group(1))
+            tm = re.search(r'<strong class="title">([^<]+)</strong>', block) or re.search(r'alt="([^"]+)"', block)
+            title = self._clean(tm.group(1)) if tm else ""
+            if not title or any(w in title.lower() for w in self.BLOCK_WORDS): continue
+            pic = re.search(r'data-jpg="(https://i\.xgroovy\.com/[^"]+\.jpg)"', block) or re.search(r'<img[^>]+src="(https://i\.xgroovy\.com/[^"]+\.jpg)"', block)
+            dur = re.search(r'class="duration">\s*(\d+)\s*(min|sec)', block)
+            _rem = ""
+            if dur:
+                _sec = int(dur.group(1)) * (60 if dur.group(2) == "min" else 1)
+                _rem = "%d:%02d" % (_sec // 60, _sec % 60)
+            items.append({"vod_id": m.group(1) if m.group(1).startswith("http") else "https://xgroovy.com" + m.group(1), "vod_name": title,
+                          "vod_pic": pic.group(1) if pic else "",
+                          "vod_remarks": ("XGroovy " + _rem).strip()})
+        return items[:56]
+    def _xg_list(self, page, path):
+        url = "https://xgroovy.com/%s/" % (path or "categories/asian").strip("/")
+        if page > 1: url += "%d/" % page
+        text = self._fetch_race(url, "https://xgroovy.com/", marker="data-video-id", ua=self.DUA, n=2, timeout=5)
+        return self._parse_xg(text)
     def _wp_list(self, page, path):
         slug = (path or "teen").strip("/")
         url = "https://watchporn.to/categories/%s/" % slug
@@ -6487,7 +6521,7 @@ class Spider(BaseSpider):
             if any(w in title.lower() for w in self.BLOCK_WORDS):
                 continue
             code = re.search(r"/([A-Za-z]+-\d+)\.html", m.group(1))
-            items.append({"vod_id": m.group(1), "vod_name": title,
+            items.append({"vod_id": m.group(1) if m.group(1).startswith("http") else "https://xgroovy.com" + m.group(1), "vod_name": title,
                           "vod_pic": m.group(2).replace("&amp;", "&"),
                           "vod_remarks": ("7MMTV " + (code.group(1) if code else "")).strip()})
             if len(items) >= 20:
