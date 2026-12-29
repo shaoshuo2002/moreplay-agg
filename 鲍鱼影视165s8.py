@@ -2188,15 +2188,15 @@ class Spider(BaseSpider):
         try:
             sess = self._race_session(session_idx) if session_idx is not None else self._session(new=new_session)
             if data is not None:
-                r = sess.post(url, headers=h, data=data, timeout=(3, timeout))
+                r = sess.post(url, headers=h, data=data, timeout=(6, max(timeout, 6)))  # 165s8:连接3秒太紧慢网全灭
             else:
-                r = sess.get(url, headers=h, timeout=(3, timeout))
+                r = sess.get(url, headers=h, timeout=(6, max(timeout, 6)))
             return r.text or "", r.url or url, r.status_code
         except Exception:
             if "rule34video.com" in url:
                 try:
                     sess = self._race_session(session_idx) if session_idx is not None else self._session(new=new_session)
-                    r = sess.get(url, headers=h, timeout=(3, timeout), verify=False)
+                    r = sess.get(url, headers=h, timeout=(6, max(timeout, 6)), verify=False)
                     return r.text or "", r.url or url, r.status_code
                 except Exception:
                     pass
@@ -3912,11 +3912,11 @@ class Spider(BaseSpider):
         try:
             if live or _bg:
                 _res = self._player_once(flag, id, vipFlags)
-            else:  # 165s8:起播总封顶8秒,超时交parse=1原页给壳子嗅探,不转圈9-26秒
+            else:  # 165s8:起播总封顶12秒,超时交parse=1原页给壳子嗅探,不转圈9-26秒
                 from concurrent.futures import ThreadPoolExecutor as _TPE, TimeoutError as _TE
                 _ex = _TPE(max_workers=1); _fut = _ex.submit(self._player_once, flag, id, vipFlags)
                 try:
-                    _res = _fut.result(timeout=8)
+                    _res = _fut.result(timeout=12)
                 except Exception:
                     _pg = str(id or "").rsplit("|", 1)[0]
                     _res = {"parse": 1, "jx": 0, "playUrl": "", "url": _pg if _pg.startswith("http") else "",
