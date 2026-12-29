@@ -1,7 +1,7 @@
 {
   "sites": [
     {
-      "api": "https://gcore.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@5e00b3e79e5c167394b171647407c9980127525b/%E9%B2%8D%E9%B1%BC%E5%BD%B1%E8%A7%86165s5.py",
+      "api": "https://gcore.jsdelivr.net/gh/shaoshuo2002/moreplay-agg@61a63104b2e2719909a578507dad75fa871b32c3/%E9%B2%8D%E9%B1%BC%E5%BD%B1%E8%A7%86165s5.py",
       "filterable": 1,
       "key": "baoyu",
       "name": "鲍鱼tv4.0",
