@@ -1678,7 +1678,7 @@ class Spider(BaseSpider):
                     v["vod_pic"] = "https://www.lesbian8.com/contents/videos_screenshots/%d/%d/320x180/1.jpg" % (_id // 1000 * 1000, _id)
         _fresh = [v for v in vids if not self._is_short(v) and not self._pic_expired(v.get('vod_pic'))]
         _stale = [v for v in vids if not self._is_short(v) and self._pic_expired(v.get('vod_pic'))]
-        vids = (_fresh + _stale)[:limit * 2]  # 165s8:签名海报过期只降序不整组清空(Thumbzilla/RedTube/Tube8实锤16/16过期变空组)
+        vids = (_fresh + _stale)[:limit + 4]  # 165s9:候选少抓,整页海报凑齐更快  # 165s8:签名海报过期只降序不整组清空(Thumbzilla/RedTube/Tube8实锤16/16过期变空组)
         _l8 = any("lesbian8.com" in (v.get("vod_id") or "") for v in vids)
         _slow = any(h in (v.get("vod_id") or "") for v in vids for h in ("7mmtv.sx", "youjizz.com"))
         _out = self._shrink_list(vids, prio=0, wait=(wait+0.6 if _slow else wait), target=limit)  # 165s9:打开不等满3秒
@@ -2484,7 +2484,7 @@ class Spider(BaseSpider):
             try:
                 import threading as _t
                 if getattr(Spider, "_home_later_on", False):
-                    return {"list": self._preset_items(_items, limit=10, wait=1.6)}
+                    return {"list": self._preset_items(_items, limit=10, wait=2.0)}
                 Spider._home_later_on = True
                 def _later():
                     _t.Event().wait(2.5)
@@ -2499,7 +2499,7 @@ class Spider(BaseSpider):
                 _t.Thread(target=_later, daemon=True).start()
             except Exception:
                 pass
-            return {"list": self._preset_items(_items, limit=10, wait=1.6)}
+            return {"list": self._preset_items(_items, limit=10, wait=2.0)}
         return {"list": self._home_list()}
     def _home_list(self):
         def build():
