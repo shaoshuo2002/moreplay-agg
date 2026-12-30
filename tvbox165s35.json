@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/aa6fc4f6b80b928f8392ed17e1b449816adbb908/%E9%B2%8D%E9%B1%BC%E5%BD%B1%E8%A7%86165s35.py",
+      "filterable": 1,
+      "key": "baoyu",
+      "name": "鲍鱼聚合tv",
+      "quickSearch": 1,
+      "searchable": 1,
+      "type": 3
+    }
+  ],
+  "spider": ""
+}
