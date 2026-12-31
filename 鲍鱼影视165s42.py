@@ -2230,8 +2230,15 @@ class Spider(BaseSpider):
             self._pic_prefetch(_jobs, prio=prio)
             self._pic_wait(_jobs, wait, target=target, direct=True)
             _done = sum(1 for _j in _jobs if _j and (_j in Spider._pic_bytes or (_j.startswith("img:") and _j[4:] in getattr(Spider, "_img_cache", {}))))
-            if target // 2 <= _done < target:
-                self._pic_wait(_jobs, 1.2, target=target, direct=True)  # 165s39:差几张多等1.2秒凑齐整页
+            # 165s42:没齐就续等,每1.2秒看一次有进展就接着等(最多再等4.8秒),死图床无进展才停,慢/死图已挪后不占首屏
+            _ext = 0
+            while 0 < _done < target and _ext < 4:  # 0张=整批死图(签名过期/被拦),不续等直接让调用方转现抓
+                self._pic_wait(_jobs, 1.2, target=target, direct=True)
+                _ext += 1
+                _d2 = sum(1 for _j in _jobs if _j and (_j in Spider._pic_bytes or (_j.startswith("img:") and _j[4:] in getattr(Spider, "_img_cache", {}))))
+                if _d2 == _done:
+                    break  # 1.2秒无进展=剩下是死图,不白等
+                _done = _d2
         else:
             self._pic_prefetch(_jobs, prio=prio)
             if wait:
@@ -2865,6 +2872,8 @@ class Spider(BaseSpider):
                             self._seed_pool(_rtid, _pitems); self._align_pool(_rtid, _lst); self._warm_next(_rtid, 2); self._preparse_first(_lst, delay=0.2)  # 165s36:预解析让海报先行不抢带宽
                             return {"list": _lst, "page": 1,
                                     "pagecount": 999, "limit": 8, "total": 999999}
+                if _page == 1:
+                    _deadline = max(_deadline, time.time() + 0.5)  # 165s42:预置死图后现抓至少试第1类,不空组
                 _try_t0 = time.time()
                 for _ct, _cn in _try:
                     if time.time() > _deadline:
