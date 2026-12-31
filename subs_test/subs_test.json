@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "key": "substest",
+      "name": "字幕测试",
+      "type": 3,
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/main/subs_test/subs_test.py",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    }
+  ],
+  "spider": ""
+}
