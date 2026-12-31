@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "key": "kbjim2",
+      "name": "KBJ.im测试v2",
+      "type": 3,
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/main/kbjim_test2.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    }
+  ],
+  "spider": ""
+}
