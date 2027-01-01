@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/6cf8eb0bfeeb4721810f1c8e0e8626c0b82178d8/mantou3.py",
+      "filterable": 1,
+      "key": "baoyu",
+      "name": "馒头聚合tv3",
+      "quickSearch": 1,
+      "searchable": 1,
+      "type": 3
+    }
+  ],
+  "spider": ""
+}
