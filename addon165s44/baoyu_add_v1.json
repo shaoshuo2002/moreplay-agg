@@ -1,0 +1,14 @@
+{
+ "sites": [
+  {
+   "key": "baoyu_add",
+   "name": "鲍鱼补充源v1",
+   "type": 3,
+   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/fe599bb42a91fbd1cf93521161f5b0a26b6a08e7/addon165s44/%E9%B2%8D%E9%B1%BC%E8%A1%A5%E5%85%85%E6%BA%90v1.py",
+   "searchable": 0,
+   "quickSearch": 0,
+   "filterable": 1,
+   "changeable": 0
+  }
+ ]
+}
