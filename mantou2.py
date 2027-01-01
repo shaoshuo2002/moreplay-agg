@@ -3144,7 +3144,7 @@ class Spider(BaseSpider):
     def _preparse_first(self, vids, delay=0.05):
         targets = []
         now = time.time()
-        _slow = lambda v: any(h in str(v.get("vod_id") or "") for h in ("sexkbj.com", "kbj.mobi", "teenxy.com", "topkbj.com", "mylust.com", "taiav.com", "cableav.video"))  # 165s44:MyLust/Taiav/CableAV可见8条全预解析 | 165s42:TopKBJ可见8条全预解析 | 165s41:TEENXY起播慢,可见8条全预解析+首分片预热
+        _slow = lambda v: any(h in str(v.get("vod_id") or "") for h in ("sexkbj.com", "kbj.mobi", "teenxy.com", "topkbj.com", "mylust.com", "taiav.com", "cableav.video", "hqporner.com", "nuvid.com", "xgroovy.com"))  # 馒头2提速2:HQPorner/NuVid/XGroovy可见8条也预解析(老板手机实测这几站起播慢)  # 165s44:MyLust/Taiav/CableAV可见8条全预解析 | 165s42:TopKBJ可见8条全预解析 | 165s41:TEENXY起播慢,可见8条全预解析+首分片预热
         _slow8 = any(_slow(v) for v in (vids or [])[:8])
         _sel = [v for i, v in enumerate((vids or [])[:8]) if i < 2 or _slow(v)]
         for v in _sel:  # 165s41:慢站可见8条全预解析点开秒播;其他站仍只前2不拖前面海报
@@ -4375,7 +4375,7 @@ class Spider(BaseSpider):
         _own_lock = None
         if not live:
             _hit = Spider._play_cache.get(_pk)
-            _pttl = 180 if ("porndoe.com" in str(id) or "sexkbj.com" in str(id)) else 600  # 165s25:SexKBJ镜像/令牌3分钟过期换新节点防卡死旧节点
+            _pttl = 180 if ("porndoe.com" in str(id) or "sexkbj.com" in str(id)) else 300 if ("hqporner.com" in str(id) or "nuvid.com" in str(id) or "xgroovy.com" in str(id)) else 600  # 165s25:SexKBJ镜像/令牌3分钟过期换新节点防卡死旧节点
             if _hit and time.time() - _hit[0] < _pttl and not _force:
                 return _hit[1]
             _ev = Spider._play_locks.get(_pk)
@@ -12797,7 +12797,11 @@ def _kbm_prefetch_m3u8(self, vids):
             m3 = _kbm_resolve(self, u, bg=True)
             if m3 and _KBM["pre_gen"][0] == gen:
                 _kbm_playlist(self, m3, warm=0)
-                _kbm_loc_warm(self, _kbm_state(m3), 0)
+                st = _kbm_state(m3)
+                _kbm_loc_warm(self, st, 0)
+                if rank.get(u, 9) < 3 and st.get("segs") and 0 not in st["cache"] and time.time() >= getattr(Spider, "_play_pause_until", 0):
+                    _kbm_seg_fetch(self, st, 0, False)  # 提速2:前3部预下首片(约0.7MB),点开直接出画面
+        rank = {u: i for i, u in enumerate(vids)}
         for u in vids:
             hit = _KBM["m3u8"].get(u)
             if hit and time.time() - hit[0] < 1500:
@@ -12894,8 +12898,8 @@ def _kbm_state(m3u8):
     if st is None:
         st = {"key": key, "m3u8": m3u8, "segs": None, "cache": {}, "inflight": {}, "partial": {},
               "lock": _kbm_th.Lock(), "pl_lock": _kbm_th.Lock(), "bytes": 0, "head": 0, "urgent": None}
-        if len(_KBM["states"]) >= 3:
-            for k in list(_KBM["states"])[:2]:
+        if len(_KBM["states"]) >= 14:  # 提速2:列表预取8部的分片表不再被挤掉(原上限3,预取白做)
+            for k in [k for k, v in list(_KBM["states"].items()) if not v.get("cache")][:6] or list(_KBM["states"])[:4]:
                 _KBM["states"].pop(k, None)
         _KBM["states"][key] = st
     return st
@@ -13357,6 +13361,7 @@ def _hm_homeVideo(self):
 Spider._zt0_homeVideoContent = _hm_homeVideo
 
 
+_SRCH_REST = {"lxo": {}, "dd": {}}  # 提速2:聚合搜索本组第2页余量
 # ===== 馒头影视2:新组「Lexotic」(lexotic.com Stripchat 主播直播回放) 2027-01-01 =====
 # 只追加、原有组一字不动:独立分类前缀 lxo| / 独立组ID group|add:lexotic / 独立 requests 会话 / 独立线程池。
 # 首页不联网:import/init/homeContent 不发任何请求、不预热;只有进本组分类时才后台预解析本页播放地址。
@@ -13674,7 +13679,10 @@ def _lxo_prefetch(self, vids):
                 return
             if time.time() < getattr(Spider, "_play_pause_until", 0):
                 return
-            _lxo_resolve(self, u, bg=True)
+            m3 = _lxo_resolve(self, u, bg=True)
+            if m3 and _LXO["pre_gen"][0] == gen and rank.get(u, 9) < 4:
+                _lxo_pl_cache(self, m3)  # 提速2:前4部把播放列表备好,点播放由本地直接给
+        rank = {u: i for i, u in enumerate(vids)}
         for u in vids:
             hit = _LXO["m3u8"].get(u)
             if hit and time.time() - hit[0] < 1500:
@@ -13792,8 +13800,86 @@ def _lxo_playerContent(self, flag, id, vipFlags, _force=False, _bg=False):
     if not m3u8:
         return {"parse": 1, "jx": 0, "playUrl": "", "url": id, "header": {"User-Agent": self.DUA, "Referer": _LXO_HOST + "/"},
                 "msg": "Lexotic 没抽到播放地址,交嗅探"}
+    try:
+        if m3u8.endswith(".m3u8") and m3u8.startswith("https://"):
+            ent = _LXO_PL.get(m3u8)
+            if not ent:
+                _lxo_th.Thread(target=_lxo_pl_cache, args=(self, m3u8), daemon=True).start()
+            proxy = self._proxy_base(); sep = "&" if "?" in proxy else "?"
+            return {"parse": 0, "jx": 0, "playUrl": "", "url": "%s%stype=lxopl&url=%s" % (proxy, sep, quote(base64.b64encode(m3u8.encode()).decode())),
+                    "header": {"User-Agent": self.DUA}}
+    except Exception:
+        pass
     return {"parse": 0, "jx": 0, "playUrl": "", "url": m3u8, "header": {"User-Agent": self.DUA}}
 Spider.playerContent = _lxo_playerContent
+
+
+# ---- 提速2:Lexotic 播放列表本地给(主表+720子表合成一份绝对地址媒体表,手机少两跳);分片仍直连 dataraid ----
+_LXO_PL = {}
+_LXO_PL_EV = {}
+def _lxo_pl_cache(self, m3u8, wait=0):
+    ent = _LXO_PL.get(m3u8)
+    if ent and time.time() - ent[0] < 1800:
+        return ent[1]
+    ev = _LXO_PL_EV.get(m3u8)
+    if ev is not None:
+        ev.wait(wait or 12)
+        ent = _LXO_PL.get(m3u8)
+        return ent[1] if ent else ""
+    ev = _LXO_PL_EV[m3u8] = _lxo_th.Event()
+    out = ""
+    try:
+        t = _lxo_get(self, m3u8, timeout=(3, 6), marker="#EXTM3U")
+        sub = ""
+        for ln in (t or "").splitlines():
+            if ln.strip() and not ln.startswith("#"):
+                sub = urljoin(m3u8, ln.strip())
+        if "#EXT-X-STREAM-INF" not in (t or "") and "#EXTINF" in (t or ""):
+            sub, t2 = m3u8, t
+        else:
+            t2 = _lxo_get(self, sub, timeout=(3, 6), marker="#EXTM3U") if sub else ""
+        if t2 and "#EXTINF" in t2:
+            lines = []
+            for ln in t2.splitlines():
+                if ln.strip() and not ln.startswith("#"):
+                    lines.append(urljoin(sub, ln.strip()))
+                elif 'URI="' in ln:
+                    lines.append(re.sub(r'URI="([^"]+)"', lambda mm: 'URI="%s"' % urljoin(sub, mm.group(1)), ln))
+                else:
+                    lines.append(ln)
+            out = "\n".join(lines) + "\n"
+            _LXO_PL[m3u8] = (time.time(), out)
+            if len(_LXO_PL) > 60:
+                for k in list(_LXO_PL)[:20]:
+                    _LXO_PL.pop(k, None)
+    except Exception:
+        out = ""
+    finally:
+        _LXO_PL_EV.pop(m3u8, None); ev.set()
+    return out
+
+
+_lxo_proxy0 = Spider.localProxy
+def _lxo_localProxy(self, param):
+    try:
+        p = param
+        if isinstance(p, str):
+            from urllib.parse import parse_qs
+            p = {k: v[0] for k, v in parse_qs(p).items()}
+        if (p or {}).get("type") != "lxopl":
+            return _lxo_proxy0(self, param)
+        url = base64.b64decode(p.get("url") or "").decode()
+        pl = _lxo_pl_cache(self, url, wait=15)
+        if pl:
+            return [200, "application/vnd.apple.mpegurl", pl]
+        t = _lxo_get(self, url, timeout=(3, 8), marker="#EXTM3U") or ""
+        if "#EXTM3U" in t:
+            t = "\n".join(l if (not l.strip() or l.startswith("#")) else urljoin(url, l.strip()) for l in t.splitlines()) + "\n"
+            return [200, "application/vnd.apple.mpegurl", t]
+        return [502, "text/plain", "lxo playlist fail"]
+    except Exception:
+        return _lxo_proxy0(self, param)
+Spider.localProxy = _lxo_localProxy
 
 
 def _lxo_search(self, key):
@@ -13816,11 +13902,21 @@ def _lxo_searchContent(self, key, quick, pg="1"):
                 pass
         th = _lxo_th.Thread(target=_s, daemon=True); th.start()
     res = _lxo_search0(self, key, quick, pg)
+    _ck = (key or "").strip().lower()
     if th is not None:
         th.join(0.3)
         if box:
             try:
-                add = self._shrink_list(box[:20], prio=1, wait=0)
+                _SRCH_REST["lxo"][_ck] = (time.time(), box[8:28])  # 提速2:第1页本组最多8条,不挤原站结果,其余放第2页
+                add = self._shrink_list(box[:8], prio=1, wait=0)
+                res = dict(res or {}); res["list"] = list(res.get("list") or []) + add
+            except Exception:
+                pass
+    elif str(pg) == "2":
+        hit = _SRCH_REST["lxo"].pop(_ck, None)
+        if hit and time.time() - hit[0] < 1800 and hit[1]:
+            try:
+                add = self._shrink_list(hit[1], prio=1, wait=0)
                 res = dict(res or {}); res["list"] = list(res.get("list") or []) + add
             except Exception:
                 pass
@@ -14604,13 +14700,41 @@ def _dd_searchContent(self, key, quick, pg="1"):
                 pass
         th = _dd_th.Thread(target=_s, daemon=True); th.start()
     res = _dd_search0(self, key, quick, pg)
+    _ck = (key or "").strip().lower()
     if th is not None:
         th.join(0.3)
         if box:
             try:
-                add = self._shrink_list(box[:20], prio=1, wait=0)
+                _SRCH_REST["dd"][_ck] = (time.time(), box[8:28])  # 提速2:第1页本组最多8条,不挤原站结果,其余放第2页
+                add = self._shrink_list(box[:8], prio=1, wait=0)
+                res = dict(res or {}); res["list"] = list(res.get("list") or []) + add
+            except Exception:
+                pass
+    elif str(pg) == "2":
+        hit = _SRCH_REST["dd"].pop(_ck, None)
+        if hit and time.time() - hit[0] < 1800 and hit[1]:
+            try:
+                add = self._shrink_list(hit[1], prio=1, wait=0)
                 res = dict(res or {}); res["list"] = list(res.get("list") or []) + add
             except Exception:
                 pass
     return res
 Spider.searchContent = _dd_searchContent
+
+
+# ===== 馒头2 提速2(2027-01-01):HQPorner/NuVid/SexKBJ/XGroovy 进分类后台预解析可见8部播放地址 =====
+# 老板手机实测这4站"点播放后等很久才出画面"。原来这4组的分类走的路径没触发预解析,点播才现抽网页拿地址。
+# 现在进分类(第N页)后台对可见8部预解析(复用全站 _preparse_first:让海报先行、点播即取消、300秒内不重复),
+# 地址认IP:手机上预解析与播放同一网络,缓存 HQ/NV/XG 300秒、SexKBJ 180秒,不超站方时效。分类/资源/顺序一字不动。
+_sp2_cat0 = Spider.categoryContent
+def _sp2_categoryContent(self, tid, pg, filter, extend):
+    res = _sp2_cat0(self, tid, pg, filter, extend)
+    try:
+        if str(tid).startswith(("hq|", "nv|", "sk|", "xg|")):
+            lst = (res or {}).get("list") or []
+            if lst:
+                self._preparse_first(lst[:8], delay=0.3)
+    except Exception:
+        pass
+    return res
+Spider.categoryContent = _sp2_categoryContent
