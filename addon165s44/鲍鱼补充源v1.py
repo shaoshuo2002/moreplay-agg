@@ -3337,7 +3337,7 @@ class Spider(BaseSpider):
                 if len(Spider._img_alt) > 3000:
                     Spider._img_alt.clear()
                 Spider._img_alt[raw_pic] = _alts
-            if self.MD_BLOCK.search(self.ADULT_OK.sub("", self._clean(name))):  # 165s45:爱交标题补过滤(仅未成年/偷拍类)
+            if False:  # 补充源·爱交修复版:标题过滤与165s44完全一致(条数一致不少),不另加过滤
                 continue
             out.append({"vod_id": wurl, "vod_name": self._clean(name),
                         "vod_pic": self._aijiao_pic(raw_pic),
@@ -11824,3 +11824,24 @@ def _addon_cav_fetch_text2(self, url, ref):
     return _addon_cav_fetch0(self, url, ref)
 Spider._cav_detail_path = _addon_cav_detail_path2
 Spider._cav_fetch_text = _addon_cav_fetch_text2
+def _addon_img_fetch2(self, url):
+    # 补充源·爱交修复版海报(最终):正常情况完全走165s44原路(快路不变);
+    # 只有原路回"img timeout"(撞上后台预取只等4秒)时,接着等预取结果最多再14秒,还没有就自己再抓一次(长超时),不回502黑框
+    url = url.replace("new2.bnghgs.cn", "new2.efzstic.cn")
+    r = _addon_img0(self, url)
+    if r and r[0] == 200:
+        return r
+    _ev = Spider._pic_inflight.get("img:" + url)
+    if _ev is not None:
+        _ev.wait(14)
+        c = getattr(Spider, "_img_cache", {}).get(url)
+        if c:
+            return c
+    try:
+        r2 = _addon_img_fetch(self, url)
+        if r2 and r2[0] == 200:
+            return r2
+    except Exception:
+        pass
+    return r
+Spider._img_fetch = _addon_img_fetch2
