@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/130141669e18532112763c65a5a9eb68a7e06936/%E9%A6%92%E5%A4%B4%E5%BD%B1%E8%A7%861.py",
+      "filterable": 1,
+      "key": "baoyu",
+      "name": "馒头影视",
+      "quickSearch": 1,
+      "searchable": 1,
+      "type": 3
+    }
+  ],
+  "spider": ""
+}
