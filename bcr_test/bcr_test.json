@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "key": "bcrtest",
+      "name": "BestCamRips测试",
+      "type": 3,
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/main/bcr_test/bcr_test.py",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    }
+  ],
+  "spider": ""
+}
