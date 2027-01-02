@@ -16217,9 +16217,9 @@ def _dou_ensure(url, wait=0.0):
 
 def _dou_prewarm(vids):
     # 列表出来后台预解析前4部的m3u8(剔好广告),2路并发,不抢别组;新列表来了就换新的前6部
-    _DOU["pre_q"] = list(vids[:4])
+    _DOU["pre_q"] = list(vids[:12])
     def _w():
-        _dou_fg_idle(5.0)  # 等前台这页海报下完再预拉,不抢海报带宽
+        _dou_fg_idle(2.0)  # 等前台这页海报下完再预拉,不抢海报带宽
         while True:
             with _DOU["lock"]:
                 q = _DOU.get("pre_q") or []
@@ -16231,7 +16231,7 @@ def _dou_prewarm(vids):
             if u:
                 _dou_ensure(u, 15)
     ws = [w for w in (_DOU.get("pre_w") or []) if w.is_alive()]
-    while len(ws) < 2:
+    while len(ws) < 3:
         t = _dou_th.Thread(target=_w, daemon=True); t.start(); ws.append(t)
     _DOU["pre_w"] = ws
 
@@ -16403,7 +16403,7 @@ def _dou_playerContent(self, flag, id, vipFlags, _force=False, _bg=False):
         self._fg_priority(pause=15)
     except Exception:
         pass
-    body = _dou_ensure(u, 10.0)
+    body = _dou_ensure(u, 2.5 if "huosucdn" in u else 10.0)  # tv7:三级伦理老CDN 本机403,不干等10秒,2.5秒拿不到就直接给手机原地址自己拉
     if body:
         pb = self._proxy_base()
         return {"parse": 0, "jx": 0, "playUrl": "", "url": "%s%surl=%s&type=doum3u8" % (pb, "&" if "?" in pb else "?", quote(base64.b64encode(u.encode()).decode())), "header": hd}
@@ -17333,7 +17333,7 @@ if _m4_hei_prewarm0 is not None:
 _m4_dou_prewarm0 = _dou_prewarm if "_dou_prewarm" in globals() else None
 if _m4_dou_prewarm0 is not None:
     def _dou_prewarm(vids):
-        _m4_dou_prewarm0(list(vids)[:4])
+        _m4_dou_prewarm0(list(vids)[:12])  # tv7:豆豆接口/首段冷启动慢,列表出来预拉前12部(壳子点开详情即自动播)
 
 
 # ---------- 滴滴/黑API 大海报就地压小(手机端有 PIL 才压,没有就原图) ----------
