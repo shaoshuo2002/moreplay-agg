@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/shaoshuo2002/moreplay-agg/2deaeff62940e6a2a29ec7738ac4cc048cb3ccba/zhubotv.py",
+      "filterable": 1,
+      "key": "zhubotv",
+      "name": "主播tv",
+      "quickSearch": 1,
+      "searchable": 1,
+      "type": 3
+    }
+  ],
+  "spider": ""
+}
