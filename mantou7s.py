@@ -19748,7 +19748,7 @@ Spider.detailContent = _alt_detailContent
 #   老板手机网络直连 v.heicdn.com 被 403。新增线路「黑API中转(去广告)」:这部片的主表/子表/key/分片
 #   上游全改走中转 GET {_HEI_RELAY}/?u=<urlencode完整地址>;分片照旧经本地代理(去广告、预下)。
 #   线路顺序:滴滴同片/豆豆同片 → 黑API中转(去广告) → 黑API原来两条。找不到同片的片也有中转线。
-_HEI_RELAY = "https://heiproxy.shaoshuo71.workers.dev"
+_HEI_RELAY = ""  # 中转实测没用(heicdn 也挡 Cloudflare 出口,2027-01-02 18:01),留空=不加中转线
 _HEI_RELAY_HOSTS = ("v.heicdn.com", "pic.heiimg.com")
 _HEI_RELAY_ROOTS = set()   # 走中转的片(按片目录)
 
